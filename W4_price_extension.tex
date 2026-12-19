@@ -1,0 +1,379 @@
+% !TEX program = lualatex
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,hyperref}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{補題}
+\renewcommand{\proofname}{証明}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\title{EGAS研究ノート・第3編\\
+\large 四体W資源の同時抽出とGHZ縮約零集合の分類}
+\author{対話研究の検討記録}
+\date{2026年12月19日}
+\begin{document}
+\maketitle
+\begin{abstract}
+正方形上の四量子ビットの価格について、4体共有資源と3体共有資源を同時抽出し、
+$W_4$ の一様下界を $1.622556249$ から $1.645815375$ に改善する。
+さらに真正4体なら $W_4$ に退化することを示し、全4局所ランクを判定する射影を
+前回の価格演算子に追加する。GHZ型3体縮約を全く持たない真正4体状態は
+$W_4$ または明示した円錐曲線でパラメータ化される正規形に帰着する。
+20個のCayley係数と3個の平坦化行列式の共通零集合は $W_4$ の軌道閉包と一致する。
+未知のEGAS価格を右辺に含めない構成だが、全価格の決定ではない。
+\end{abstract}
+\section{前提と記号}
+係数体は $\C$、位置は単位正方形の頂点 $A,B,C,D$ とし、
+$V_a=\C^2$、$\mathcal V=\bigotimes_a V_a$。
+$H$ はEGAS原定理\cite{egas}の任意の整合的価格。
+非零テンソルの価格は局所可逆変換に不変で、局所制限・退化で増加しない。
+積で加法的であり、共有ラベル $\Delta_J(q)$ の価格は
+$W(J)\log_2q$。正方形では $W(S)=2$、任意の3頂点 $J$ について
+$w:=W(J)=1+1/\sqrt2$。
+$W_r=\sum_{i=1}^r\ket{0\cdots 1_i\cdots0}$ はWテンソルを表し、
+幾何的平均幅 $W(J)$ と区別する。
+$h(p)=-p\log_2p-(1-p)\log_2(1-p)$ とする。
+前ノート \texttt{W\_GHZ\_extension.tex} で証明した
+$\gamma_*=1.587754887\ldots\le H(W_3)\le w$ を使う。
+$H(GHZ_3)=w$, $H(GHZ_4)=2$ は原定理から厳密。
+既知の漸近サブランク \cite{vc} は $H(W_4)\ge2h(1/4)=1.622556249\ldots$ を与える。
+
+\section{四体と三体の共有資源の同時抽出}
+\begin{theorem}\label{thm:laser4}
+$0<p<1/4$, $a=(1-p)/3$ とし、
+$\mathsf H=-3a\log_2a-p\log_2p$ とする。
+\begin{equation}\label{eq:condition}
+\frac{\mathsf H-h(a)}2\ge 2a
+\end{equation}
+を満たす有理数 $p$ について、適切な整数列 $n$ において
+\[
+ W_4^{\otimes n}\succeq
+ \Delta_{ABCD}(r_n)\otimes\Delta_{ABC}(s_n),
+\quad
+ \liminf \frac{\log_2r_n}{n}\ge h(p),\quad
+ \liminf \frac{\log_2s_n}{n}\ge h(a)-h(p).
+\]
+従って全てのEGAS価格について（実数 $p$ の許容範囲にも連続性で延長して）
+\begin{equation}\label{eq:beta}
+H(W_4)\ge 2h(p)+w(h(a)-h(p))=w h(a)+(2-w)h(p).
+\end{equation}
+\end{theorem}
+\begin{proof}
+まず有理数 $p$ について $k=np,\ell=na$ が整数になる列を選ぶ。
+$W_4^{\otimes n}$ のハミング重みが $(\ell,\ell,\ell,k)$ の部分は、
+$[n]$ の4分割 $(I_A,I_B,I_C,I_D)$ を辺とする4部超グラフ。
+各部の頂点数 $L_a=\binom n\ell$（$A,B,C$）、$L_p=\binom nk$（$D$）、
+辺数 $N=n!/(\ell!^3 k!)$、次数 $D_a=N/L_a, D_p=N/L_p$。
+$L=\max_{i<j}\binom{k_i+k_j}{k_i}$ とすれば $L\le2^{2an}$。
+$M$ を $100\max\{L,\sqrt{D_a},1\}\le M=O(\max\{L,\sqrt{D_a},1\})$ の
+奇素数（$M>3$）とする。式\eqref{eq:condition}から
+\[
+\log_2M/n\longrightarrow (\mathsf H-h(a))/2 .
+\]
+
+法 $M$ で $x+y+z=3u$ が自明解 $x=y=z=u$ しか持たない集合
+$\Gamma$ で $|\Gamma|=M^{1-o(1)}$ を取れる。
+Behrend型の構成\cite{behrend}をここで用いるが、
+3項等差数列だけの回避では不十分なので詳細を述べる。
+$b=\lfloor(M/3)^{1/d}\rfloor,\ d\asymp\sqrt{\log M}$ とし、
+各桁を $0,\ldots,\lfloor(b-1)/3\rfloor$ に制限した $d$ 桁の整数を考える。
+これらは $[0,M/3)$ にあり3個を加えても桁上がりしない。
+桁ベクトルの二乗ノルムが等しいもののうち最大のクラスを選ぶ。
+ノルムの種類数は $O(db^2)$ なので集合の大きさは $M^{1-o(1)}$。
+法 $M$ の平均式は整数の平均式に持ち上がり、桁ごとの平均式になる。
+二乗ノルムの厳密凸性から全ベクトルが等しい。
+
+独立一様な $q_1,\ldots,q_n,u_A,u_B,u_C\in\mathbb F_M$ を選び、
+\[
+ f_i(I)=u_i+\sum_{j\in I}q_j\quad(i=A,B,C),
+\qquad
+ f_D(I)=\frac{u_A+u_B+u_C+\sum_{j\notin I}q_j}{3}.
+\]
+全ての辺上で $f_A+f_B+f_C=3f_D$。
+$\Gamma$ に属する頂点だけ残すと辺上のハッシュが全て等しい。
+固定辺の残存確率 $\eta=|\Gamma|/M^3=M^{-2-o(1)}$。
+辺の残存を条件にしても各 $q_j$ は独立一様のまま
+（任意の $q$ と共通ハッシュ $g\in\Gamma$ に対し、3個のオフセットが一意）。
+
+固定辺と別の辺が1頂点を共有するとする。元の分割を新分割へ変更する際、
+移動する各要素を、元部から新部への有向辺として記録する。
+この移動グラフは共有部を含まず高々3部にわたる。
+ハッシュ差の線形条件の行列は有向接続行列であり、
+階数は非孤立頂点数からその連結成分数を引いた値となる
+（各連結成分の全行の和は0、全域木の列は独立）。
+従って2部間だけの交換なら階数1、3部が変化するなら階数2。
+共有頂点のハッシュは既知の $g$ なので他辺が残る条件付き確率は各々 $1/M,1/M^2$。
+階数1の他辺は、残り3部のうち2部を選びその合併を再分割するものだから高々 $3L$。
+各共有部の次数 $D$ について条件付き残存他辺数の期待値は
+$3L/M+D/M^2$ 以下。
+
+最初の残存グラフで $A,B,C$ 部の次数2以上の頂点を除去する。
+残る辺数の期待値は
+\[
+ \mathbb E X\ge N\eta\left(1-3(3L/M+D_a/M^2)\right)\ge 3N\eta/4.
+\]
+元の残存グラフで $D$ 部の頂点 $j$ の次数を $X_j$ とすると
+\[
+ \mathbb E\sum_j X_j^2\le N\eta(1+3L/M+D_p/M^2).
+\]
+$U=8(1+3L/M+D_p/M^2)$ とおき、元の次数が $U$ を超える中心に属する
+辺を除けば期待損失は高々 $N\eta/8$。
+さらに現時点の次数が $K=D_p\eta/8$ 未満の中心を除けば
+損失は高々 $L_pK=N\eta/8$。
+従って少なくとも $N\eta/2$ 辺を残し、各中心次数が $[K,U]$ となる結果が存在。
+中心数 $r_n\ge N\eta/(2U)$、各中心から $s_n=\max(1,\lfloor K\rfloor)$ 本の辺を選べる。
+選ばれた三つの葉部の各頂点は最初の残存グラフにおいて次数1である。
+頂点の追加削除だけで誘導部分グラフは互いに交差しない中心と三つの葉からなり、
+対応テンソルは
+\[
+\sum_{j=1}^{r_n}\sum_{b=1}^{s_n}
+ e^A_{j,b}\otimes e^B_{j,b}\otimes e^C_{j,b}\otimes e^D_j
+ =\Delta_{ABCD}(r_n)\otimes\Delta_{ABC}(s_n).
+\]
+Stirlingの式と $h(a)>h(p)$ から
+$D_p/M^2=2^{n(h(a)-h(p))+o(n)}$、
+$N\eta=2^{nh(a)+o(n)}$。
+よって $r_n\ge 2^{nh(p)-o(n)}$, $s_n\ge 2^{n(h(a)-h(p))-o(n)}$。
+実数の境界 $p$ については条件を満たす有理数から連続性で価格下界を得る。
+最後に二種の共有ラベルの価格および積加法性を用いて式\eqref{eq:beta}を得る。
+\end{proof}
+この証明は未知のスペクトル点の値を抽出アルゴリズムの入力に用いていない。
+
+\subsection{数値評価}
+$p=1/6,a=5/18$ では式\eqref{eq:condition}は
+$13^{13}\ge2^{20}5^{10}3^3$ と同値で、整数比較で厳密に成立。
+従って $H(W_4)\ge1.645533820168557\ldots$ はこの有理数の選択のみでも得られる。
+関数 $(\mathsf H-h(a))/2-2a$ は $(0,1/4)$ で厳密に増加し、
+一意な零点 $p_0$ を持つ
+（$\mathsf H-h(a)$ の微分は
+$\log_2((1-a)^{1/3}a^{2/3}/p)>0$）。
+$p_0=0.163793541803177\ldots$ とすると
+\[
+\begin{aligned}
+h(p_0)&=0.643308160203448\ldots,\\
+h((1-p_0)/3)-h(p_0)&=0.210413934840387\ldots,\\
+\beta_*&:=w h((1-p_0)/3)+(2-w)h(p_0)
+ =1.645815375429064\ldots.
+\end{aligned}
+\]
+したがって $\boxed{\beta_*\le H(W_4)\le2}$。
+上界はGHZの退化としてWを得ることで従う。数値表示は丸めで、下界の定義は上の厳密式。
+$\gamma_*<\beta_*<w$。
+これは単純な4体サブランクより強いが、真のEGAS価格の等号は主張しない。
+
+\section{真正4体状態は W4 に退化する}
+\begin{lemma}\label{lem:deg}
+複素4量子ビットで、どの非自明な二分割でも積分解しない非零テンソル $T$ は
+$W_4$ に退化する。従って $H(T)\ge\beta_*$。
+\end{lemma}
+\begin{proof}
+多重アフィン多項式 $p_T(x)=\sum_b T_b\prod_i x_i^{b_i}$ でテンソルを表す。
+前々ノートの因数分解の補題により $p_T$ は既約かつ4変数すべてに依存する。
+各微分 $\partial_i p_T$ は非零で $p_T$ で割れない。
+従って既約超曲面 $p_T=0$ に、4つの微分全てが非零の点 $x^0$ が存在する
+（既約集合上の有限個の非空Zariski開集合の共通部分）。
+局所可逆な変数平行移動と非零スケーリングで
+\[
+t^{-1}p_T(x^0+t x)\longrightarrow \sum_i(\partial_i p_T)(x^0)x_i.
+\]
+右辺の各係数を局所対角写像で1にできる。価格の退化単調性から結論。
+\end{proof}
+全4局所行列化の階数が2であれば、真正4体または2つの独立非自明2体ブロック。
+後者は価格 $2$ または $2\sqrt2$ なので、いずれも価格は $\beta_*$ 以上。
+
+\section{前回のGHZ検出がゼロとなる集合の分類}
+$g_G$ は前ノートの4コピー階数20射影の期待値。
+$g_G(T)=0$ は任意の1地点縮約に対するCayley超行列式が恒等的に0であることと同値。
+真正4体状態なら一般の1地点縮約が真正3体になる（前々ノートのペア局所化補題）。
+従って $g_G(T)=0$ の場合、3量子ビットSLOCC分類\cite{dur}により
+その縮約をW3にできる。
+局所可逆変換で
+\[
+ T=W_3\otimes\ket0+V\otimes\ket1,\qquad V=\sum_{i=0}^7v_i\ket i
+\]
+とおく。$i$ は3桁2進数。各脚を $(1,t)$ で縮約して
+超行列式の係数を比較すれば必要条件は
+\begin{align}
+ v_7&=0,\
+ m^2+n^2+k^2-2(mn+mk+nk)&=0,\
+ 4v_0m+(v_1-v_2)^2&=0,\
+ 4v_0n+(v_1-v_4)^2&=0,\
+ 4v_0k+(v_2-v_4)^2&=0,
+\end{align}
+ここで $m=v_3,n=v_5,k=v_6$。
+（この節の $n$ は正規形の係数でありレプリカ数ではない。）
+
+\begin{theorem}\label{thm:conic}
+真正4体状態で $g_G(T)=0$ なら、$T$ は $W_4$ または次の正規形に局所可逆同値：
+\begin{equation}\label{eq:conic}
+B(m,n,k)=\ket{1000}+\ket{0100}+\ket{0010}
++m\ket{0111}+n\ket{1011}+k\ket{1101},
+\qquad q(m,n,k)=0,
+\end{equation}
+ただし $q=m^2+n^2+k^2-2(mn+mk+nk)$ とし、
+$(m,n,k)\ne(0,0,0)$。逆に正規形は全て真正4体で $g_G=0$。
+係数の異なる正規形が互いに非同値だとは主張しない。
+\end{theorem}
+\begin{proof}
+$m=n=k=0$ なら必要条件から $v_1=v_2=v_4$。
+D脚の三角変換でこの共通係数のW3成分を引けば $V=v_0\ket{000}$ となり、
+真正4体性から $v_0\ne0$、W4に同値。
+$m,n,k$ のいずれかが非零で $v_0=0$ の場合も $v_1=v_2=v_4$ なので
+同様の三角変換で式\eqref{eq:conic}になる。
+
+残る $r=v_0\ne0$, $(m,n,k)\ne0$ の場合、
+$x=v_1-v_2$, $y=v_1-v_4$ とおくと
+$m=-x^2/(4r), n=-y^2/(4r), k=-(y-x)^2/(4r)$。
+少なくとも一方の $x,y$ は非零。
+A,B,C脚で $e_1\mapsto e_1+\alpha_i e_0$、
+$\alpha_A+\alpha_B+\alpha_C=0$ の変換はW3を保ち、2励起係数も保つ。
+新しい差は
+\[
+\begin{pmatrix}x'\\y'\end{pmatrix}
+=\begin{pmatrix}x\\y\end{pmatrix}
++\begin{pmatrix}m+n-k&2m\\2n&m+n-k\end{pmatrix}
+\begin{pmatrix}\alpha_A\\\alpha_B\end{pmatrix}
+=\begin{pmatrix}x\\y\end{pmatrix}
+\left(1-\frac{y\alpha_A+x\alpha_B}{2r}\right).
+\]
+$y\alpha_A+x\alpha_B=2r$ と選ぶと差が0。
+必要条件が変換後も成立し $m,n,k$ のいずれかが非零なので新しい $v_0$ も0。
+D脚の三角変換で共通のW3成分を引き正規形を得る。
+逆方向は4箇所の縮約超行列式がすべて $t^2 q(m,n,k)$
+になることを直接代入で確認できる。
+D脚の二つのスライスは独立、Dを縮約すると真正3体Wを得るため、
+元テンソルに非自明な積分解はない。
+\end{proof}
+四次検出がゼロでもW型とは限らない。例えば $B(1,1,4)$ は $q=0$ で
+全1地点縮約にGHZが現れないが、4体Wとは異なる。
+
+\subsection{平坦化行列式によるW軌道閉包の決定}
+$L,M,N$ をそれぞれ $AB|CD,AC|BD,AD|BC$ 平坦化の $4\times4$ 行列式とする。
+（この節の $M,N$ は前節の法・辺数とは別の記号。）
+正規形では
+\[
+ L=k(m-n),\qquad M=-n(k-m),\qquad N=-m(k-n).
+\]
+$q=0$ かつ3式が0なら $m=n=k=0$：
+3個とも非零なら全て等しいが $q=-3m^2$ は非零。
+ちょうど2個非零ならある行列式が非零、1個非零なら $q\ne0$。
+\begin{theorem}
+全20個のCayley係数 $C_{e,j}$ と $L,M,N$ の共通零集合は
+$\overline{\mathrm{GL}(2,\C)^4\cdot W_4}$ に等しい。
+\end{theorem}
+\begin{proof}
+W4ではこれらは全て0で、局所群不変な零集合なので軌道閉包でも0。
+逆に真正4体なら定理\ref{thm:conic}と上の行列式からW4に同値。
+積分解する場合、真正3体ブロックはW型でなければGHZ縮約がある。
+2個の非自明2体ブロックの積は別の二分割で平坦化階数4なので除外。
+残りは積、1ペア、またはW3と積脚の積であり、全てW4の局所制限（従って退化）で得られる。
+零テンソルも閉包に入る。
+\end{proof}
+これは集合としての定義であり、全消滅イデアルの生成や根基性の主張ではない。
+
+\section{新しいレプリカ射影}
+\subsection{4地点すべての局所ランクを検出}
+$n$ レプリカの全対称空間 $\mathcal K_n=\Sym^n(\mathcal V)$ 上で
+$P_i^{(n)}=\frac1{n!}\sum_{\sigma\in S_n}U_i(\sigma)$ とおく。
+\[
+ \boxed{R_{4,n}=\prod_{i=A,B,C,D}(I-P_i^{(n)}).}
+\]
+単地点射影は可換なので直交射影。局所階数1の脚があれば期待値は0。
+それ以外は $n\ge8$ に対し期待値が正の定数で下から抑えられる。
+実際、8コピーの互いに交わらない4対を各脚 $i$ に割り当て、
+各対の局所交換の反対称射影 $A_i=(I-U_i((2i-1,2i)))/2$ を考える。
+$A_iP_i^{(n)}=0$、四つの積は $R_{4,n}$ 以下（全レプリカ空間で）。
+規格化 $\psi=T/\|T\|$、$\rho_i=\Tr_{S\setminus i}\ket\psi\bra\psi$ に対し
+\[
+ \bra{\psi^{\otimes n}}R_{4,n}\ket{\psi^{\otimes n}}
+ \ge \prod_i\frac{1-\Tr\rho_i^2}{2}.
+\]
+コピー対が互いに素なので右辺は積に分解される。
+局所ランクが全て2なら右辺正。従って期待値による価格指数の検出に十分。
+包含排除を用いて射影階数は厳密に
+\[
+ \operatorname{rank}R_{4,n}=\binom{n+15}{15}
+ -4(n+1)\binom{n+7}{7}+6(n+1)^2\binom{n+3}{3}-3(n+1)^4 .
+\]
+例えば $n=2,3,4,8$ で階数 $1,48,651,319161$。
+
+\subsection{平坦化行列式の四次射影}
+$L,M,N$ の対称4レプリカRiesz双対のGram行列は、
+単項式 $z^\alpha$ のノルム二乗を $\alpha!/4!$ とする厳密計算で
+\[
+ G=\begin{pmatrix}1&1/2&-1/2\\1/2&1&1/2\\-1/2&1/2&1\end{pmatrix},
+ \quad G^2=\tfrac32G,\quad L-M+N=0.
+\]
+よって階数2の直交射影 $R_{\mathrm{flat}}$ の規格化期待値は
+\[
+ g_{\mathrm{flat}}(T)=\tfrac23(|L(\psi)|^2+|M(\psi)|^2+|N(\psi)|^2).
+\]
+前回の $g_G$ と合わせて $W_4$ 軌道閉包の所属判定ができる。
+これは価格の追加診断であり、$g_{\mathrm{flat}}>0$ だけから $w$ 以上を主張しない。
+
+\section{価格集合と更新演算子}
+$\mathcal Y_P$ は積と任意の1ペアを許す円錐の和集合。
+$\mathcal Y_{W3}$ は任意の3地点のW軌道閉包に積の第4脚を付したものの和集合。
+$h_W=H(W_3)$ とおく。正方形の3頂点は全て合同なのでこの値は共通。
+非零 $T$ の価格と零テンソルを合わせた集合 $\mathcal Z_h$ に対して
+\[
+\boxed{\sqrt2\le h<\beta_*:\quad
+\mathcal Z_h=\begin{cases}
+\mathcal Y_P& h<h_W,\\
+\mathcal Y_P\cup\mathcal Y_{W3}& h\ge h_W.
+\end{cases}}
+\]
+実際、全4局所階数2なら補題\ref{lem:deg}より下限 $\beta_*$。
+3地点だけの非自明ブロックはGHZかWで、GHZ価格 $w>\beta_*$。
+残るものは1ペア以下なので定式化が従う。
+これは未知の単一スカラー $h_W$ を除いた厳密分類であり、
+$h_W<\beta_*$ 自体を主張しない。
+
+前回の $Q_0,Q_E,Q_P,R_{G,n}$ を保持し、
+\[
+ \boxed{\mathcal O_{S,n}^{(3)}=
+ I+2^{n/2}Q_0+2^{n/\sqrt2}Q_E+2^{n\gamma_*/2}Q_P
+ +2^{n\beta_*/2}R_{4,n}+2^{nw/2}R_{G,n}.}
+\]
+\[
+ H_{(3)}(T)=\lim_{n\to\infty}\frac2n
+ \log_2\Tr(\rho_T^{\otimes n}\mathcal O_{S,n}^{(3)}),
+ \qquad \rho_T=\ket\psi\bra\psi.
+\]
+全項は正、各期待値は0または十分大きな $n$ に対して正の定数以上なので、
+最大の非零項の指数が支配する。従って全ての整合的なEGAS価格に対し
+$H_{(3)}(T)\le H(T)$。
+完全積、隣接・対角の単一ペア、GHZ3と積脚では厳密価格を返す。
+W3と積脚の下界は $\gamma_*$、W4と全4局所階数2かつGHZ縮約なしの場合は $\beta_*$。
+GHZ縮約ありなら $w$ 以上の確実な下界 $w$ を返す。
+2本の独立ペアでは実価格 $2$ または $2\sqrt2$ に対して $\beta_*$ を返すだけ。
+ここでの $H_{(3)}$ 自身が積加法性等を満たすとは主張しない。
+例えばGHZ4にも真の価格2ではなく $w$ を返す。
+
+\section{再現と未解決事項}
+\texttt{code/egas\_four\_body\_extension.py} は必要なCayley係数、
+局所三角変換、正規形の平坦化行列式、Gram行列、階数を厳密計算する。
+ハッシュ抽出率の数値評価と、小さい法での有限の誘導部分テンソル検査も行った。
+\texttt{results/egas\_four\_body\_extension.json} に記録した。
+有限試行では $n=11$ で $(r,s)=(4,1)$ と $(1,2)$ の誘導制限を
+別々に直接検査できたため、積で $n=22$ の $(4,2)$ を得た。
+この小さい実験から漸近定理を外挿していない。
+未証明なのは、真の $H(W_3)$ と $H(W_4)$ の厳密値、GHZとの厳密不等号、
+円錐曲線正規形の価格分類、一般の全スペクトル点と整合性の独立構成。
+今回の証明は通常の数学と厳密代数計算でありLean形式証明ではない。
+LuaTeX-jaがないため日本語PDFのコンパイルは未確認。
+
+\begin{thebibliography}{9}
+\bibitem{egas} OpenAI, Euclidean geometry in the asymptotic spectrum of tensors, 2026年11月24日版。
+\url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+\bibitem{vc} P. Vrana, M. Christandl, Asymptotic entanglement transformation between W and GHZ states,
+\url{https://arxiv.org/abs/1310.3244}.
+\bibitem{dur} W. Dür, G. Vidal, J. I. Cirac, Three qubits can be entangled in two inequivalent ways,
+Phys. Rev. A 62, 062314 (2000). \url{https://doi.org/10.1103/PhysRevA.62.062314}.
+\bibitem{behrend} F. A. Behrend, On sets of integers which contain no three terms in arithmetical progression,
+PNAS 32 (1946), 331--332. \url{https://doi.org/10.1073/pnas.32.12.331}.
+\end{thebibliography}
+\end{document}

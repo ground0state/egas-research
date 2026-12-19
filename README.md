@@ -30,6 +30,22 @@ python code/egas_w_ghz_extension.py
 全平面への整合性は追加条件であり、W状態の真のEGAS価格の厳密値や
 GHZとの厳密不等号は一般には未証明。前のノートは当時の記録として保持しました。
 
+## 続編第3編：W4の同時抽出とGHZ縮約零集合（2026-12-19）
+
+- [W4_price_extension.tex](W4_price_extension.tex)：四体・三体共有ラベルの同時抽出によるW4価格の下界 1.645815375、真正4体のW4への退化、GHZ縮約零集合の正規形、W4軌道閉包の代数的特徴付け、更新レプリカ射影。
+- [code/egas_four_body_extension.py](code/egas_four_body_extension.py)：Cayley係数、正規形への局所変換、平坦化行列式、射影Gram行列の厳密計算と有限ハッシュ検査。
+- [results/egas_four_body_extension.json](results/egas_four_body_extension.json)：厳密計算・数値下界・有限誘導制限の記録。
+
+再実行（結果JSONを更新します）:
+
+```sh
+python code/egas_four_body_extension.py
+```
+
+4地点の局所ランクが全て2なら価格は少なくとも 1.645815375。
+真のW3、W4価格の厳密値・GHZとの厳密な不等号、EGAS全体の演算子構成はまだ未証明です。
+正規形の分類は複素4量子ビットに限定します。
+
 ## TeX のビルド
 
 LuaLaTeX + LuaTeX-ja の日本語環境を想定しています。TeX Live の日本語コレクション

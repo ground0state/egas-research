@@ -1,0 +1,252 @@
+{
+  "chart": {
+    "W_slice_necessary_equations": [
+      "4*v7",
+      "v3**2 - 2*v3*v5 - 2*v3*v6 + v5**2 - 2*v5*v6 + v6**2",
+      "4*v0*v3 + v1**2 - 2*v1*v2 + v2**2",
+      "4*v0*v5 + v1**2 - 2*v1*v4 + v4**2",
+      "4*v0*v6 + v2**2 - 2*v2*v4 + v4**2"
+    ],
+    "conic": "k**2 - 2*k*m - 2*k*n + m**2 - 2*m*n + n**2",
+    "contraction_hyperdeterminants": [
+      "t**2*(k**2 - 2*k*m - 2*k*n + m**2 - 2*m*n + n**2)",
+      "t**2*(k**2 - 2*k*m - 2*k*n + m**2 - 2*m*n + n**2)",
+      "t**2*(k**2 - 2*k*m - 2*k*n + m**2 - 2*m*n + n**2)",
+      "t**2*(k**2 - 2*k*m - 2*k*n + m**2 - 2*m*n + n**2)"
+    ],
+    "flattening_determinants": [
+      "k*(m - n)",
+      "-n*(k - m)",
+      "-m*(k - n)"
+    ],
+    "radical_check": "m^4,n^4,k^4 in ideal (q, dets)"
+  },
+  "projectors": {
+    "Gram": [
+      [
+        "1",
+        "1/2",
+        "-1/2"
+      ],
+      [
+        "1/2",
+        "1",
+        "1/2"
+      ],
+      [
+        "-1/2",
+        "1/2",
+        "1"
+      ]
+    ],
+    "rank": 2,
+    "states": {
+      "W3_product": {
+        "normalized_det_values": [
+          "0",
+          "0",
+          "0"
+        ],
+        "g_flat": "0",
+        "g_all_8_lower": "0",
+        "g_G": "0",
+        "cut_ranks": [
+          2,
+          2,
+          2
+        ]
+      },
+      "GHZ3_product": {
+        "normalized_det_values": [
+          "0",
+          "0",
+          "0"
+        ],
+        "g_flat": "0",
+        "g_all_8_lower": "0",
+        "g_G": "1/48",
+        "cut_ranks": [
+          2,
+          2,
+          2
+        ]
+      },
+      "W4": {
+        "normalized_det_values": [
+          "0",
+          "0",
+          "0"
+        ],
+        "g_flat": "0",
+        "g_all_8_lower": "81/65536",
+        "g_G": "0",
+        "cut_ranks": [
+          2,
+          2,
+          2
+        ]
+      },
+      "GHZ4": {
+        "normalized_det_values": [
+          "0",
+          "0",
+          "0"
+        ],
+        "g_flat": "0",
+        "g_all_8_lower": "1/256",
+        "g_G": "1/72",
+        "cut_ranks": [
+          2,
+          2,
+          2
+        ]
+      },
+      "diagonal_Bell_pairs": {
+        "normalized_det_values": [
+          "1/16",
+          "0",
+          "-1/16"
+        ],
+        "g_flat": "1/192",
+        "g_all_8_lower": "1/256",
+        "g_G": "0",
+        "cut_ranks": [
+          4,
+          1,
+          4
+        ]
+      },
+      "conic_1_1_4": {
+        "normalized_det_values": [
+          "0",
+          "-1/147",
+          "-1/147"
+        ],
+        "g_flat": "4/64827",
+        "g_all_8_lower": "1296/5764801",
+        "g_G": "0",
+        "cut_ranks": [
+          3,
+          4,
+          4
+        ]
+      },
+      "conic_1_1_0": {
+        "normalized_det_values": [
+          "0",
+          "1/25",
+          "1/25"
+        ],
+        "g_flat": "4/1875",
+        "g_all_8_lower": "1296/390625",
+        "g_G": "0",
+        "cut_ranks": [
+          2,
+          4,
+          4
+        ]
+      },
+      "cluster": {
+        "normalized_det_values": [
+          "0",
+          "-1/16",
+          "-1/16"
+        ],
+        "g_flat": "1/192",
+        "g_all_8_lower": "1/256",
+        "g_G": "1/72",
+        "cut_ranks": [
+          2,
+          4,
+          4
+        ]
+      }
+    },
+    "all4_projection_ranks": {
+      "1": 0,
+      "2": 1,
+      "3": 48,
+      "4": 651,
+      "5": 4704,
+      "6": 23709,
+      "7": 94512,
+      "8": 319161
+    }
+  },
+  "W4_bounds": {
+    "rational_p_1_over_6": {
+      "p": 0.16666666666666666,
+      "a": 0.2777777777777778,
+      "joint_entropy": 1.970824505582651,
+      "modulus_exponent": 0.5592096634665862,
+      "gap": 0.003654107911030602,
+      "GHZ4_rate": 0.6500224216483541,
+      "GHZ3_rate": 0.2023827570011245,
+      "price_lb": 1.645533820168557
+    },
+    "threshold": {
+      "p": 0.1637935418031774,
+      "a": 0.27873548606560755,
+      "joint_entropy": 1.9686640393062644,
+      "modulus_exponent": 0.5574709721312151,
+      "gap": -1.1102230246251565e-16,
+      "GHZ4_rate": 0.6433081602034477,
+      "GHZ3_rate": 0.21041393484038662,
+      "price_lb": 1.6458153754290636
+    },
+    "uniform": {
+      "p": 0.25,
+      "a": 0.25,
+      "joint_entropy": 2.0,
+      "modulus_exponent": 0.5943609377704335,
+      "gap": 0.09436093777043353,
+      "GHZ4_rate": 0.8112781244591328,
+      "GHZ3_rate": 0.0,
+      "price_lb": 1.6225562489182657
+    }
+  },
+  "finite_extraction": [
+    {
+      "n": 11,
+      "l": 3,
+      "k": 2,
+      "M": 37,
+      "Gamma": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "trials": 32,
+      "N": 92400,
+      "r": 4,
+      "s": 1,
+      "value_per_copy": 0.36363636363636365,
+      "verified_induced": true
+    },
+    {
+      "n": 11,
+      "l": 3,
+      "k": 2,
+      "M": 31,
+      "Gamma": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "trials": 32,
+      "N": 92400,
+      "r": 1,
+      "s": 2,
+      "value_per_copy": 0.15519152556241342,
+      "verified_induced": true
+    }
+  ],
+  "finite_product_extraction": {
+    "n": 22,
+    "r": 4,
+    "s": 2,
+    "verified_by_tensor_product": true
+  }
+}
