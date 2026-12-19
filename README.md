@@ -1,14 +1,16 @@
 # Algebraic Low-Price Strata and Replica Operators in EGAS
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25423892.svg)](https://doi.org/10.5281/zenodo.25423892)
+
 An independent, AI-assisted research project on **Euclidean geometry in the asymptotic spectrum of tensors (EGAS)**, with mathematical constructions, explicit four-qubit results, and reproducible computational checks.
 
 This project studies compatible tensor prices, their algebraic sublevel sets, and the recovery of price information from observables on tensor powers. For a finite nondegenerate configuration $S$, the Euclidean price of a nonzero tensor is $H(T;S)=W(S)\log_2 F_S(T)$, where $W(S)$ is the normalized mean width and $F_S$ is a compatible spectral point. In particular, $W(S)=2$ for the unit square.
 
-**[Read the manuscript (PDF)](EGAS_paper.pdf)** · [LaTeX source](EGAS_paper.tex) · [Research notes (Japanese)](EGAS_research_notes.tex) · [Research history (Japanese)](HISTORY.md)
+**[Zenodo record (all versions)](https://doi.org/10.5281/zenodo.25423892)** · **[Read the manuscript (PDF)](EGAS_paper.pdf)** · [LaTeX source](EGAS_paper.tex) · [Research notes (Japanese)](EGAS_research_notes.tex) · [Research history (Japanese)](HISTORY.md)
 
 **Author:** Masafumi Abeta (independent researcher, Japan).
 
-**Research status:** Version 1.0, prepared for deposit as an independent, AI-assisted research manuscript dated 20 December 2026; **not peer-reviewed**. The general selection and extension results explicitly assume the existing EGAS existence theorem and do not prove that theorem independently. The mathematical proofs have not undergone independent validation or full formal verification. A general effective price-evaluation algorithm is not claimed.
+**Research status:** Version 1.0, an independent, AI-assisted research manuscript dated 20 December 2026; **not peer-reviewed**. The general selection and extension results explicitly assume the existing EGAS existence theorem and do not prove that theorem independently. The mathematical proofs have not undergone independent validation or full formal verification. A general effective price-evaluation algorithm is not claimed.
 
 ## Main contributions
 
@@ -140,11 +142,11 @@ General effective extraction of low-price ideals, arbitrary spectral-point evalu
 
 ## Citation and disclosure
 
-When referring to this work, please cite the manuscript title, date, and the specific repository commit or release used:
+To cite the work across all versions:
 
-> Abeta, M. *Algebraic Low-Price Strata and Replica Operators in the Euclidean Asymptotic Spectrum of Tensors*. Research manuscript, version 1.0, 20 December 2026. [ground0state/egas-research](https://github.com/ground0state/egas-research).
+> Abeta, M. (2026). *Algebraic Low-Price Strata and Replica Operators in the Euclidean Asymptotic Spectrum of Tensors*. Zenodo. https://doi.org/10.5281/zenodo.25423892
 
-The version 1.0 manuscript is prepared for a Zenodo deposit. A DOI will be added when available; none is claimed at present.
+**Concept DOI (all versions):** [10.5281/zenodo.25423892](https://doi.org/10.5281/zenodo.25423892). This DOI resolves to the latest version of the manuscript. For reproducibility, cite the version-specific DOI shown on the Zenodo record of the version you used, or identify the exact [repository commit](https://github.com/ground0state/egas-research/commits/main/) used for code and computational results.
 
 This is an independent research project developed with substantial assistance from ChatGPT in mathematical exploration, proof drafting, code generation, computational verification assistance, literature investigation, and manuscript preparation. It has not undergone independent peer review or full formal verification. The general construction relies on the original EGAS existence theorem. Please treat its claims as research results presented for scrutiny, rather than as externally certified theorems.
 
