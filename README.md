@@ -6,9 +6,9 @@ This project studies compatible tensor prices, their algebraic sublevel sets, an
 
 **[Read the manuscript (PDF)](EGAS_paper.pdf)** · [LaTeX source](EGAS_paper.tex) · [Research notes (Japanese)](EGAS_research_notes.tex) · [Research history (Japanese)](HISTORY.md)
 
-**Author:** ground0state (pseudonymous independent researcher).
+**Author:** Masafumi Abeta (independent researcher, Japan).
 
-**Research status:** Independent, AI-assisted research manuscript, dated 20 December 2026; **not peer-reviewed**. The general selection and extension results explicitly assume the existing EGAS existence theorem and do not prove that theorem independently. The mathematical proofs have not undergone independent validation or full formal verification. A general effective price-evaluation algorithm is not claimed.
+**Research status:** Version 1.0, prepared for deposit as an independent, AI-assisted research manuscript dated 20 December 2026; **not peer-reviewed**. The general selection and extension results explicitly assume the existing EGAS existence theorem and do not prove that theorem independently. The mathematical proofs have not undergone independent validation or full formal verification. A general effective price-evaluation algorithm is not claimed.
 
 ## Main contributions
 
@@ -142,9 +142,9 @@ General effective extraction of low-price ideals, arbitrary spectral-point evalu
 
 When referring to this work, please cite the manuscript title, date, and the specific repository commit or release used:
 
-> ground0state. *Algebraic Low-Price Strata and Replica Operators in the Euclidean Asymptotic Spectrum of Tensors*. Research manuscript, 20 December 2026. [ground0state/egas-research](https://github.com/ground0state/egas-research).
+> Abeta, M. *Algebraic Low-Price Strata and Replica Operators in the Euclidean Asymptotic Spectrum of Tensors*. Research manuscript, version 1.0, 20 December 2026. [ground0state/egas-research](https://github.com/ground0state/egas-research).
 
-No DOI is claimed for this repository at present.
+The version 1.0 manuscript is prepared for a Zenodo deposit. A DOI will be added when available; none is claimed at present.
 
 This is an independent research project developed with substantial assistance from ChatGPT in mathematical exploration, proof drafting, code generation, computational verification assistance, literature investigation, and manuscript preparation. It has not undergone independent peer review or full formal verification. The general construction relies on the original EGAS existence theorem. Please treat its claims as research results presented for scrutiny, rather than as externally certified theorems.
 
