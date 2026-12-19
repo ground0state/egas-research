@@ -1,4 +1,5 @@
 W3 old bound (1.5676290454497757, 1.5676290454497757) rational p=1/4 (1.587391372552304, 1.587391372552304)
 W4 old bound (1.6225562489182657, 1.6225562489182657) rational p=1/6 (1.645533820168557, 1.645533820168557)
 certified gamma_* interval (1.5877548870646379, 1.5877548870843763) beta_* interval (1.645815375406856, 1.6458153754509375)
+certified g4 derivative at p0 (-0.09162809203238781, -0.0916280918989994) (negative throughout admissible interval by strict concavity)
 All inequalities proved by exact rational interval arithmetic.

@@ -58,6 +58,7 @@ Degeneration to $W$ and asymptotic resource extraction have antecedents in \cite
 The invariant $J$ and flattening determinants below are classical four-qubit invariants \cite{lt}, the quartic contraction covariants belong to the known covariant theory \cite{blt,hlt}, and the $W_4$ orbit closure is the tangential Segre variety with previously studied equations \cite{oeding,or}. We make no novelty claim for these varieties or polynomials themselves. The square price classification, ideals for the particular unions of permitted pairs, their replica projectors and exact readout constitute the specific computed EGAS results. These comparisons identify related results rather than assert an exhaustive priority determination.
 
 \section{Notation and the Euclidean price axioms}\label{sec:notation}
+Throughout, complex inner products are conjugate-linear in the first argument and linear in the second.
 Write $T\succeq U$ if $U$ is obtained from $T$ by local linear maps. Direct sum $\oplus$ means block direct sum at every site, and the tensor product $\otimes$ groups factors at the same site. For a nonempty set $J$ of sites let
 \[
  \Delta_J(r)=\sum_{j=1}^r\bigotimes_{a\in J}e_j^a,
@@ -82,10 +83,10 @@ The price is unchanged when a trivial site is inserted or legs are grouped at a 
 
 We record a closure argument used below; it also appears in \cite[Lemma 2.1]{egas} and \cite[Corollary 2.4]{chnvz}.
 \begin{lemma}[Closed sublevel sets]\label{lem:closed}
-Over an algebraically closed field, for a fixed finite-dimensional tensor format, every set $Z_q=\{T:F_S(T)\le q\}$ with $q\ge1$ is a Zariski-closed cone. Consequently, prices are nonincreasing under local degeneration.
+Over an algebraically closed field, for a fixed finite-dimensional tensor format, the sublevel set $Z_q=\{T:F_S(T)\le q\}$ is Zariski closed for every real $q$. It is a cone for $q\ge0$; more precisely, $Z_q=\{0\}$ for $0\le q<1$ and $Z_q=\varnothing$ for $q<0$. Consequently, prices are nonincreasing under local degeneration.
 \end{lemma}
 \begin{proof}
-For every $n$, the span of $U^{\otimes n}$ with $U\in Z_q$ contains $T^{\otimes n}$ for every $T$ in the Zariski closure of $Z_q$: linear functionals annihilating that span define the degree-$n$ homogeneous polynomials vanishing on $Z_q$. If the tensor format has total dimension $D$, this span has dimension at most $\binom{n+D-1}{D-1}$. Hence $T^{\otimes n}$ is an ordinary sum of at most that many scalar multiples of powers of tensors from $Z_q$. Ordinary sums in a fixed format are restrictions of block direct sums. By \eqref{eq:axioms}, invariance under nonzero scalar multiplication, and taking $n$th roots,
+The descriptions for $q<1$ follow from $F_S(0)=0$ and $F_S(T)\ge1$ for nonzero $T$; both sets are Zariski closed. For $q\ge1$, scalar invariance makes $Z_q$ a cone. For every $n$, the span of $U^{\otimes n}$ with $U\in Z_q$ contains $T^{\otimes n}$ for every $T$ in the Zariski closure of $Z_q$: linear functionals annihilating that span define the degree-$n$ homogeneous polynomials vanishing on $Z_q$. If the tensor format has total dimension $D$, this span has dimension at most $\binom{n+D-1}{D-1}$. Hence $T^{\otimes n}$ is an ordinary sum of at most that many scalar multiples of powers of tensors from $Z_q$. Ordinary sums in a fixed format are restrictions of block direct sums. By \eqref{eq:axioms}, invariance under nonzero scalar multiplication, and taking $n$th roots,
 \[
  F_S(T)\le \lim_{n\to\infty}\binom{n+D-1}{D-1}^{1/n}q=q.
 \]
@@ -104,7 +105,7 @@ The existence theorem in \cite[Theorems 1.1 and 6.1]{egas} is used here, not rep
 where $\Q^{(\N)}$ consists of finitely supported rational sequences. It is countable and dense in $E$. The selection below is made once for each characteristic. The resulting family need not be canonical or computable.
 
 \subsection{Closed constraints on the countable seed}
-Enumerate the pairs $(S_j,T_j)$ of finite positive-diameter subsets of $K_0$ and finite tensor arrays over $k_0$, with specified local dimensions and bases. For $T_j\ne0$ constrain $1\le u_j\le\prod_{a\in S_j}\dim V_a$; for $T_j=0$ set $u_j=0$. Their countable product $B$ is compact and metrizable. Impose all conditions in \eqref{eq:axioms}, including the prescribed shared-label values, and the consistency equations
+Enumerate the pairs $(S_j,T_j)$, where $S_j$ is a finite positive-diameter subset of $K_0$ and $T_j$ is a finite tensor array over $k_0$ in its grouped representation, with exactly one local tensor factor per distinct site of $S_j$ and specified local dimensions and bases. For $T_j\ne0$ constrain $1\le u_j\le\prod_{a\in S_j}\dim V_a$; for $T_j=0$ set $u_j=0$. Their countable product $B$ is compact and metrizable. Impose all conditions in \eqref{eq:axioms}, including the prescribed shared-label values, and the consistency equations
 \begin{equation}\label{eq:compat}
  u(S,T)^{W(S)}=u(S',\iota T)^{W(S')}\quad(S\subset S')
 \end{equation}
@@ -166,7 +167,7 @@ A polynomial $P$ vanishes on the image if and only if $P\circ f$ vanishes on $X_
 Formula \eqref{eq:field} extends the chosen system to $(L,K)$ for any $L/k_0$. In particular, for an arbitrary field $k$ of characteristic $p$, choose an algebraic closure $\bar k$ and identify the algebraic closure of its prime field with $k_0$. Restrict the resulting system on $\bar k$ to $k$-tensors. This specifies a compatible EGAS system on every pair $(k,K)$ in the original existence theorem.
 \end{theorem}
 \begin{proof}
-For direct sum and tensor product use the joint relation variety $X_{T,U}$, not the product of the two individual varieties. Its coordinate projections are dominant by Lemma~\ref{lem:relimage}. By Lemma~\ref{lem:closed}, the sets where the seed evaluations are strictly greater than their respective suprema minus $\epsilon$ are nonempty open subsets of $X_T,X_U$. Their inverse images intersect in a nonempty open of the irreducible joint variety, and contain a $k_0$-point. At this point the seed sum or product approaches the required sum or product of the suprema. Conversely, every point of the joint variety maps to an output evaluation bounded by that sum or product. Lemma~\ref{lem:relimage} and Zariski closedness of the bounded sublevel preserve the upper bound on all of $X_{T\oplus U}$ or $X_{T\otimes U}$. This proves both identities; the case of a zero input follows directly from $F(0)=0$.
+For direct sum and tensor product use the joint relation variety $X_{T,U}$, not the product of the two individual varieties. Its coordinate projections are dominant by Lemma~\ref{lem:relimage}. Write $s_T=F_S^L(T)$ and $s_U=F_S^L(U)$. By Lemma~\ref{lem:closed}, for each $\epsilon>0$ the sets where the seed evaluations are strictly greater than $s_T-\epsilon$ and $s_U-\epsilon$ are nonempty Zariski-open subsets of $X_T,X_U$, respectively. The lemma applies even when either threshold is below one. Their inverse images intersect in a nonempty open of the irreducible joint variety, and contain a $k_0$-point. At this point the seed sum or product approaches the required sum or product of the suprema. Conversely, every point of the joint variety maps to an output evaluation bounded by that sum or product. Lemma~\ref{lem:relimage} and Zariski closedness of the bounded sublevel preserve the upper bound on all of $X_{T\oplus U}$ or $X_{T\otimes U}$. This proves both identities; the case of a zero input follows directly from $F(0)=0$.
 
 For restriction $U=(\bigotimes_i A_i)T$, use the joint tuple of $T$ and the matrices $A_i$ and the polynomial map giving the restricted array. At every $k_0$-point its output value is at most the input supremum, hence the entire relation variety of $U$ has this bound by Lemma~\ref{lem:relimage} and closedness. The unit and shared labels have seed coefficients, preserving normalizations. Insertion of trivial factors and grouping of coincident legs act by linear embeddings or isomorphisms, respectively, and identify the relation varieties with their images. For nonzero $T$, equivalently
 \[
@@ -204,7 +205,7 @@ Define $\chi_{n,q}(T)=\dim_k\operatorname{span}_k\{\pi_{n,q}(T^{\otimes n})\}\in
 This is a real-valued quotient-rank readout, not an inner-product expectation over the field $k$.
 \end{theorem}
 \begin{proof}
-If $T\in Z_q^k$, then $\chi_{n,q}(T)=0$ for every $n$. Otherwise Theorem~\ref{thm:generalstrata} gives a homogeneous polynomial $P$ over $k$, of degree $d$, vanishing on $Z_q^k$ but not at $T$. Choose a linear form $\lambda$ with $\lambda(T)\ne0$. For $n\ge d$, $P\lambda^{n-d}$ vanishes on $Z_q^k$ and not at $T$. Every homogeneous polynomial of degree $n$ is evaluation of a linear functional on $V^{\otimes n}$ at $U^{\otimes n}$: choose an ordered tensor coordinate for each monomial. No division by factorials or symmetrization is needed. Thus $T^{\otimes n}\notin B_{n,q}^k$ for all $n\ge d$ and $\chi_{n,q}(T)=1$ eventually. The same indicator is obtained using any linear idempotent with kernel $B_{n,q}^k$, so it is independent of complement choices.
+If $T\in Z^k_{S,q}$, then $\chi_{n,q}(T)=0$ for every $n$. Otherwise Theorem~\ref{thm:generalstrata} gives a homogeneous polynomial $P$ over $k$, of degree $d$, vanishing on $Z^k_{S,q}$ but not at $T$. Choose a linear form $\lambda$ with $\lambda(T)\ne0$. For $n\ge d$, $P\lambda^{n-d}$ vanishes on $Z^k_{S,q}$ and not at $T$. Every homogeneous polynomial of degree $n$ is evaluation of a linear functional on $V^{\otimes n}$ at $U^{\otimes n}$: choose an ordered tensor coordinate for each monomial. No division by factorials or symmetrization is needed. Thus $T^{\otimes n}\notin B_{n,q}^k$ for all $n\ge d$ and $\chi_{n,q}(T)=1$ eventually. The same indicator is obtained using any linear idempotent with kernel $B_{n,q}^k$, so it is independent of complement choices.
 
 For $s=F_S^k(T)\ge1$, terms with $q_j\ge s$ are zero. The sum including the identity term is bounded by $(n+1)s^n$. For each fixed $q_j<s$, it is at least $q_j^n$ for all sufficiently large $n$. Take $n$th roots and use rational density. The case $s=1$ is immediate. This proves \eqref{eq:alglimit}.
 \end{proof}
@@ -299,7 +300,26 @@ and $p_0\in(0,1/4)$ is the unique root of $(h(p)+(1-p)\log_2 3-h((1-p)/3))/2-2(1
 \]
 \end{theorem}
 \begin{proof}
-Apply Lemma~\ref{lem:star} with center $B$ and leaves $A,C$. Additivity, restriction monotonicity and the shared-label law give $H(W_3)\ge w h(p)+d(h(a)-h(p))$. Rational $p$ are dense, and the bound extends by continuity. Next take center $D$ and leaves $A,B,C$ to obtain $H(W_4)\ge 2h(p)+w(h(a)-h(p))$ for every rational admissible $p$. The derivative of $\mathsf H_3-h(a)$ is $\log_2(a^{2/3}(1-a)^{1/3}/p)>0$ on $(0,1/4)$; the full left-hand side of the root equation is strictly increasing, and has signs negative at 0 and positive at $1/4$. Rational permitted values approach $p_0$ from above, giving \eqref{eq:beta}. For both upper bounds $W_k$ is a local degeneration of $G_k$: use the first-order expression $t^{-1}((e_0+t e_1)^{\otimes k}-e_0^{\otimes k})$. Apply Lemma~\ref{lem:closed} and the shared-label law.
+Apply Lemma~\ref{lem:star} with center $B$ and leaves $A,C$. Additivity, restriction monotonicity and the shared-label law give $H(W_3)\ge w h(p)+d(h(a)-h(p))$. Rational $p$ are dense, and the bound extends by continuity. Next take center $D$ and leaves $A,B,C$ to obtain $H(W_4)\ge 2h(p)+w(h(a)-h(p))$ for every rational admissible $p$. The derivative of $\mathsf H_3-h(a)$ is $\log_2(a^{2/3}(1-a)^{1/3}/p)>0$ on $(0,1/4)$; the full left-hand side of the root equation is strictly increasing, and has signs negative at 0 and positive at $1/4$. Rational permitted values approach $p_0$ from above, giving \eqref{eq:beta}.
+
+In fact $p_0$ maximizes this particular four-party lower-bound function over the entire closed admissible interval $[p_0,1/4]$. To see this without relying on numerical derivatives, put
+\[
+ g_4(p)=w h((1-p)/3)+(2-w)h(p).
+\]
+Its derivative and second derivative on $(0,1/4)$ are
+\[
+ \begin{aligned}
+ g_4'(p)&=(2-w)\log_2\frac{1-p}{p}-\frac w3\log_2\frac{2+p}{1-p},\\
+ g_4''(p)&=(2-w)h''(p)+\frac w9 h''((1-p)/3)<0.
+ \end{aligned}
+\]
+At $p=4/25$ the root function $(\mathsf H_3-h(a))/2-2a$ is negative: after exponentiation this is equivalent to $3^{18}<2^9 7^7$, an exact integer inequality. Thus $p_0>4/25$. Since $w>17/10$, $\log_2(21/4)<5/2$ and $\log_2(18/7)>4/3$ (the last two follow by squaring and cubing, respectively),
+\[
+ g_4'(4/25)<\frac3{10}\frac52-\frac{17}{30}\frac43=-\frac1{180}<0.
+\]
+Strict concavity now implies $g_4'<0$ on $[p_0,1/4]$. Hence the maximum in the stated extraction family is $\beta_*=g_4(p_0)$. This does not establish equality with the actual EGAS price.
+
+For both upper bounds $W_k$ is a local degeneration of $G_k$: use the first-order expression $t^{-1}((e_0+t e_1)^{\otimes k}-e_0^{\otimes k})$. Apply Lemma~\ref{lem:closed} and the shared-label law.
 \end{proof}
 The function in \eqref{eq:gamma} is strictly concave on the interior and its maximizing argument is the unique zero of
 \[
@@ -312,7 +332,7 @@ It has opposite endpoint signs. The exact rational interval computation in Appen
  1.58775488706 &<\gamma_*<1.58775488709,\\
  1.64581537540 &<\beta_*<1.64581537546.
 \end{align*}
-The previous single-shared-label bound from the asymptotic subrank of $W_k$ \cite{vc} is $w h(1/3)=1.567629045\ldots$ for three sites and $2h(1/4)=1.622556248\ldots$ for four. Both improvements also have simple rational witnesses: $p=1/4$ in \eqref{eq:gamma} yields $1.587391372\ldots$, and $p=1/6$ in \eqref{eq:beta}'s underlying expression yields $1.645533820\ldots$, with admissibility equivalent to $13^{13}>2^{20}5^{10}3^3$.
+The same rational interval computation verifies $-0.091628093<g_4'(p_0)<-0.091628091$. The previous single-shared-label bound from the asymptotic subrank of $W_k$ \cite{vc} is $w h(1/3)=1.567629045\ldots$ for three sites and $2h(1/4)=1.622556248\ldots$ for four. Both improvements also have simple rational witnesses: $p=1/4$ in \eqref{eq:gamma} yields $1.587391372\ldots$, and $p=1/6$ in \eqref{eq:beta}'s underlying expression yields $1.645533820\ldots$, with admissibility equivalent to $13^{13}>2^{20}5^{10}3^3$.
 
 \begin{proposition}[Minimum on a fixed triangle]\label{prop:triangle}
 Among spectral points on the three sites alone with the prescribed binary wire prices of the triangle, the minimum price of $W_3$ is $\gamma_*$. This does not assert that the minimizing point extends to a compatible plane price system.
@@ -359,12 +379,12 @@ Theorem~\ref{thm:strata} excludes all four-full-rank tensors. A genuine three-qu
 
 \section{Low-price ideals and explicit replica projectors}\label{sec:replica}
 \subsection{Synchronized permutations}
-Equip $V=(\C^2)^{\otimes4}$ with its standard inner product (linear in the second entry) and use the globally symmetric replica space $\mathcal K_n=\Sym^n(V)$, embedded into $\bigotimes_a(\C^2)^{\otimes n}$ by regrouping. Write $U_a(\sigma)$ for the local permutation of $n$ replicas and set
+Equip $V=(\C^2)^{\otimes4}$ with its standard inner product and use the globally symmetric replica space $\mathcal K_n=\Sym^n(V)$, embedded into $\bigotimes_a(\C^2)^{\otimes n}$ by regrouping. Write $U_a(\sigma)$ for the local permutation of $n$ replicas and set
 \[
  P_a=\frac1{n!}\sum_{\sigma\in\mathfrak S_n}U_a(\sigma),\qquad
  P_{ab}=\frac1{n!}\sum_{\sigma\in\mathfrak S_n}U_a(\sigma)U_b(\sigma).
 \]
-For a cone $Y$ let $B_n(Y)=\operatorname{span}\{T^{\otimes n}:T\in Y\}$. Polarization gives
+For a cone $Y$ let $B_n(Y)=\operatorname{span}\{T^{\otimes n}:T\in Y\}\subseteq\mathcal K_n$, $P_{n,Y}=P_{B_n(Y)}$, and $Q_{n,Y}=I-P_{n,Y}$ on $\mathcal K_n$. Polarization gives
 \begin{align*}
  B_n(Y_0)&=\bigotimes_a\Sym^n(\C^2),\\
  B_n(Y_{ab})&=\Sym^n(\C^2\otimes\C^2)\otimes\Sym^n(\C^2)\otimes\Sym^n(\C^2).
@@ -460,7 +480,7 @@ Membership in a cone forces its complementary projection expectation to vanish; 
 
 
 \begin{corollary}[Three-copy tests and a bounded price observable]\label{cor:bounded}
-For each of the three cones $Z=Y_0,Y_E,Y_P$, membership is equivalent to
+For each of the three cones $Z=Y_0,Y_E,Y_P$ and every nonzero $T$ with $\psi=T/\|T\|$, membership is equivalent to
 \[
  \langle\psi^{\otimes3},Q_{3,Z}\psi^{\otimes3}\rangle=0 .
 \]
@@ -471,8 +491,10 @@ For every $n$, define the positive bounded Hermitian observable
 Its spectrum is contained in $\{0,1,\sqrt2,\gamma_*\}$ and its expectation converges to $\min\{H(T),\gamma_*\}$. For a fixed normalized tensor outside one of the three cones, write $p_Z=\langle\psi^{\otimes3},Q_{3,Z}\psi^{\otimes3}\rangle>0$. The probability of not detecting nonmembership using $n$ copies and the corresponding projection is at most $(1-p_Z)^{\lfloor n/3\rfloor}$.
 \end{corollary}
 \begin{proof}
-Theorem~\ref{thm:ideals} gives homogeneous generators of degrees at most three. For any nonmember, multiply a nonzero separating generator by enough powers of a linear form nonzero at $T$ to obtain a separating cubic. This proves the exact three-copy test. If $P_{n,Z}$ projects onto the power span, then
-$B_{n,Z}\subset B_{3,Z}^{\otimes\lfloor n/3\rfloor}\otimes V^{\otimes(n\bmod3)}$.
+Theorem~\ref{thm:ideals} gives homogeneous generators of degrees at most three. For any nonmember, multiply a nonzero separating generator by enough powers of a linear form nonzero at $T$ to obtain a separating cubic. This proves the exact three-copy test. After regrouping consecutive copies in blocks of three, the power spans satisfy
+\[
+ B_n(Z)\subseteq B_3(Z)^{\otimes\lfloor n/3\rfloor}\otimes V^{\otimes(n\bmod3)}.
+\]
 The squared projection of $\psi^{\otimes n}$ onto this larger space is $(1-p_Z)^{\lfloor n/3\rfloor}$, proving the probability bound. If a tensor belongs to $Z$ the complementary expectation is identically zero. The three projections are nested since the three cones are nested; their complements are nested commuting projections. Hence the possible spectral values of $\widehat H_n$ are the four cumulative sums of its coefficients, and the expectation converges to the claimed truncation. These are exact zero/nonzero tests of ideal probabilities, not a uniform finite-sample decision procedure: $p_Z$ can approach zero near a cone.
 \end{proof}
 
@@ -570,7 +592,7 @@ What remains open here is effective extraction of general low-price ideals, effe
 \section{Reproducibility and verification}\label{app:repro}
 The supplementary package contains Python/SymPy scripts and full rational generator data. Run \texttt{egas\_low\_price\_generators.py} with arguments 4 and 6 in separate directories. It uses rational nullspaces, row reduction, and Gr\"obner bases. The Hilbert numerator is computed from leading monomials by the recurrence in Theorem~\ref{thm:ideals}. The complete regenerated JSON files agreed exactly with the previously saved lists and Hilbert numerators. Separately, \texttt{verify\_low\_price.py} checks generator substitutions, Hilbert formulas and small replica ranks; its floating-point checks of sample two-replica expectations are sanity checks only.
 
-The scripts \texttt{egas\_w\_ghz\_extension.py} and \texttt{egas\_four\_body\_extension.py} contain exact checks of the hyperdeterminant Riesz Gram matrix, slice and shear equations, flattening determinants and examples. These symbolic tests were rerun against saved data. Finite hashing examples are not used in the asymptotic proof. Finally \texttt{verify\_bound\_intervals.py} uses rational interval arithmetic to certify the roots and price intervals in Theorem~\ref{thm:bounds}, bounding logarithms by series with explicit remainders and the square root by rational endpoints. These decimals are not hypotheses of any theorem. The supplementary logs document these reproducible computer-algebra checks; the manuscript has not been formally verified in a proof assistant.
+The scripts \texttt{egas\_w\_ghz\_extension.py} and \texttt{egas\_four\_body\_extension.py} contain exact checks of the hyperdeterminant Riesz Gram matrix, slice and shear equations, flattening determinants and examples. These symbolic tests were rerun against saved data. Finite hashing examples are not used in the asymptotic proof. Finally \texttt{verify\_bound\_intervals.py} uses rational interval arithmetic to certify the roots, price intervals, and four-party endpoint derivative in Theorem~\ref{thm:bounds}, bounding logarithms by series with explicit remainders and the square root by rational endpoints. These decimals are not hypotheses of any theorem. The supplementary logs document these reproducible computer-algebra checks; the manuscript has not been formally verified in a proof assistant.
 
 \begin{thebibliography}{99}
 \bibitem{egas}
