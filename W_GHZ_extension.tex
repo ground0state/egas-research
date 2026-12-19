@@ -1,0 +1,327 @@
+% !TEX program = lualatex
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,hyperref}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{補題}
+\renewcommand{\proofname}{証明}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\title{EGAS研究ノート・続編\\
+\large W状態の幾何学的下界の改善とGHZ検出のレプリカ射影}
+\author{対話研究の検討記録}
+\date{2026年12月19日}
+\begin{document}
+\maketitle
+\begin{abstract}
+単位正方形の3頂点、すなわち辺長 $(1,1,\sqrt2)$ の直角三角形上の
+W状態に対し、GHZ資源と対角線ワイヤーを同時に抽出する漸近制限を構成する。
+これにより価格の一様下界を $1.567629045$ から $1.587754887$ に改善する。
+固定した3地点でワイヤー価格だけを規定したスペクトル点のクラスでは
+この下界は最小値として達成されるが、平面全体のEGAS価格の最小値とは限らない。
+Cayley hyperdeterminant の全ての1地点縮約に対する係数20個を計算し、
+4レプリカの直交射影の期待値からGHZ型縮約を検出する。
+これを用いて以前の低価格演算子を更新する。
+真のEGAS価格における W と GHZ の厳密な不等号は一般には未証明のままである。
+\end{abstract}
+\section{設定}
+前ノート \texttt{EGAS\_research\_notes.tex} と同じく、$k=\C$、
+$S=\{A,B,C,D\}$ を単位正方形の頂点、$B$ が三角形 $ABC$ の直角の頂点とする。
+\[
+ d=d(A,C)=\sqrt2,\qquad w=W(ABC)=1+1/\sqrt2,\qquad W(S)=2.
+\]
+\[
+ W_3=\ket{100}+\ket{010}+\ket{001},\qquad
+ G_3=\ket{000}+\ket{111}.
+\]
+EGAS の整合条件 \cite{egas} により $H(G_3)=w$。
+$W_3$ は $G_3$ の退化（$(e_0+t e_1)^{\otimes3}-e_0^{\otimes3}$ の一次係数）
+なので、閉包単調性により $H(W_3)\le w$。
+以前の漸近サブランクを用いた下界は
+$\gamma=w h_2(1/3)=1.5676290454497757\ldots$
+（$h_2$ は二値エントロピー）。これを改良する。
+
+\section{長い対角線のワイヤーとGHZの同時抽出}
+\begin{theorem}\label{thm:laser}
+$0<p<1/3$、$a=(1-p)/2$ とする。$n\to\infty$ の適切な整数列について
+\[
+ W_3^{\otimes n}\succeq \Delta_{ABC}(r_n)\otimes E_{AC}(s_n)
+\]
+であり、
+\[
+ \liminf_{n\to\infty}\frac{\log_2 r_n}{n}\ge h_2(p),
+ \qquad
+ \liminf_{n\to\infty}\frac{\log_2 s_n}{n}\ge h_2(a)-h_2(p).
+\]
+従って任意のEGAS価格は
+\begin{equation}
+ H(W_3)\ge w h_2(p)+d\bigl(h_2(a)-h_2(p)\bigr)
+ = d h_2(a)+(w-d)h_2(p).
+ \label{eq:bound}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$k=np,\ell=(n-k)/2$ が整数になる列をまず有理数 $p$ で考える。
+$W_3^{\otimes n}$ の成分は $[n]$ の3分割 $(I,J,K)$ を表す（各位置でちょうど1脚が1）。
+局所ハミング重みにより $|I|=|K|=\ell, |J|=k$ の部分に制限する。
+3部ハイパーグラフの頂点数は
+\[
+ L_A=L_C=\binom n\ell,\qquad L_B=\binom nk,
+\]
+頂点次数は
+\[
+ D_A=D_C=\binom{n-\ell}k,\quad D_B=\binom{n-k}\ell,quad
+ N=L_A D_A=L_B D_B
+\]
+（$N$ は辺数）。
+$M$ を $8D_A\le M\le16D_A+2$ の範囲の奇素数に選ぶ
+（Bertrandの定理）。Behrendの構成 \cite{behrend} により
+$\mathbb Z/M\mathbb Z$ の中に3項等差数列を含まない集合 $\Gamma$ で
+$|\Gamma|=M^{1-o(1)}$ を取れる。
+整数区間 $[0,M/2)$ の中の等差数列なし集合を用いれば法 $M$ でも成立する。
+
+独立一様な $q_1,\ldots,q_n,u,v\in\mathbb Z/M\mathbb Z$ を選び、
+\[
+ f_A(I)=u+\sum_{i\in I}q_i,\quad f_B(J)=v+\sum_{j\in J}q_j,\quad
+ f_C(K)=\frac{u+v+\sum_{i\notin K}q_i}{2}.
+\]
+全ての辺で $f_A+f_B=2f_C$。
+各部でハッシュが $\Gamma$ に属する頂点のみ残すと、
+残る各辺では3つのハッシュが等しい。
+固定辺の残存確率は $\eta=|\Gamma|/M^2$。
+その辺の残存を条件にしても $q_i$ は独立一様である：
+任意の $q_i$ と共通ハッシュ $g\in\Gamma$ に対して $u,v$ がただ一通り決まるからである。
+異なる辺が1頂点を共有している場合、もう一つの辺が残る条件は
+非零の差集合に対応する $q$ の線形形式が0となることなので、条件付き確率は $1/M$。
+
+最初の残存グラフでA部またはC部の次数が2以上の頂点を全て除去する。
+残る辺数 $X$ は
+\[
+ \mathbb E X\ge N\eta(1-(2D_A-2)/M)\ge 3N\eta/4.
+\]
+除去前のB部の頂点 $j$ の次数を $X_j$ とすれば、上の条件付き確率から
+\[
+ \mathbb E\sum_j X_j^2=N\eta\left(1+\frac{D_B-1}{M}\right).
+\]
+高次数の中心 ($X_j>U=8(1+D_B/M)$) に属する残存辺をさらに除けば、
+失う辺数の期待値は $\mathbb E\sum X_j^2/U\le N\eta/8$。
+低次数の中心（除去後の次数 $<L=D_B\eta/8$）を除くと、
+失う辺は高々 $L_B L=N\eta/8$。
+従って少なくとも $N\eta/2$ 辺をもつ結果が存在し、
+残った中心数は $r_n\ge N\eta/(2U)$、各中心に少なくとも $L$ 辺が残る。
+各中心で $s_n=\max(1,\lfloor L\rfloor)$ 本の辺を選ぶ。
+A部とC部は次数1なので、別の中心との交差辺は一切ない。
+追加の頂点削除により、誘導部分テンソルは
+$\sum_{j=1}^{r_n}\sum_{b=1}^{s_n}e_{j,b}^A\otimes e_j^B\otimes e_{j,b}^C$、
+すなわち $\Delta_{ABC}(r_n)\otimes E_{AC}(s_n)$ に等しい。
+
+$D_B/D_A=L_A/L_B$ は指数的に増加し、$M=\Theta(D_A)$、
+$|\Gamma|/M=2^{-o(n)}$。従って
+$r_n\ge L_B2^{-o(n)}$、$s_n\ge (L_A/L_B)2^{-o(n)}$ が得られる。
+Stirling 近似と連続性で一般の $p$ も扱える。
+価格の積加法性、制限単調性、ワイヤーと共有ラベルの価格から
+式\eqref{eq:bound}が従う。
+\end{proof}
+この証明は抽出に必要な局所縮約を明示しており、
+未知のスペクトル点の値やエントロピー汎関数の加法性を仮定していない。
+
+\section{数値最適化と固定三点での最小性}
+\[
+ g(p)=\sqrt2\,h_2((1-p)/2)+(1-1/\sqrt2)h_2(p).
+\]
+厳密凹性から最大値は一意。停留方程式は
+\[
+ (1-1/\sqrt2)\log_2((1-p)/p)
+ = (1/\sqrt2)\log_2((1+p)/(1-p)).
+\]
+数値解と抽出率は
+\begin{align*}
+ p_*&=0.237252052556591\ldots,\
+ a_*&=0.381373973721705\ldots,\
+ \log_2r_n/n&\gtrsim0.790440597216500,\
+ \log_2s_n/n&\gtrsim0.168566042487283,\
+ \gamma_*:=g(p_*)&=1.587754887074507\ldots.
+\end{align*}
+$\gamma_*<w$ であり、
+\[
+ \boxed{\gamma_*\le H(W_3)\le w=1.707106781186548\ldots.}
+\]
+定理\ref{thm:laser}の下界には数値最適化の誤差を除く厳密な意味がある。
+例えば $p=1/4$ を代入しても従来の $\gamma$ より厳密に大きい下界が得られる。
+
+さらに固定した三点上のスペクトル点のうち、
+$H(E_{AB}(2))=H(E_{BC}(2))=1$、$H(E_{AC}(2))=\sqrt2$ のみを規定した集合
+を考える。Christandl--Vrana--Zuiddam の量子汎関数 \cite{cvz} で
+\[
+ \theta_A=\theta_C=\frac{1}{\sqrt2 w},\quad
+ \theta_B=\frac{1-1/\sqrt2}{w},\quad
+ F_\theta(T)=2^{\sup_{\psi\sim_{\rm loc}T}\sum_i\theta_i S(\rho_i)}
+\]
+（軌道閉包で最大化しても同じ）とおく。
+$w\log_2 F_\theta$ はこれらの3本のワイヤー価格を全て再現する。
+任意のW型状態は局所ユニタリを選んで
+$c_0\ket{000}+c_A\ket{100}+c_B\ket{010}+c_C\ket{001}$ と書ける：
+W状態を局所可逆変換した際、各地点の旧 $e_0$ の像を新基底の第1方向とすればよい。
+規格化後の1の確率 $p_i$ は $\sum p_i\le1$、
+$S(\rho_i)\le h_2(p_i)$（対角成分の確率のエントロピーによる上界）。
+最大では $\sum p_i=1$、$p_A=p_C$ とでき、
+$c_0=0$ のW型により等号を実現する。
+従って $w\log_2F_\theta(W_3)=\gamma_*$。
+定理\ref{thm:laser}と組み合わせると、固定三点でワイヤー価格のみを規定した
+スペクトル点全体における価格の最小値が $\gamma_*$ と確定する。
+
+\paragraph{平面全体との整合性についての重要な区別.}
+この量子汎関数それ自体を全平面のEGASに延長することはできない。
+$F_\theta$ を三点上の価格全体として固定すると、等しい局所対数次元の
+価格の上限は $w$（各局所エントロピーは次元の対数以下、GHZで達成）である。
+原典の定理3.1の星拡張と定理4.3のCAT(0)拡張を
+三点および辺 $AC$ の中点 $M$ を含むスペクトル空間に適用する。
+価格がそのまま延長されたと仮定すると、新点 $P$ が
+$d(P,A)+d(P,B)+d(P,C)=w$ を満たす。三角不等式の等号から
+$d(P,A)=d(P,C)=1/\sqrt2$、$d(P,B)=1-1/\sqrt2$。
+CAT(0) 空間の測地線の一意性により $P=M$ だが、
+既存平面の $d(M,B)=1/\sqrt2$ と矛盾する。
+すなわち固定三点スペクトルの最小値を全平面EGASにそのまま採用することはできない。
+ただし、別のスペクトル点がW状態単独に対して $\gamma_*$ を達成することは排除していない。
+真のEGASにおける $H(W_3)$ の等号と $H(W_3)<w$ は未証明。
+
+\section{四次のGHZ検出射影}
+三量子ビット $U\in(\C^2)^{\otimes3}$ の成分を $u_{ijk}$ とし
+$M_i=(u_{ijk})_{j,k=0,1}$、
+\[
+ \det(sM_0+tM_1)=a_0s^2+a_1st+a_2t^2,
+ \qquad \Delta(U)=a_1^2-4a_0 a_2
+\]
+と定める（Cayleyの $2\times2\times2$ hyperdeterminant）。
+$\Delta(W_3)=0,\Delta(G_3)=1$（非規格化）。
+GHZ型は $\Delta\ne0$、W型または分離可能型は $\Delta=0$。
+3量子ビットSLOCC分類 \cite{dur} に従う。
+
+四量子ビット $T$ について、任意の省く地点 $e\in S$ と共変ベクトル
+$\xi=(u,v)$ に対して
+\[
+ \Delta\bigl((\xi_e\otimes\mathrm{id}_{S\setminus e})T\bigr)
+ =\sum_{j=0}^4 C_{e,j}(T)u^{4-j}v^j .
+\]
+従って20個の4次式 $C_{e,j}$ の少なくとも一つが非零であることは、
+ある1地点縮約でGHZ型の3体テンソルが得られることと同値。
+その場合、価格単調性と整合性から $H(T)\ge w$。
+
+4レプリカで、地点 $a$ の対称群の等型射影を $P_\lambda^{a,4}$ とする。
+\[
+ P_{[4]}^{a,4}=\frac1{24}\sum_{\sigma\in S_4}U_a(\sigma),\qquad
+ P_{[2,2]}^{a,4}=\frac16 I+\frac16\sum_{\sigma\in(2,2)}U_a(\sigma)
+ -\frac1{12}\sum_{\sigma\in(3,1)}U_a(\sigma).
+\]
+第2式は既約指標 $(2,0,2,-1,0)$（共役類 $1^4,2,1^2,2^2,3,1,4$）から従う。
+$(2,2)$ の GL(2) 表現は1次元、$(4)$ の表現は5次元。
+$S_4$ の $(2,2)$ 型3個のテンソル積の自明表現の重複度は
+$(2^3+3\cdot2^3+8(-1)^3)/24=1$。
+従って全体の対称4レプリカ空間上で
+\begin{equation}
+ R_G=\sum_{e\in S} P_{[4]}^{e,4}\prod_{a\ne e}P_{[2,2]}^{a,4}
+ \label{eq:R}
+\end{equation}
+は互いに直交する4個の階数5射影の和、階数20の直交射影である。
+式\eqref{eq:R}の像は $C_{e,j}$ のRiesz双対の張る空間。
+実際、4コピーの対称単項式を用いて厳密に計算すると
+\[
+ \langle C_{e,j}^{\vee},C_{f,k}^{\vee}\rangle
+ =3\binom4j\delta_{ef}\delta_{jk}.
+\]
+よって規格化した $\psi=T/\|T\|$ について
+\begin{equation}
+ \boxed{g_G(T):=\bra{\psi^{\otimes4}}R_G\ket{\psi^{\otimes4}}
+ =\sum_{e\in S}\sum_{j=0}^4\frac{|C_{e,j}(\psi)|^2}{3\binom4j}.}
+\end{equation}
+これは特定の基底でのCayley係数計算と、局所置換による基底非依存な射影の
+二通りで実現される。規格化状態での正確な期待値は次の通り。
+\[
+\begin{array}{lr}
+W_3\otimes\ket0&0\\
+G_3\otimes\ket0&1/48\\
+W_4&0\\
+G_4&1/72\\
+E_{AC}(2)\otimes E_{BD}(2)&0\\
+(\ket{0000}+\ket{0011}+\ket{1100}-\ket{1111})/2&1/72
+\end{array}
+\]
+$W_4$ の分離不能性をこの射影で検出することはできない。
+$g_G=0$ はGHZ型縮約をもたないという条件であり、低価格集合全体と同一ではない。
+20個は4次の証拠多項式として使うもので、その零集合の全消滅イデアルの生成元とは主張しない。
+
+\section{正方形上の価格集合と演算子の更新}
+前ノートの既約ブロック分解・3地点への一般縮約の補題に
+定理\ref{thm:laser}を適用すると、真正3体以上を含むブロックはすべて
+価格 $\ge\gamma_*$。独立な二つの2体ブロックは価格 $\ge2$。
+従って
+\[
+ \mathcal Z_h=\mathcal Y_P \quad(\sqrt2\le h<\gamma_*)
+\]
+が全EGAS価格で成立する。以前の区間を $\gamma$ から $\gamma_*$ まで拡張した。
+$\gamma_*\le h<w$ では $\mathcal Z_h$ は
+$\{T:C_{e,j}(T)=0\ \forall e,j\}$ に含まれるが、
+等号は一般には成立しない（例：対角線ワイヤー2本）。
+今後の課題はこの区間の全価格集合の決定である。
+
+以前の射影 $Q_0,Q_E,Q_P$ は同じとする。
+$n\ge4$ で $R_G$ を4コピーに作用させ、残りは恒等、
+全体の対称空間へ圧縮した正の演算子を
+\[
+ R_{G,n}=P_{\Sym^n}(R_G\otimes I^{\otimes(n-4)})P_{\Sym^n}
+\]
+とする。これは一般には射影そのものではないが、
+$\bra{\psi^{\otimes n}}R_{G,n}\ket{\psi^{\otimes n}}=g_G(T)$
+は $n$ によらず成り立つ。
+次の更新演算子は未知の $F_S$ を含まない：
+\[
+ \boxed{\mathcal O_{S,n}^{\rm ext}=I+2^{n/2}Q_0+2^{n/\sqrt2}Q_E+
+ 2^{n\gamma_*/2}Q_P+2^{nw/2}R_{G,n}.}
+\]
+$n<4$ では最後の項を0と置ける。
+\[
+ H_{\rm ext}(T)=\lim_{n\to\infty}\frac{2}{n}
+ \log_2\Tr(\rho_T^{\otimes n}\mathcal O_{S,n}^{\rm ext}).
+\]
+前ノートの多項式分離補題と $g_G$ の正値性から、極限は存在する。
+最後の項により、GHZ縮約をもつテンソルは $w$ の確実な下界を得る。
+$T$ が完全積・1ペアのどちらでもなければ、$g_G=0$ なら $\gamma_*$、
+$g_G>0$ なら $w$ を返す。完全積・隣接ペア・対角ペアでは厳密に
+$0,1,\sqrt2$ を返す。
+全テンソルで $H_{\rm ext}(T)\le H(T)$。
+特に $G_3$ に1次元または積の第4脚を付した状態の価格は厳密に $w$、
+W型の真のEGAS価格には $\gamma_*$ の下界を返す。
+固定三点の量子汎関数の値に限ればW型・GHZ型双方を厳密に再現する。
+
+\section{計算の再現方法と限界}
+\texttt{code/egas\_w\_ghz\_extension.py} では
+凹関数の停留点の数値最適化、Cayley係数20個の有理数による内積計算、
+例の期待値の厳密な分数計算、有限のハッシュ抽出を実行した。
+\texttt{results/egas\_w\_ghz\_extension.json} に全結果と20多項式を保存。
+有限ハッシュ実験では $n=8,10,12,14,16$、$k_B=2$、
+小規模AP-free集合（完全な漸近Behrend構成ではない）と実用的な小さい法を使用した。
+各実験では残った頂点による誘導辺が実際に $\Delta(r)\otimes E_{AC}(s)$
+の辺だけであることを直接検査した。
+例として $n=16$ で $r=12,s=23$ が得られた。
+有限小規模実験の価格下界は漸近定理より小さく、定理の証明は上記の
+抽出構成と期待値評価による（有限探索の外挿ではない）。
+本計算はグローバルなEGAS価格の具体構成、W型の厳密価格、
+全4体状態のGHZ-free集合の分類、またはLean形式証明を完了していない。
+日本語LuaLaTeX環境がないためPDFコンパイルも未確認。
+\begin{thebibliography}{9}
+\bibitem{egas} OpenAI, Euclidean geometry in the asymptotic spectrum of tensors,
+2026年11月24日版。定理1.1、補題2.1、定理3.1、定理4.3。
+\url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+\bibitem{behrend} F. A. Behrend, On sets of integers which contain no three terms in arithmetical progression,
+PNAS 32 (1946), 331--332. \url{https://doi.org/10.1073/pnas.32.12.331}.
+\bibitem{cvz} M. Christandl, P. Vrana, J. Zuiddam,
+Universal points in the asymptotic spectrum of tensors,
+J. Amer. Math. Soc. 36 (2023), 31--79. \url{https://arxiv.org/abs/1709.07851}.
+\bibitem{dur} W. Dür, G. Vidal, J. I. Cirac,
+Three qubits can be entangled in two inequivalent ways,
+Phys. Rev. A 62, 062314 (2000). \url{https://doi.org/10.1103/PhysRevA.62.062314}.
+\end{thebibliography}
+\end{document}

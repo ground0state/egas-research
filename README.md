@@ -14,6 +14,22 @@
 * `reference/` : 以前提供された SpectralFlatLaw.lean と Apache 2.0 LICENSE 原文。今回作成したコードではありません。
 * `MANIFEST.sha256` : アーカイブに入れたファイルのハッシュ（マニフェスト自体は対象外）。
 
+## 続編：W状態とGHZ状態の分離（2026-12-19）
+
+- [W_GHZ_extension.tex](W_GHZ_extension.tex)：同時資源抽出の証明、W状態の新しい下限 1.587754887、GHZ型縮約検出の階数20射影、更新した価格演算子。
+- [code/egas_w_ghz_extension.py](code/egas_w_ghz_extension.py)：最適化、四次多項式20個の厳密内積計算、有限ハッシュ抽出の直接検証。
+- [results/egas_w_ghz_extension.json](results/egas_w_ghz_extension.json)：全四次係数、正確な射影期待値、抽出率、有限計算結果。
+
+再実行（JSONを更新します）:
+
+```sh
+python code/egas_w_ghz_extension.py
+```
+
+3点のワイヤー価格だけを満たすスペクトル点のクラスでは新しい下界が最小値。
+全平面への整合性は追加条件であり、W状態の真のEGAS価格の厳密値や
+GHZとの厳密不等号は一般には未証明。前のノートは当時の記録として保持しました。
+
 ## TeX のビルド
 
 LuaLaTeX + LuaTeX-ja の日本語環境を想定しています。TeX Live の日本語コレクション
