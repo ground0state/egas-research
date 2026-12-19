@@ -1,0 +1,4 @@
+GHZ coefficient Gram, norms, rank and examples: match
+W4 chart and Riesz projector identities: match
+W4 numerical bound checks: {'rational_p_1_over_6': {'p': 0.16666666666666666, 'a': 0.2777777777777778, 'joint_entropy': 1.970824505582651, 'modulus_exponent': 0.5592096634665862, 'gap': 0.003654107911030602, 'GHZ4_rate': 0.6500224216483541, 'GHZ3_rate': 0.2023827570011245, 'price_lb': 1.645533820168557}, 'threshold': {'p': 0.1637935418031774, 'a': 0.27873548606560755, 'joint_entropy': 1.9686640393062644, 'modulus_exponent': 0.5574709721312151, 'gap': -1.1102230246251565e-16, 'GHZ4_rate': 0.6433081602034477, 'GHZ3_rate': 0.21041393484038662, 'price_lb': 1.6458153754290636}, 'uniform': {'p': 0.25, 'a': 0.25, 'joint_entropy': 2.0, 'modulus_exponent': 0.5943609377704335, 'gap': 0.09436093777043353, 'GHZ4_rate': 0.8112781244591328, 'GHZ3_rate': 0.0, 'price_lb': 1.6225562489182657}}
+Passed; use verify_bound_intervals.py for exact bounds.

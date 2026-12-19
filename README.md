@@ -2,6 +2,32 @@
 
 2026-12-19 作成、2026-12-20 追補
 
+## 論文と最新の研究ノート（2026-12-20）
+
+- [EGAS_paper.pdf](EGAS_paper.pdf) / [EGAS_paper.tex](EGAS_paper.tex)：英語論文（20ページ、pdfLaTeX ビルド済み）。
+- [EGAS_research_notes.tex](EGAS_research_notes.tex)：日本語研究ノート。「元のEGASの全適用範囲への厳密な一般化」節に全証明・先行研究との比較を収録。
+- [W4_price_extension.tex](W4_price_extension.tex)：4体の続編。最新の一般化は本編追補および論文を参照。
+
+論文の独立した貢献は次の3項目です。
+
+1. **全適用範囲の選択・拡張**：標数ごとの可算代数閉体と有理有限台の配置から辞書式に選択し、任意の係数体、任意の実ヒルベルト空間、任意の有限次元ファイバーへ拡張。選択族の低価格集合は種の低価格集合のイデアルの零集合として定義され、有限個の斉次方程式の存在が従う。
+2. **一般の単一極限表示**：任意標数では商空間ランクに基づく代数的表示、複素係数では任意のEGAS点の正のレプリカ演算子の期待値表示。元のEGAS存在定理を入力とし、未知の点を指定しない選択規則を構成する。有限時間の有効計算は未確立。
+3. **正方形4量子ビットの具体的結果**：選択族の超越パラメータの厳密価格、W3/W4の普遍下界、3つの厳密低価格集合と最小生成元数、同期置換射影、切り詰め価格および3コピーの零・非零判定。有限試行での確実な分類や、全価格域のスペクトル点の明示的数値計算は主張しない。
+
+論文序論と日本語ノートに EGAS 原論文、Christandl らの代数的閉性、Wu らの円錐の多コピー射影、Brun、Leifer–Linden–Winter、Harrow–Montanaro、Jensen、四体不変式・接多様体の先行研究への引用と差分を収録。既知の射影自体、不変式自体、W軌道閉包自体を新規とはしない。
+
+再現:
+
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error EGAS_paper.tex
+pdflatex -interaction=nonstopmode -halt-on-error EGAS_paper.tex
+python code/verify_low_price.py
+python code/verify_symbolic.py
+python code/verify_bound_intervals.py
+```
+
+3本の検算は今回再実行して成功し、`results/paper_verify_*.log` に保存。既存の保存コードとデータは変更なし。過去の生成元・Hilbert分子の再計算は保存済み記録を参照。
+
 ## 目的
 
 単位正方形に置いた複素4量子ビットのEGAS価格を、テンソル成分・価格集合・
@@ -47,7 +73,9 @@ python code/egas_four_body_extension.py
 スペクトル点そのものの数学的な極限構成については次の追補を参照。
 正規形の分類は複素4量子ビットに限定します。
 
-## 追補：整合的スペクトル点の辞書式選択と4体系の厳密解（2026-12-20）
+## 先行追補：整合的スペクトル点の辞書式選択と4体系の厳密解（2026-12-20）
+
+以下は平面・複素係数への拡張時点の記録です。一般構成は冒頭の最新追補により全適用範囲へ拡張済み。
 
 - [EGAS_research_notes.tex](EGAS_research_notes.tex) の本編および [W4_price_extension.tex](W4_price_extension.tex) の第3編追補を更新。
 - 原論文の存在定理を前提に、可算な全配置・テンソルの閉制約を辞書式に満たす一点を選ぶ。全公理を同時に満たす数学的な極限定義である。
@@ -69,7 +97,7 @@ lualatex -interaction=nonstopmode -halt-on-error EGAS_research_notes.tex
 lualatex -interaction=nonstopmode -halt-on-error EGAS_research_notes.tex
 ```
 
-この作業環境には LuaTeX-ja と使用可能な LuaLaTeX フォーマットがなかったため、PDFへのコンパイルは未確認です。
+この作業環境には LuaTeX-ja と使用可能な LuaLaTeX フォーマットがなかったため、日本語原稿のPDFへのコンパイルは未確認です（英語論文はコンパイル済み）。
 TeXの環境タグ・波括弧・数式区切り・相互参照・引用参照を静的に検査しました。
 
 ## Python 環境

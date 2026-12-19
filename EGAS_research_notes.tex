@@ -41,7 +41,7 @@
 \title{ユークリッド幾何に整合するテンソル価格の具体構成に向けて\\
 \large EGAS・レプリカ置換演算子・低価格代数集合の研究ノート}
 \author{対話研究の整理（計算および証明の検討記録）}
-\date{2026年12月19日}
+\date{2026年12月19日／20日追補}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -56,6 +56,7 @@ Euclidean geometry in the asymptotic spectrum of tensors (EGAS) の
 原定理全体の新しい存在証明や全テンソルでの具体評価を主張するものではない。
 2026年12月20日の追補では、第3編に記した辞書式選択と拡張による整合的価格系の数学的構成、
 超越数パラメータの四体族の厳密価格、低価格演算子との区別を明記する。
+さらに第\ref{sec:fulldomain}節で任意の係数体・実ヒルベルト空間への拡張、一般低価格集合・任意標数の単一極限を証明し、先行文献との関係を整理する。
 浮動小数点による探索、既存定理、厳密な代数計算、未証明の仮説を分けて記す。
 \end{abstract}
 \tableofcontents
@@ -1122,7 +1123,7 @@ $t$&$\langle Q_0\rangle$&$\langle Q_E\rangle$&$\langle Q_P\rangle$\\
 \midrule
 \endhead
 整合的な価格族の存在 & 既存のEGAS主定理。今回の演算子で全体を証明したわけではない。\\
-選択された整合的価格系 & 第3編の追補に辞書式選択・複素係数・実平面への極限構成を記録。存在定理を前提とする。\\
+選択された整合的価格系 & 第3編の追補に辞書式選択・複素係数・実平面への極限構成を記録。本追補第\ref{sec:fulldomain}節で任意標数・任意の実ヒルベルト空間へ拡張。存在定理を前提とする。\\
 四体族の超越数パラメータ & 選択・拡張した点について $H(T_t)=2\sqrt2$（厳密価格）。\\
 2地点の価格 & 厳密。行列ランクの対数と距離の積。任意の係数体。\\
 通常エントロピーの階段関数 & 一般には反例。同じエントロピーでもランクが異なる。\\
@@ -1166,6 +1167,286 @@ $\Hlow$ は積に対して $\gamma$ を返す。
 複素4量子ビットの結果を実係数や一般のファイバー次元・高次元底空間に
 そのまま移すことも未証明である。
 
+\section{追補：元のEGASの全適用範囲への厳密な一般化（2026年12月20日）}\label{sec:fulldomain}
+\subsection{結論と適用範囲}
+従来は係数体 $\overline{\Q}$ から $\C$、底空間 $\Q^2$ から $\R^2$ への拡張を論じていた。
+ここでは元のEGASの任意の係数体 $k$、任意の実ヒルベルト空間 $K$（非可分の場合も含む）、
+任意の有限配置、任意の有限次元ファイバーという範囲で、辞書式選択による整合的スペクトル点の族を構成する。
+元の存在定理\cite[定理1.1, 6.1]{egas}を仮定する条件付き構成であり、新しい存在証明ではない。
+固定した列挙・係数体への同一視に基づく数学的な選択であって、有効な有限時間アルゴリズムや内在的一意性は主張しない。
+一般の構成と正方形4量子ビットの明示的射影計算は別個の成果である。
+前節までの数値や適用範囲の記述は当時の記録とし、一般構成の範囲については本追補を優先する。
+\subsection{可算な種と全制約の同時選択}
+標数 $p$ ごとに可算な代数閉体と可算稠密な底空間を
+\[
+ k_0=\begin{cases}\overline{\Q}&p=0,\\
+ \overline{\mathbb F_p}&p>0,\end{cases}
+ \qquad K_0=\Q^{(\N)}\subset E=\ell^2(\R)
+\]
+とする。$\Q^{(\N)}$ は有理数の有限台列である。有限配置と有限次元の係数配列の組
+$(S_j,T_j)$ は可算である。$S_j$ の直径が正のものを列挙し、
+非零テンソルなら $1\le u_j\le\prod_{a\in S_j}\dim V_a$、零なら $u_j=0$
+という閉区間の直積 $B$ を考える。$B$ はコンパクト距離空間。
+$u_j=F_{S_j}(T_j)$ として、加法性・乗法性、局所線形変換に関する単調性、
+対角テンソルの正規化、共有ラベルの幾何学的価格、配置間の整合条件
+\[
+ F_S(T)^{W(S)}=F_{S'}(\iota T)^{W(S')}\qquad (S\subset S')
+\]
+を全て課す。ここで $\iota$ は自明なファイバーの挿入である。
+同一点の脚はまとめ、非零テンソルの1地点価格は0とする。
+さらに等距離配置の価格の等値、有理係数の相似拡大、凸結合に関する不等式を課す。
+非零価格は $H=W\log_2 F$ なのでこれらは有限個の座標に関する閉条件である。
+EGAS存在定理を $(k_0,E)$ に適用し制限すれば全条件を同時に満たす点が存在する。
+\begin{theorem}[辞書式選択]
+最初の $m$ 個の条件を満たす $C_m\subset B$ に対して
+\[
+ c_j=\lim_{m\to\infty}\min_{\substack{u\in C_m\\u_i=c_i\ (i<j)}}u_j,
+ \qquad F_{S_j}^{k_0}(T_j)=c_j
+\]
+は整合的な価格族を定義する。
+\end{theorem}
+\begin{proof}
+$C=\bigcap_m C_m$ は非空コンパクト。$D_0=C$ と置き、
+$a_j=\min_{u\in D_{j-1}}u_j$、
+$D_j=D_{j-1}\cap\{u_j=a_j\}$ とする。各 $D_j$ は非空コンパクト。
+$C_m\cap\{u_i=a_i:i<j\}$ は $D_{j-1}$ に減少するコンパクト集合列であり、
+その第 $j$ 座標の最小値は単調増加して $a_j$ へ収束する。
+実際、最小化点の収束部分列の極限は全ての集合に属するためである。
+帰納的に $c_j=a_j$、従って $\bigcap_jD_j=\{(c_j)_j\}\subset C$ であり
+無限個の全制約を同時に満たす。
+\end{proof}
+有限段階は有限個の座標だけを使うが、以前の段階で固定した実数の極限や全制約を
+有限時間で判定できるとは限らない。
+\subsection{底空間の拡張：有理有限台から任意の実ヒルベルト空間へ}
+非零テンソル $T$ の脚の次元を $d_i$、配置を $x=(x_i),y=(y_i)$ とする。
+脚ごとに $d_i$ 次元の共有ワイヤを付け、対応する局所縮約により $x_i$ から $y_i$ へ移せる。
+両方向の価格評価を取ると、元論文の移動評価\cite[式(6.1)]{egas}
+\begin{equation}\label{eq:fulltransport}
+ |H(T;x)-H(T;y)|\le\sum_i\|x_i-y_i\|\log_2 d_i
+\end{equation}
+を得る。任意の $x\in E^r$ を $K_0^r$ の列 $x^{(m)}\to x$ で近似し、
+\[
+ H_E(T;x):=\lim_{m\to\infty}H(T;x^{(m)})
+\]
+と置く。移動評価によりCauchy性、存在、近似列からの独立性が従う。
+同一点は共通の近似点を取り、有限個の異なる極限点は十分大きな $m$ で異なる。
+平均幅のGaussian表示は
+$W(x)=\sqrt{2\pi}\,\mathbb E\max_i\langle g,x_i\rangle$（$g$ は共通有限次元空間の標準Gaussian）
+であり、規格化は線分長に一致する。
+$|W(x)-W(y)|\le2\sum_i\|x_i-y_i\|$ なので連続である。
+正の直径を持つ配置では $F_S(T)=2^{H(T;x)/W(S)}$ は種の $F$ の極限となる。
+各公理の有限個の配置を共通の列で近似すれば、加法性・乗法性・単調性・配置間整合性、
+共有テンソルの価格・正規化が極限で保たれる。零テンソルは別途 $F(0)=0$、
+1地点非零価格は0とする。
+
+等距離のラベル付き有限配置は $y_i=Qx_i+v$ と書ける。
+$Q$ は両配置の共通有限次元線形包の直交変換を直交補空間に恒等的に拡張したもの。
+有限次元直交変換は有限個の反射の積である（基底ベクトルを順番に目標へ反射し、
+既に一致したベクトルの直交補空間に進む）。
+反射 $R_a(z)=z-2\langle a,z\rangle a/\langle a,a\rangle$ の非零法線 $a$ を
+$K_0$ 内の非零ベクトルで近似すれば、$K_0$ を保つ有理反射が作用素ノルムで収束する。
+したがって有理直交変換の積 $Q_m\to Q$ と $v_m\to v$ を取れる。
+$y^{(m)}_i=Q_m x^{(m)}_i+v_m$ とすれば各近似段階で合同であり、極限で等距離不変性を得る。
+有理係数の近似により正の斉次性と配置の凸性も保たれる。
+線形縮小写像を有限次元の共通空間に制限し（必要なら零拡張）、特異値分解で
+対角縮小行列を符号行列の凸結合として表せば、直交変換の凸結合になる。
+従ってそのような線形縮小によって価格は増加しない。
+
+任意の実ヒルベルト空間 $K$ について、有限配置の線形包を $E$ に線形等長埋め込み $J$
+で写し、$H_K(T;x)=H_E(T;Jx)$ と定める。等距離不変性により埋め込みに依存しない。
+任意の公理で現れる有限個の配置を共通の有限次元線形包に入れて同時に埋め込めるので、
+非可分な $K$ を含め全公理が保たれる。
+\subsection{低価格集合のザリスキー閉性と係数体の拡張}
+以下 $K$ は任意の実ヒルベルト空間とする。
+代数閉体上で $Z_q=\{U:F(U)\le q\}$ ($q\ge1$) はザリスキー閉円錐である
+\cite[補題2.1]{egas}\cite[系2.4]{chnvz}。
+確認のため、$T\in\overline{Z_q}^{\rm Zar}$ なら $T^{\otimes n}$ は
+$\Span\{U^{\otimes n}:U\in Z_q\}$ に属する。そうでなければこれを分離する線形汎関数が
+$Z_q$ 上消えるが $T$ 上消えない斉次多項式を与える。
+有限フォーマットの次元を $D$ とすれば、この空間の次元は高々 $\binom{n+D-1}{D-1}$。
+従って $T^{\otimes n}$ は高々この個数の $U^{\otimes n}$ の線形結合となる。
+通常の和は直和からの局所制限で得られ、非零スカラー倍は価値を保つ。
+乗法性・加法性・単調性から
+\[
+ F(T)^n\le \binom{n+D-1}{D-1}q^n,\qquad F(T)\le q
+\]
+（$n$ 乗根を取って極限）。よって閉性が従う。標数0に限らず、階乗で割る必要はない。
+
+任意の拡大体 $L/k_0$ の係数配列 $T$ に対して
+\[
+ I_T=\{P\in k_0[z_1,\dots,z_N]:P(T)=0\},
+ \qquad X_T=V_{k_0}(I_T)
+\]
+を置く。体 $L$ への評価の核なので $I_T$ は素イデアル。
+$X_T$ は既約で、代数閉体 $k_0$ 上の点がザリスキー稠密である。
+種の価格を延長する式は
+\begin{equation}\label{eq:fullfield}
+ \boxed{F_S^L(T)=\sup_{U\in X_T(k_0)}F_S^{k_0}(U).}
+\end{equation}
+有限フォーマットのランク上界により有限で、$T$ が種に属するなら $X_T=\{T\}$ である。
+\begin{lemma}
+任意の係数タプル $a$ と $k_0$ 係数の多項式写像 $f$ に対して
+$\overline{f(X_a(k_0))}^{\rm Zar}=X_{f(a)}$。
+\end{lemma}
+\begin{proof}
+像で消える多項式 $P$ は $P\circ f$ が $X_a(k_0)$ 上消えることと同値。
+Nullstellensatzにより $P\circ f\in I_a$、すなわち $P(f(a))=0$ と同値である。
+消滅イデアルの一致を得る。
+\end{proof}
+\begin{theorem}[任意の体・底空間における整合的価格族]\label{thm:fullfield}
+式\eqref{eq:fullfield}は任意の拡大体 $L/k_0$ 上のEGAS公理を保つ。
+任意の体 $k$ について、その代数閉包 $\bar k$ 内の素体の代数閉包を
+同標数の $k_0$ と同一視し、$\bar k$ 上の価格を $k$ に制限すればよい。
+\end{theorem}
+\begin{proof}
+二つの配列は独立に選ばず、同時関係の既約多様体 $X_{T,U}$ を使う。
+補題より射影の像は $X_T,X_U$ に稠密である。
+それぞれの上限に $\epsilon$ 以内に近づく条件は価格の閉性により非空なZariski開条件。
+これらの逆像は既約な同時多様体上で交わり、その $k_0$ 点が取れる。
+そこで種の加法性・乗法性を使えば、直和・テンソル積の拡張価格の下限は
+上限値の和・積である。逆に同時多様体の全ての点で出力価格はその和・積以下。
+多項式写像の像の稠密性と閉じた低価格集合を使えば出力関係多様体全体にも上界が成り立つ。
+従って加法性・乗法性が厳密に成立する。零の場合は $F(0)=0$ から明らか。
+局所変換 $U=(\bigotimes_i A_i)T$ は $T$ と全ての行列 $A_i$ の同時関係多様体上の
+多項式写像である。同じく種の単調性と像の稠密性・閉性から $F^L(U)\le F^L(T)$。
+共有ラベル・単位は種の係数なので値は保存される。
+自明ファイバーの挿入、同一点の脚のまとめは係数配列の線形埋め込み・同型であり、
+関係多様体とその像を同一視できる。非零の場合
+\[
+ H^L(T;x)=\sup_{U\in X_T(k_0),\,U\ne0}H^{k_0}(U;x).
+\]
+添字集合は配置と独立であるから、配置間整合、等距離不変性、斉次性、凸性を保つ。
+移動評価\eqref{eq:fulltransport} は固定フォーマット内で一様なので上限でも保たれ、
+底空間の極限と係数体の上限は交換できる。零・1地点の価格は既定通り。
+最後に $\bar k$ 内で種を同一視し、$k$ に制限すれば $k$ 上の局所変換は
+$\bar k$ 上でも許容される。全ての条件が保存される。
+\end{proof}
+標数ごとの列挙、代数閉包内での同一視は選択であり、異なる体の全ての埋め込みに対する
+自然な一意の族を主張するものではない。
+\subsection{一般の低価格集合の求め方：有限斉次方程式の存在}
+\begin{theorem}
+選択したスペクトル点について、任意の閾値 $q\ge1$ で
+\begin{equation}\label{eq:fullstrata}
+ \boxed{Z_{S,q}^{L}=V_L\bigl(I(Z_{S,q}^{k_0})\bigr).}
+\end{equation}
+任意の体 $k$ の $k$-点としての低価格集合は、$k$ 係数の有限個の斉次多項式で定義できる。
+\end{theorem}
+\begin{proof}
+式\eqref{eq:fullfield}により、$T\in Z_{S,q}^L$ は
+$X_T(k_0)\subset Z_{S,q}^{k_0}$ と同値。
+種の低価格集合は閉集合なので $I(Z_{S,q}^{k_0})\subset I_T$ と同値であり、式を得る。
+種は無限体で集合は円錐なので、消滅多項式の各斉次成分は個別に消える。
+Hilbertの基底定理により有限個の斉次生成元を取れる。
+一般の体ではまず $L=\bar k$ で有限個の生成元 $f_i$ を取り、これらの係数が張る
+有限次元 $k$-空間の基底 $\alpha_1,\ldots,\alpha_s$ を選ぶ。
+$f_i=\sum_\ell\alpha_\ell g_{i\ell}$ と成分分解すれば、$g_{i\ell}$ は $k$ 係数の斉次多項式。
+$T\in k^N$ で $f_i(T)=0$ は全ての $g_{i\ell}(T)=0$ と同値である。
+有限体の場合も成立する（有限個の $k$-点の消滅イデアル自体が斉次とは主張しない）。
+\end{proof}
+有理有限台の配置では辞書式選択の座標 $c_j\le q$ の条件から種の低価格集合が定まる。
+他の配置は移動評価、他の体は式\eqref{eq:fullstrata}で定める。
+これが未知のスペクトル点を入力に取らない一般的な数学的処方である。
+ただし任意の閾値の有限生成元を有効抽出するアルゴリズムは未確立。
+新しい前順序の漸近ランクを使う別の方法は、一般にそのスペクトル上の上限を与えるので、
+選択した一点の低価格集合と同一視してはならない。
+\subsection{任意標数の単一極限と複素数体上の期待値}
+固定フォーマット $V$ について
+\[
+ B^k_{n,q}=\Span_k\{U^{\otimes n}:U\in Z^k_{S,q}\},
+ \quad \pi_{n,q}:V^{\otimes n}\longrightarrow V^{\otimes n}/B^k_{n,q},
+ \quad \chi_{n,q}(T)=\dim_k\Span_k\{\pi_{n,q}(T^{\otimes n})\}.
+\]
+$\chi_{n,q}$ は0または1である。$q_1,q_2,\ldots$ を1以上の有理数の列挙とする。
+\begin{theorem}[一般の代数的単一極限]
+非零 $T$ に対して
+\[
+ \boxed{F_S^k(T)=\lim_{n\to\infty}
+ \left(1+\sum_{j=1}^n q_j^n\chi_{n,q_j}(T)\right)^{1/n}.}
+\]
+\end{theorem}
+\begin{proof}
+$T\in Z_q^k$ なら全ての $n$ で $\chi=0$。
+そうでなければ有限斉次方程式の中から $T$ で消えない次数 $d$ の多項式 $P$ を選び、
+$T$ で消えない一次式 $\lambda$ を取る。$P\lambda^{n-d}$ は全ての $n\ge d$ で
+$Z_q^k$ 上消え $T$ で消えない。次数 $n$ の多項式の各単項式について、
+順序付きレプリカ座標を一つ選べば $U^{\otimes n}$ 上の線形汎関数として実現できる。
+階乗で割らないので任意標数で成り立つ。従って十分大きな $n$ で $\chi=1$。
+商の代わりに核を $B^k_{n,q}$ とする線形冪等射影を選んでも、この0/1値は変わらない。
+$s=F_S^k(T)\ge1$ とすれば $q_j\ge s$ の項は0、残りの総和は $(n+1)s^n$ 以下。
+固定した $q_j<s$ の項は十分大きな $n$ で $q_j^n$ を与える。
+$n$ 乗根を取り有理数の稠密性を用いれば極限は $s$。$s=1$ も同様。
+\end{proof}
+これは実数値の商空間ランクによる表示であり、正標数体を複素数へ埋め込んだ
+内積期待値ではない。
+
+複素数体では任意のEGASスペクトル点（選択した点に限らない）について
+$Q_{n,q}=P_{B_{n,q}^{\perp}}$ として正規化 $\psi=T/\|T\|$ に対し
+\[
+ \Op_{S,n}=\id+\sum_{j=1}^nq_j^nQ_{n,q_j},
+ \qquad
+ \boxed{F_S(T)=\lim_{n\to\infty}
+ \ip{\psi^{\otimes n}}{\Op_{S,n}\psi^{\otimes n}}^{1/n}.}
+\]
+証明は命題\ref{prop:singlelimit}の通りだが、本追補に合わせて再確認する。
+$s=F(T)$、$q<s$ なら閉性から $P$ を取り、そのRieszベクトル $v$ を用いて
+$v\otimes\psi^{\otimes(n-d)}\in B_{n,q}^{\perp}$、従って
+\[
+ \ip{\psi^{\otimes n}}{Q_{n,q}\psi^{\otimes n}}
+ \ge |P(\psi)|^2/\|v\|^2>0\qquad(n\ge d).
+\]
+$q\ge s$ なら期待値0。上界 $(n+1)s^n$ と各 $q<s$ の正の定数倍 $q^n$ の間で
+$n$ 乗根極限を取る。これは任意の複素係数・有限配置・有限次元ファイバーで成立する。
+選択族では低価格集合は式\eqref{eq:fullstrata}で定義済みだが、有効計算は別問題。
+\subsection{正方形の具体結果：一般構成と独立な貢献}
+$T_t=\ket{0000}+\ket{1111}+t(\ket{0101}+\ket{1010})$ とする。
+通常の $\overline{\Q}\subset\C$ を取った選択族では、超越数 $t$ の関係多様体はこの直線全体。
+従って $H(T_t)=\sup_{u\in\overline{\Q}}H(T_u)=2\sqrt2$。
+上界は中心から4本の長さ $1/\sqrt2$ のワイヤー、下界は
+$T_1=E_{AC}(2)\otimes E_{BD}(2)$ の対角線2本。任意の固定EGAS点について
+$b<2\sqrt2$ の低価格パラメータ集合は直線上の真のZariski閉集合なので有限。
+選択族では例外は代数的数のみ。ただし個別の代数的パラメータの価格は未決定。
+
+正方形の複素4量子ビットの場合の普遍的な下位3領域は、完全積円錐 $Y_0$、
+辺1本だけに相関を許す円錐の和集合 $Y_E$、全6組の対を許す円錐の和集合 $Y_P$。
+共通の有限生成元は次数2・3について順に $(55,0),(19,16),(1,160)$。
+続編の同時資源抽出から改良された下限 $\gamma_*=1.587754887\ldots$、
+$\beta_*=1.645815375\ldots$ を得る。非零状態に対し $H$ が同じ価格区間にあることと
+対応円錐の所属が同値である。正方形の射影 $Q_0,Q_E,Q_P$ は入れ子であり
+同期置換で明示でき、未知の $F$ に依存しない。指数重み付き期待値は
+$\min(H,\gamma_*)$ を厳密に再現する。
+加えて、有界な自己共役観測量
+\[
+ \widehat H_n=Q_0+(\sqrt2-1)Q_E+(\gamma_*-\sqrt2)Q_P
+\]
+のスペクトルは $\{0,1,\sqrt2,\gamma_*\}$ の部分集合。
+3レプリカで各円錐への所属判定が可能である。実際、生成元の次数は高々3なので
+非所属を分離するものを非零の一次式で3次にできる。
+$p_Z=\ip{\psi^{\otimes3}}{Q_{3,Z}\psi^{\otimes3}}>0$ とすれば
+$B_{n,Z}\subset B_{3,Z}^{\otimes\lfloor n/3\rfloor}\otimes V^{\otimes(n\bmod3)}$ より
+非所属の見逃し確率は高々 $(1-p_Z)^{\lfloor n/3\rfloor}$。
+従って $\widehat H_n$ の期待値は上記の切り詰め価格へ収束する。
+これは円錐上の厳密な零確率判定であって、有限試行で必ず零と非零を識別する主張ではない。
+全価格域を再現するスペクトル点ではなく、$W_3,W_4$ の厳密価格や高価格領域は未決定。
+\subsection{先行研究との区別と論文の貢献}
+\begin{itemize}
+\item EGAS原定理\cite{egas}には存在、体拡張時の値、移動評価と底空間完備化がある。
+閉性は\cite{chnvz}にも既出。貢献は辞書式で指定した一つの価格族について関係多様体の上限を与え、
+全適用範囲へ延長する証明と低価格集合の種からの処方を統合すること。
+\item 多項式の多コピー測定・不変量測定・積状態検査は\cite{brun,llw,hm}にある。
+Wuら\cite{wu}には円錐のテンソル冪の張る空間の直交補への射影による判定が既出。
+貢献を射影それ自体でなく、EGAS価格の単一極限、任意標数での商ランク表示、
+幾何による価格円錐への適用とする。
+\item 真正多体状態のW型への退化\cite{cgez}、W型資源の抽出とJensenの3体同時抽出
+\cite{jensen}に先行結果がある。EGASの幾何価格への応用、4体の具体的評価・下界は別の結果。
+\item 4量子ビット不変量 $J$ と平坦化行列式は古典的\cite{lt}、縮約四次共変式も
+\cite{blt,hlt}に関連し、W4軌道閉包（Segre接多様体）の方程式も\cite{oeding,or}にある。
+個々の不変式や多様体の新規発見を主張せず、価格集合としての特定の対円錐の和集合の
+イデアル・射影・価格読み出しを具体的貢献とする。
+\end{itemize}
+先行研究探索は網羅的な優先権の確定ではない。以上を英語論文
+\texttt{EGAS\_paper.tex} の独立した貢献とし、存在定理への依存、非有効性、
+一般構成と正方形の限定された明示計算との区別を明記した。
+
 \appendix
 \section{再現用コード・データの対応表}
 このTeX原稿は自己完結型（外部画像・外部表ファイルを必要としない）。
@@ -1202,11 +1483,12 @@ Python環境は 3.12.16、NumPy 2.3.5、SciPy 1.17.0、SymPy 1.14.0 で記録・
 原稿の証明は通常の数学の証明であり、計算部分は厳密有理数演算または
 浮動小数点演算かを各節で区別した。
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{egas}
 OpenAI,
 \textit{Euclidean geometry in the asymptotic spectrum of tensors},
-2026年11月24日版。定理1.1、補題2.1、定理4.3、定理5.3等。
+2026年12月10日コミュニティ改訂版（初版2026年11月24日）。定理1.1、補題2.1、定理4.3、定理5.3、定理6.1等。
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{改訂版PDF}。
 \url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
 \bibitem{dur}
 W. D\"ur, G. Vidal, J. I. Cirac,
@@ -1219,5 +1501,42 @@ W状態の漸近サブランクに関するStrassenの結果の記載。
 \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC11464988/}.
 \bibitem{lean}
 添付ソース \texttt{SpectralFlatLaw.lean}（元のApache 2.0ライセンスを別添に同梱）。
+\bibitem{chnvz}
+M. Christandl, K. Hoeberechts, H. Nieuwboer, P. Vrana, and J. Zuiddam,
+Asymptotic tensor rank is characterized by polynomials, 2025.
+\url{https://arxiv.org/abs/2411.15789}.
+\bibitem{wu}
+Y.-X. Wu, Y.-H. Tao, J.-H. Mo, P.-F. Ma, and S.-H. Wu, Optimal finite-copy readout of three-qubit entanglement with state retention, preprint (2026).
+\url{https://arxiv.org/abs/2611.08233}.
+\bibitem{brun}
+T. A. Brun, Measuring polynomial functions of states, \emph{Quantum Inf. Comput.} \textbf{4} (2004), 401--408.
+\url{https://arxiv.org/abs/quant-ph/0401067}.
+\bibitem{llw}
+M. S. Leifer, N. Linden, and A. Winter, Measuring polynomial invariants of multiparty quantum states, \emph{Phys. Rev. A} \textbf{69} (2004), 052304.
+\url{https://doi.org/10.1103/PhysRevA.69.052304}.
+\bibitem{hm}
+A. W. Harrow and A. Montanaro, Testing product states, quantum Merlin--Arthur games and tensor optimization, \emph{J. ACM} \textbf{60} (2013), Article 3.
+\url{https://arxiv.org/abs/1001.0017}.
+\bibitem{cgez}
+M. Christandl, F. Gesmundo, and J. Zuiddam, A gap in the subrank of tensors.
+\url{https://arxiv.org/abs/2212.01668}.
+\bibitem{jensen}
+A. K. Jensen, \emph{Tensors and the Entanglement of Pure Quantum States}, PhD thesis, University of Copenhagen, 2019, Theorem 3.4.1.
+\url{https://noter.math.ku.dk/phd19akj.pdf}.
+\bibitem{lt}
+J.-G. Luque and J.-Y. Thibon, The polynomial invariants of four qubits, \emph{Phys. Rev. A} \textbf{67} (2003), 042303.
+\url{https://arxiv.org/abs/quant-ph/0212069}.
+\bibitem{blt}
+E. Briand, J.-G. Luque, and J.-Y. Thibon, A complete set of covariants of the four-qubit system.
+\url{https://arxiv.org/abs/quant-ph/0304026}.
+\bibitem{hlt}
+F. Holweck, J.-G. Luque, and J.-Y. Thibon, Entanglement of four-qubit systems: a geometric atlas with polynomial compass I (the finite world).
+\url{https://arxiv.org/abs/1306.6816}.
+\bibitem{oeding}
+L. Oeding, Set-theoretic defining equations of the tangential variety of the Segre variety.
+\url{https://arxiv.org/abs/0911.5276}.
+\bibitem{or}
+L. Oeding and C. Raicu, Tangential varieties of Segre--Veronese varieties.
+\url{https://arxiv.org/abs/1111.6202}.
 \end{thebibliography}
 \end{document}
