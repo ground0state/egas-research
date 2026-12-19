@@ -93,6 +93,7 @@ for nonzero four-qubit tensors. We also establish three-copy algebraic membershi
 | [code/](code/) | Python scripts for algebraic computation, extraction experiments, and verification |
 | [results/](results/) | Exact generator data, numerical experiments, and verification logs |
 | [HISTORY.md](HISTORY.md) | Preserved Japanese research history and earlier reproduction instructions |
+| [LICENSE.md](LICENSE.md), [code/LICENSE](code/LICENSE) | Licensing scope and software license |
 | [MANIFEST.sha256](MANIFEST.sha256) | SHA-256 checksums for the research package |
 
 ## Reproducibility
@@ -150,4 +151,11 @@ To cite the work across all versions:
 
 This is an independent research project developed with substantial assistance from ChatGPT in mathematical exploration, proof drafting, code generation, computational verification assistance, literature investigation, and manuscript preparation. It has not undergone independent peer review or full formal verification. The general construction relies on the original EGAS existence theorem. Please treat its claims as research results presented for scrutiny, rather than as externally certified theorems.
 
-The third-party material in `reference/` is accompanied by its original [license](reference/LICENSE.txt); that license does not by itself apply to the rest of this repository.
+## License
+
+Copyright © 2026 Masafumi Abeta, for the original project material to the extent of licensable rights.
+
+- **Research publications and documentation:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- **Computational software and verification scripts:** [MIT License](code/LICENSE).
+
+See [LICENSE.md](LICENSE.md) for the precise file scope and attribution information. Third-party material in `reference/` retains its original [Apache License 2.0](reference/LICENSE.txt); these project licenses do not override third-party terms. The generated results and logs are not assigned a separate license by this notice.
