@@ -1,9 +1,9 @@
-% Compile with pdfLaTeX twice. Author information intentionally omitted in this draft.
+% Compile with pdfLaTeX twice. AI-assisted independent research manuscript; not peer-reviewed.
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,mathtools}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Algebraic Low-Price Strata and Replica Operators in the Euclidean Asymptotic Spectrum of Tensors}}
+\hypersetup{pdftitle={Algebraic Low-Price Strata and Replica Operators in the Euclidean Asymptotic Spectrum of Tensors},pdfauthor={ground0state},pdfsubject={AI-assisted independent research manuscript; not peer-reviewed}}
 \setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -29,13 +29,17 @@
 \newcommand{\Ocal}{\mathcal O}
 \allowdisplaybreaks[2]
 \title{Algebraic Low-Price Strata and Replica Operators in the Euclidean Asymptotic Spectrum of Tensors}
-\author{} % Author information to be supplied before submission.
-\date{20 December 2026}
+\author{ground0state\\\small Independent research (pseudonymous publication)}
+\date{20 December 2026\\[3pt]\small AI-assisted research manuscript --- not peer-reviewed}
 \begin{document}
 \maketitle
 \begin{abstract}
 We study tensor prices furnished by Euclidean geometry in the asymptotic spectrum of tensors (EGAS). Our first contribution is an existence-based selection and extension on the full domain of the original theorem: a countable system over the algebraic closure of the prime field and rational finitely supported sites, then a metric extension to arbitrary real Hilbert spaces and an algebraic extension to arbitrary coefficient fields. We identify the selected low-price sets by homogeneous equations over the seed field. Our second contribution is a characteristic-free quotient-rank single-limit representation, with a positive Hermitian replica expectation specialization over the complex numbers; neither formula assumes a computable convergence rate. Our third contribution is a concrete square four-qubit application. We obtain an exact price $2\sqrt 2$ on a transcendental parameter line for the selected system, lower bounds $1.587754887\ldots$ and $1.645815375\ldots$ for the three- and four-party $W$ tensors, universal exact low-price strata with minimal generator counts $55$, $(19,16)$ and $(1,160)$ in degrees two and three, explicit synchronized-permutation projectors and a truncated-price readout, including three-copy algebraic membership tests. Quartic contraction and flattening witnesses provide further diagnostics. We distinguish these EGAS applications from prior results on spectral-point extension, multicopy polynomial tests, and known entanglement varieties. The general construction is conditional on the EGAS existence theorem, and the square operators do not themselves define a full spectral point.
 \end{abstract}
+
+
+\noindent\textbf{Research status and AI disclosure.}
+This independent research manuscript has not undergone peer review. ChatGPT was used substantially in mathematical exploration, proof drafting, computational implementation, verification assistance, literature investigation, and manuscript preparation. The general selection and extension results take the established EGAS existence theorem as a hypothesis; they do not constitute a new proof of EGAS existence. Computational checks address specific identities and bounds and do not amount to independent validation or full formal verification of all proofs.
 
 \section{Introduction and scope}
 The asymptotic spectrum of tensors describes local linear transformations through multiplicative and additive monotones. The Euclidean pricing theorem of \cite{egas} additionally attaches compatible spectral evaluations to finite configurations in a Hilbert space and prescribes the cost of a shared label by the normalized mean width of its sites. It does not directly supply a numerical procedure for evaluating arbitrary tensors. The present article investigates the intermediate problem: select a compatible family without taking an unspecified point as input, then read out price information through algebraic sets and tensor powers.
