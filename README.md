@@ -1,2 +1,123 @@
-# egas-research
-EGAS tensor geometry research notes, replica operators, exact algebraic computations and reproducibility data.
+# EGAS 計算・研究ノート再現パッケージ
+
+2026-12-19
+
+## 目的
+
+単位正方形に置いた複素4量子ビットのEGAS価格を、テンソル成分・価格集合・
+レプリカ置換演算子で具体化する検討記録。原定理全体を新たに証明したものではありません。
+原稿の各節には厳密な証明、厳密な代数計算、数値探索、未証明の仮説の区別があります。
+
+* `EGAS_research_notes.tex` : UTF-8 の日本語 LaTeX 原稿。画像・外部表・参考文献ファイルへの依存なし。
+* `code/` : これまでの対話で実際に使用したPythonスクリプト9本（内容変更なし）と今回追加した検算1本。
+* `results/` : 元の保存JSON 9本、今回の検算および再計算記録。生成元が全て文字列で収録されています。
+* `reference/` : 以前提供された SpectralFlatLaw.lean と Apache 2.0 LICENSE 原文。今回作成したコードではありません。
+* `MANIFEST.sha256` : アーカイブに入れたファイルのハッシュ（マニフェスト自体は対象外）。
+
+## TeX のビルド
+
+LuaLaTeX + LuaTeX-ja の日本語環境を想定しています。TeX Live の日本語コレクション
+(collection-langjapanese) と amsmath, amssymb, amsthm, mathtools,
+geometry, booktabs, longtable, hyperref, xcolor が必要です。
+
+```sh
+latexmk -lualatex -interaction=nonstopmode -halt-on-error EGAS_research_notes.tex
+# または目次・相互参照のため2回:
+lualatex -interaction=nonstopmode -halt-on-error EGAS_research_notes.tex
+lualatex -interaction=nonstopmode -halt-on-error EGAS_research_notes.tex
+```
+
+この作業環境には LuaTeX-ja と使用可能な LuaLaTeX フォーマットがなかったため、PDFへのコンパイルは未確認です。
+TeXの環境タグ・波括弧・数式区切り・相互参照・引用参照を静的に検査しました。
+
+## Python 環境
+
+今回の環境: Python 3.12.16、NumPy 2.3.5、SciPy 1.17.0、SymPy 1.14.0。
+Linux の Python 3.12 を想定します。仮想環境を使う場合:
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+### 手軽な検算（新規）
+
+アーカイブを展開し、そのルートから実行:
+
+```sh
+python code/verify_low_price.py
+```
+
+厳密な低価格集合の生成元をペアごとのパラメータ表示に代入し、消滅を有理数上で検査します。
+記録された Hilbert 分子を閉形式から計算したものと比較し、レプリカの射影階数を計算します。
+さらに2コピーの swap 射影を直接作用させ、期待値の理論式を数値的に照合します。
+これは原定理そのものの証明や全てのグレブナー基底を計算し直すテストではありません。
+
+### 代数計算（厳密演算）
+
+以下の元コードは、実行時のカレントディレクトリに同名のJSONを書き出します。
+元のデータを保全するため **別のディレクトリ** で実行してください。
+
+```sh
+mkdir -p rerun
+cd rerun
+python ../code/egas_low_price_ideals.py
+python ../code/egas_low_price_generators.py 4
+python ../code/egas_low_price_generators.py 6
+```
+
+* ideals: 隣接4ペアの19個の二次式だけによるイデアル。真の消滅イデアルのHilbert級数との差を検出します。
+* generators 4: 二次19個と三次16個。全消滅イデアル。
+* generators 6: 二次1個と三次160個。全消滅イデアル。
+* gen4/gen6 の `hilbert_numerator` と `expected_numerator` の完全一致は、全次数での検証です。
+* 引数 4 および 6 はペア集合の要素数です（レプリカ数ではありません）。
+* SymPy の Groebner 基底計算には時間がかかる場合があります。
+* 原稿作成時に上記3コマンドを再実行し、3本の出力JSONが全項目で元のJSONと完全一致しました。再実行ログも results/ に収録しています。
+
+### 浮動小数点による数値探索
+
+同じ rerun ディレクトリにて、必要な実験のみ個別に実施してください。
+
+```sh
+python ../code/egas_experiment.py
+python ../code/egas_diagonal.py
+python ../code/egas_full_seeded.py
+python ../code/egas_noncommutative.py
+python ../code/egas_twist_orbits.py 2 3 4 5 6
+python ../code/egas_twist_blocks.py 3 4 6 7 8
+python ../code/egas_twist_rank.py 2 3 4 5 6
+```
+
+ファイルによっては数時間程度の実行時間や大きなメモリを必要とし、PC環境に依存します。
+特にレプリカ次元 n=8 と一般フィルタ n=4 は重くなり得ます。
+元のコードには固定された乱数種と初期値が含まれますが、ライブラリのバージョン、BLAS、
+浮動小数点の誤差や最適化の収束判定によって結果が異なることがあります。
+時間計測のフィールドは比較対象にしないでください。
+保存値は得られた目的関数の値であり、スペクトル点の値や大域最適性の証明ではありません。
+`egas_noncommutative.py` は標準出力のみで、過去のJSONファイルはありません。
+
+### 元の主な結果ファイル
+
+* `egas_results.json` : n=1,2,3 での局所行列探索
+* `egas_diagonal_results.json` : n=2,3,4,5,6,8 での対角行列探索
+* `egas_seeded_results.json` : 既知積解からの一般行列探索
+* `egas_twist_orbits_results.json`, `egas_twist_blocks_results.json`, `egas_twist_rank_results.json` :
+  n, t, r の格子、期待値から計算したH、ブロック数
+* `egas_low_price_ideals_results.json` : 19二次式だけの計算、Hilbert関数の不一致
+* `egas_low_price_gen4.json`, `egas_low_price_gen6.json` : 生成元の完全な列とHilbert級数の一致
+
+補足: 低価格の新規演算子は非可換カットの幾何平均の数値実験とは別の構成です。
+その極限は `min(H, gamma)` であり、真のスペクトル点の全体構成ではありません。
+一般の非可換幾何平均が加重カットランクに収束するという主張も本ノートでは未証明として扱っています。
+
+## 参考文献
+
+OpenAI, Euclidean geometry in the asymptotic spectrum of tensors, 2026-11-24.
+https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026
+
+Dür, Vidal, Cirac, Three qubits can be entangled in two inequivalent ways, Phys. Rev. A 62, 062314 (2000).
+https://doi.org/10.1103/PhysRevA.62.062314
+
+The tensor as an informational resource (2024), W-state asymptotic subrank.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11464988/

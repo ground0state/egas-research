@@ -1,0 +1,1196 @@
+% !TEX program = lualatex
+% UTF-8; build: latexmk -lualatex EGAS_research_notes.tex
+% TeX Live: collection-langjapanese, luatexja, amsmath, amssymb, amsthm,
+% booktabs, longtable, geometry, hyperref, xcolor.
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{url}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newtheorem{proposition}{命題}[section]
+\newtheorem{lemma}[proposition]{補題}
+\newtheorem{theorem}[proposition]{定理}
+\newtheorem{remark}[proposition]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\id}{\mathrm{I}}
+\newcommand{\Hlow}{H_{\mathrm{low}}}
+\newcommand{\Hrank}{H_{\mathrm{rank}}}
+\newcommand{\Hent}{H_{\mathrm{ent}}}
+\newcommand{\sto}{\preceq}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\bits}{\{0,1\}}
+\title{ユークリッド幾何に整合するテンソル価格の具体構成に向けて\\
+\large EGAS・レプリカ置換演算子・低価格代数集合の研究ノート}
+\author{対話研究の整理（計算および証明の検討記録）}
+\date{2026年12月19日}
+\begin{document}
+\maketitle
+\begin{abstract}
+Euclidean geometry in the asymptotic spectrum of tensors (EGAS) の
+存在定理を出発点に、価格をテンソルの成分またはレプリカ上の演算子の期待値から
+具体的に評価する方法を検討する。ファイバー束に親しんだ読者向けに対象・
+座標・局所線形変換を明示し、エントロピー型構成、非可換置換演算子、代数集合による
+期待値表現を順に解析する。主結果は、複素数体上の単位正方形の4量子ビットについて、
+価格の下位3領域の消滅イデアルと射影演算子を未知のスペクトル点に頼らず決定できるというもの。
+最小生成元の個数は順に二次55個、二次19個と三次16個、二次1個と三次160個である。
+これらを用いることで、低価格領域の厳密な値とその他の領域の下限を返す正のレプリカ演算子を構成する。
+原定理全体の新しい存在証明や全テンソルでの具体評価を主張するものではない。
+浮動小数点による探索、既存定理、厳密な代数計算、未証明の仮説を分けて記す。
+\end{abstract}
+\tableofcontents
+\clearpage
+
+\section{問題設定と原定理の意味}\label{sec:setup}
+\subsection{底空間、ファイバー、テンソルの成分}
+係数体を $k$ とし、底空間を実ヒルベルト空間 $K$ とする。
+$K$ の実次元と、係数体 $k$ 上の局所空間の次元は独立のデータである。
+有限個の脚のラベルを $I=\{1,\dots,r\}$、配置を写像
+$x:I\to K$ とする。$S=x(I)$ は点の有限集合であり、集合自体には順序がない。
+一方、脚ラベルと配置写像はどの脚がどの点に載るかを保持する。
+各脚の局所ベクトル空間 $V_i$ は有限次元で、添字ごとに異なってよい。
+\begin{equation}
+T\in V_I:=\bigotimes_{i\in I}V_i,
+\qquad
+V_i\simeq k^{d_i},\quad
+T=\sum_{\mu_1=1}^{d_1}\cdots\sum_{\mu_r=1}^{d_r}
+T^{\mu_1\dots\mu_r}e^{(1)}_{\mu_1}\otimes\cdots\otimes e^{(r)}_{\mu_r}.
+\end{equation}
+ここで $T^{\mu_1\dots\mu_r}\in k$、$e^{(i)}_{\mu_i}\in V_i$ である。
+同一地点の脚はテンソル積でまとめ、使用しない地点には $k$ を置く。
+従って有限集合 $S$ 上のファイバー族 $\{V_s\}_{s\in S}$ と見なせる。
+連続なベクトル束 $E\to K$ を仮定すれば $V_s=E_s$ と書けるが、
+EGAS自体に局所自明性・接続・曲率・平行移動は必要ない。
+特に全ての $V_s$ が同次元である必要はない。
+配置が異なる脚を同一視するための接続を暗黙に導入しない。
+
+局所線形写像 $A_i:V_i\to V_i'$ による制限（restriction）を
+\begin{equation}
+U\sto T \quad\Longleftrightarrow\quad
+U=(\bigotimes_{i\in I}A_i)T
+\end{equation}
+と定める。$A_i$ は等長写像とは限らず、特異行列、射影、縮約、次元変更も許す。
+同じ次元で可逆なら $U\sto T$ かつ $T\sto U$ である。
+4量子ビットでは局所可逆群は $\GL(2,\C)^4$ であり、レプリカ数 $n$ では
+$\GL(2^n,\C)^4$ が作用する。後者は各地点のコピー間を混ぜてよいが、
+異なる地点の脚は混ぜない。
+
+\subsection{スペクトル点と価格：定義と存在命題}
+固定した $S$ に対するスペクトル点 $F_S$ は、
+局所線形制限を備えたテンソル半環から非負実数への準同型である。
+零テンソルを $0$、非零積テンソルのクラスを $1$ とし、
+\begin{align}
+ F_S(0)&=0,& F_S(1)&=1,\
+ F_S(T\oplus U)&=F_S(T)+F_S(U),&
+ F_S(T\otimes U)&=F_S(T)F_S(U),\
+ U\sto T&\Longrightarrow F_S(U)\le F_S(T).
+ \label{eq:spectral}
+\end{align}
+$T\oplus U$ は全地点で別々のブロックをとる直和、
+$T\otimes U$ は同じ地点のファイバーを組み合わせる点ごとのテンソル積。
+非零 $T$ には $1\le F_S(T)\le R(T)$ が成立する。右辺は通常のテンソルランク。
+可逆局所写像では値が等しい。
+
+$t$ 個の地点 $A\subseteq S$ が共有する $q$ 値のラベルを
+\begin{equation}
+\Delta_A(q)=\sum_{j=1}^q\bigotimes_{s\in S}v_{s,j},
+\quad
+v_{s,j}=
+\begin{cases}
+e_j^{(s)}&s\in A,\\
+1_s&s\notin A
+\end{cases}
+\end{equation}
+で表す。$e_j^{(s)}$ は地点 $s$ の $k^q$ の基底、$1_s$ は未使用地点の一次元ファイバーの元。
+従って $E_{ab}(q):=\Delta_{\{a,b\}}(q)$ における $a,b$ は
+点のラベルであり、和をとる変数 $j$ とは異なる。
+$\Delta_S(q)$ は $1$ の $q$ 個の直和なので $F_S(\Delta_S(q))=q$。
+
+平均幅を線分の長さで規格化して $W(S)$ と書く。
+有限次元のアフィン包において標準ガウスベクトル $g$ をとれば、
+\begin{equation}
+W(S)=\sqrt{2\pi}\,\mathbb E\max_{s\in S}\ip g s,
+\end{equation}
+（原点を平行移動しても期待値は変わらない）。
+平面では凸包の周長の半分、線分では長さ、1点では0になる。
+
+EGASの主定理（文献\cite[定理1.1]{egas}）は、全有限配置について
+次の条件を同時に満たすスペクトル点の族が存在することを述べる。
+\begin{align}
+ H(T;x)&=W(S)\log_2 F_S(T),\
+ H(E_{ab}(q))&=\|a-b\|\log_2 q,\
+ H(\Delta_A(q))&=W(A)\log_2q,\
+ H(T;x)&\text{ は使用しない地点の挿入・除去に依存しない}.
+ \label{eq:compat}
+\end{align}
+さらにラベル付き距離のみへの依存性、配置スケーリングに対する斉次性をもつ。
+非零テンソルについて価格は非負、原典では $H(0)=-\infty$。
+径が0の配置での非零価格は0。以下では特に断らない限り径が正とする。
+
+$H$ の右辺は、$F_S$ を与えた場合の価格を定義する式であるが、
+任意のスペクトル点を選べば幾何条件まで自動的に満たすわけではない。
+$W(S)>0$ の場合、$F_S(T)=2^{H(T;x)/W(S)}$ と逆に書けるため、
+整合的な族を求めることと、その価格を求めることは同じ存在問題である。
+例えば $A\subset S$ 上の非零テンソルに対し
+\begin{equation}
+ F_S(T\text{ を }S\text{ に埋め込む})=
+ F_A(T)^{W(A)/W(S)}
+ \label{eq:compatF}
+\end{equation}
+となる。両者が同じ数になるとは限らない。
+原定理はその存在を保証するが、このノートでは
+全ての $F_S$ の一意性・有効な評価アルゴリズムは仮定しない。
+
+\subsection{資源と価格・2地点の場合・実係数の場合}
+2地点のテンソルは行列に等しい。階数 $r$ の行列は左右の可逆写像によって
+$r$ 次元の単位行列（零パディング可）と相互に制限できるので
+\begin{equation}
+F_{\{a,b\}}(T)=\rank T,qquad H(T)=\|a-b\|\log_2\rank T
+\label{eq:bipartite}
+\end{equation}
+が全てのスペクトル点で成立する。$k=\R, K=\R^2$ の場合もこの式はそのまま成り立つ。
+多体に対しては単一の行列標準形がないため一般化は非自明である。
+
+初期資源はランダムなテンソルではなく、例えば地点間で共有したワイヤー
+$E_{ab}(q)$ である。ワイヤーの組 $\bigotimes_e E_e(q_e)$
+から局所写像・内部地点での縮約で $T$ を生成できるなら
+\begin{equation}
+ H(T)\le \sum_e\|a_e-b_e\|\log_2q_e.
+\label{eq:resource}
+\end{equation}
+これは価格の単調性と加法性からの必要条件であり、与えられたネットワークの
+厳密な最小コストとの等号や、任意の $T$ が1個の共有テンソルから
+同じ価格で生成可能という主張ではない。
+通常のテンソルランク個の項を使う共有ラベルからの生成は常に可能であるが、
+漸近的な資源量や場所に応じた価格は別の問いである。
+
+\subsection{CAT(0) と形式証明の位置}
+原典の証明は、スペクトル点から誘導した距離をもつ空間の拡張、
+測地的凸性、非正曲率（CAT(0)）を使う。
+原典の定理4.3では完備測地的スペクトル空間が CAT(0) となる。
+CAT(0) の典型的な不等式は
+\begin{equation}
+ d(z,[a,b]_t)^2\le(1-t)d(z,a)^2+t d(z,b)^2-t(1-t)d(a,b)^2.
+\end{equation}
+これはファイバー $V_s$ の曲率ではなく底空間側の距離に関する制約である。
+提供された \texttt{SpectralFlatLaw.lean} を読むと、5本の import のもと、
+\texttt{JointlyConvexDiagonal} を仮定し、ユークリッドチャートの
+直線補間が CAT(0) 空間の測地線に対応することを示して、平坦な対角価格の法則
+\texttt{flatDiagonalLaw} を呼び出す。
+\texttt{flatDiagonalLaw\_chart} および
+\texttt{flatDiagonalLaw\_isometry} の結論は $P.\mathrm{diagonal}=W$。
+これは既存の価格 $P$ と共同凸性等を仮定した平均幅法則であり、
+このファイル単独で価格族の存在を構成しているのではない。
+添付された Lean ソースを別添 ZIP の reference に原文のまま収録した
+（Apache 2.0 の同梱 LICENSE を付す）。今回は Lean の依存環境を
+用意しておらず、型検査または新規の形式証明は行っていない。
+存在証明とそこからの応用を混同すると循環に見えるが、
+仮定付きの幾何法則、価格族の存在、価格に由来する資源下限は論理的に別である。
+
+\section{エントロピー型の具体構成が直面する問題}
+\subsection{二値エントロピーとランクは異なる}
+ここから $k=\C$ とし、各 $V_s$ に標準エルミート内積を入れる。
+非零 $T$ の規格化純粋状態 $\psi=T/\|T\|$ に対して
+$\rho_T=\ket\psi\bra\psi$、$\rho_X=\Tr_{S\setminus X}\rho_T$。
+フォン・ノイマンエントロピーを
+\begin{equation}
+s(\rho)=-\Tr(\rho\log_2\rho)
+\end{equation}
+とする。全密度行列 $\rho_T$ のランクは1、エントロピーは0なので、
+全純粋状態を区別するには縮約密度行列（または別の多体不変量）が必要。
+行列化 $T_{X|X^c}$ の階数 $R_X(T)$ は
+$\rank\rho_X$ に等しい。
+零次レニーエントロピーなら
+\begin{equation}
+s_0(\rho_X)=\log_2\rank\rho_X,
+\end{equation}
+従って純粋2体の価格は距離と $s_0$ の積。
+一方、通常のエントロピーに階段関数 $f$ を作用させるという案
+$f(-\Tr\rho_X\log_2\rho_X)$ は、一般にランクを復元できない。
+実例として固有値 $(1/2,1/2,0)$ と $(p,(1-p)/2,(1-p)/2)$ を比較する。
+後者のエントロピーは $p=1/3$ で $\log_2 3>1$、
+$p\to1$ で0。中間値の定理により $1/3<p<1$ で
+エントロピーが1となる $p$ が存在する。2つのランクは2と3。
+従って $f$ が階段関数であろうとも $s$ の値だけでは区別不能。
+また、$\GL(2,\C)$ の可逆フィルタで Schmidt 係数を変えることができ、
+$s$ は不変でないが価格は不変である。
+
+\subsection{正方形の距離を再現するカットの重み}
+以降、特記しない限り
+\begin{equation}
+ A=(0,0),\quad B=(1,0),\quad C=(1,1),\quad D=(0,1),\qquad
+S=\{A,B,C,D\},\qquad V_a=\C^2.
+\label{eq:square}
+\end{equation}
+配置の面積ではなく周長の半分 $W(S)=2$ を使う。
+従って $H(T)=2\log_2 F_S(T)$。
+隣接距離は1、対角距離は $\sqrt2$。1地点カットの重みを $\alpha$、
+$AB|CD$ と $AD|BC$ の重みを $\beta$ とする。
+\begin{align}
+ 2\alpha+\beta&=1,&2\alpha+2\beta&=\sqrt2,\
+ \alpha&=1-1/\sqrt2,&\beta&=\sqrt2-1,
+ \qquad 4\alpha+2\beta=2.
+\end{align}
+対角カット $AC|BD$ の重みはこの表現では0。
+幾何条件から各ワイヤーの価格を再現する候補は
+\begin{align}
+\Hrank(T)&=\alpha\sum_{a\in S}\log_2 R_a(T)
+ +\beta(\log_2R_{AB}(T)+\log_2 R_{AD}(T)),\
+\Hent(\psi)&=\alpha\sum_{a\in S}s(\rho_a)
+ +\beta(s(\rho_{AB})+s(\rho_{AD})).
+ \label{eq:weighted_entropy}
+\end{align}
+前者は局所制限単調性とテンソル積加法性を満たし、
+ワイヤーと共有ラベルも正しく評価するが、
+$F_{\mathrm{rank}}=2^{\Hrank/2}$ は一般に直和加法的でない。
+後者は一般の可逆局所写像で不変ですらない。
+
+\subsection{直和加法性の明示的反例}
+$U=E_{AB}(2)$、$V=E_{AD}(2)$（他地点は一次元）とする。
+どちらも $H=1$ なので、スペクトル点なら
+$F_S(U)=F_S(V)=\sqrt2$、$F_S(U\oplus V)=2\sqrt2$ でなければならない。
+ところが $U\oplus V$ のカットランクは
+\begin{equation}
+(R_A,R_B,R_C,R_D;R_{AB},R_{AD})=(4,3,2,3;3,3)
+\end{equation}
+であるから
+\begin{equation}
+2^{\Hrank(U\oplus V)/2}=72^{\alpha/2}9^{\beta/2}
+\simeq2.948696955\ne2\sqrt2.
+\label{eq:directsumfailure}
+\end{equation}
+この反例の直和テンソルの局所次元は $2$ に固定されないことに注意。
+EGASのスペクトル点は全有限フォーマットに対するものなので正当な検査である。
+この問題は、距離を正しく再現することだけでは全スペクトル公理を保証しないことを示す。
+原典\cite[1.1節]{egas}にも関連するカット幾何平均の障害がある。
+
+\section{4量子ビットの数値最適化と一般の価格の限界}
+\subsection{検証用の1パラメータ族}
+\begin{equation}
+T_t=\ket{0000}+\ket{1111}+t(\ket{0101}+\ket{1010}),
+\qquad t\in\C.
+\label{eq:Tt}
+\end{equation}
+$t=0$ なら $\Delta_S(2)$ より $H(T_0)=2$。
+$t=1$ なら $E_{AC}(2)\otimes E_{BD}(2)$ なので $H(T_1)=2\sqrt2$。
+正方形中心に局所テンソルを準備し、4本の量子ビットワイヤーで送る構成により
+任意の非零4量子ビット $T$ は
+\begin{equation}
+H(T)\le4/\sqrt2=2\sqrt2.
+\label{eq:star}
+\end{equation}
+この上限には中心を加える際の整合性を使う。
+一般の $t$ では、局所ランクは全て2。
+実数 $t\ne0$ では $AB|CD$ および $AD|BC$ のカットランクは4で、
+$\Hrank(T_t)=2\sqrt2$。$t=0$ ならどちらも2なので $\Hrank(T_0)=2$。
+
+原典の補題2.1（Zariski閉包の価格単調性）から、固定した価格族ごとに
+$\{t:H(T_t)\le h\}$ は $h<2\sqrt2$ のとき $t=1$ を含まない
+$\C$ の真の閉代数集合であり、従って有限である。
+有理数 $h<2\sqrt2$ を全て取ると、
+高々可算個の例外を除いて $H(T_t)=2\sqrt2$。
+これは各固定価格に対する一般点の結論であり、全価格族で共通の例外集合、
+任意の有理数 $t\ne0$ の厳密値、全ての超越数での等号を無条件には証明していない。
+$\overline{\Q}$ 上の値から定義体を管理する延長を設計する議論は別途必要である。
+
+\subsection{局所フィルタ変分問題と勾配}
+$T_t^{\otimes n}$ を各地点の次元 $d=2^n$ にまとめ、実または複素の行列
+$A=(A_A,A_B,A_C,A_D)$ を作用させる。
+探索した目的関数は
+\begin{equation}
+ g_n(t;A)=\frac{1}{n}\Hent\left(
+ \frac{(\bigotimes_a A_a)T_t^{\otimes n}}
+ {\|(\bigotimes_a A_a)T_t^{\otimes n}\|}\right).
+\label{eq:obj}
+\end{equation}
+行列は明示的に正則性を制約せず探索し、零出力は除外。
+非特異行列は稠密なので非零出力への連続性は変分的上限を考える上で有用。
+ただし $\sup g_n$ がEGAS価格そのものであるとも、全テンソルで保証された下限であるとも
+現時点では示していない。
+
+実装の勾配を記す。カットの非規格化行列を $M$、
+$N=\Tr(MM^*)$、$\rho=MM^*/N$、$s=s(\rho)$ とする。
+微分可能な領域では
+\begin{align}
+ ds&=-\Tr((\log_2\rho)\,d\rho),\
+ \nabla_M s&=-\frac2N(\log_2\rho+s\id)M
+\end{align}
+（複素ユークリッド内積の実部に関する勾配）。
+これを全カットで加重し、局所写像の積を逆伝播する。
+零固有値の対数は計算上 $10^{-300}$ で切り詰めた。
+最適化には SciPy の L-BFGS-B、複数の初期値（恒等、ランダム、対角、悪条件）を使った。
+乱数種、反復上限、収束判定は同梱コードの通り。
+
+\subsection{対角フィルタへの制限}
+$T_t^{\otimes n}$ の非零成分は $T[x,y,x,y]=t^{\mathrm{popcount}(x\oplus y)}$。
+実数 $t>0$ の場合、対角フィルタを施した後の確率を
+\begin{equation}
+p_{xy}=\frac{\exp(u_x+v_y)t^{2\mathrm{popcount}(x\oplus y)}}{
+\sum_{x',y'}\exp(u_{x'}+v_{y'})t^{2\mathrm{popcount}(x'\oplus y')}}.
+\end{equation}
+と書ける。その周辺分布を $p_x,p_y$ とすると
+\begin{equation}
+g_n=\frac1n\bigl(2\alpha[\mathsf H(p_x)+\mathsf H(p_y)]
+ +2\beta\mathsf H(p_{xy})\bigr).
+\end{equation}
+$h_{xy}=-2\alpha(\log_2p_x+\log_2p_y)-2\beta\log_2p_{xy}$
+と置くと、分子の目的関数 $g=\sum_{xy}p_{xy}h_{xy}$ の勾配は
+$\partial_{u_x}g=\sum_y p_{xy}(h_{xy}-g)$、
+$\partial_{v_y}g=\sum_x p_{xy}(h_{xy}-g)$。
+対角フィルタのコピーごとの積を大きな $n$ の初期値として用い、
+一般行列の探索にもその解を初期値として入れた。
+
+\begin{table}[htbp]
+\centering
+\caption{保存された局所フィルタ探索の最良値（1コピー当たり、丸め6桁）。
+これらは目的関数の達成値であり最適性を証明しない。}
+\begin{tabular}{rrrrr}
+\toprule
+$t$ & 一般 $n=1$ & 一般 $n=3$ & seed付き $n=3$ & 対角 $n=8$\\
+\midrule
+0.1&2.412424&2.361211&2.412424&2.412424\\
+0.3&2.443630&2.443630&2.443630&2.443630\\
+0.5&2.598065&2.598065&2.598065&2.598065\\
+0.8&2.799396&2.799396&2.799396&2.799396\\
+\bottomrule
+\end{tabular}
+\end{table}
+特に $t=0.1,n=3$ の最初の一般探索は $n=1$ の達成値を下回る。
+これは大域最適化失敗の記録であり、$n$ による価格の低下を意味しない。
+積の seed により解を回復した。
+対角探索は $n=2,3,4,5,6,8$、seed 付き一般探索は一部 $n=4$ まで実施。
+保存された範囲で積 seed を超える明瞭な改善は見つからなかったが、
+多コピーの相関フィルタによる改善不能の証明ではない。
+
+\section{非可換なレプリカ置換演算子}
+\subsection{レプリカ空間と対称群の作用}
+$\mathcal V=\bigotimes_{a\in S}V_a$、$n$ 個のコピーを考える。
+\begin{equation}
+ \mathcal V^{\otimes n}\simeq\bigotimes_{a\in S}V_a^{\otimes n},
+ \qquad \psi_n=\psi^{\otimes n}\in\Sym^n(\mathcal V).
+\end{equation}
+$\sigma\in\mathfrak S_n$ に対し $U_a(\sigma)$ は地点 $a$ のレプリカを
+置換し他地点には恒等に作用するユニタリ。
+部分集合 $X\subset S$ の同期置換
+$U_X(\sigma)=\prod_{a\in X}U_a(\sigma)$ とその
+Schur--Weyl 等型射影を
+\begin{equation}
+ P_{\lambda}^{X,n}=\frac{f^\lambda}{n!}
+ \sum_{\sigma\in\mathfrak S_n}\chi^\lambda(\sigma^{-1})U_X(\sigma)
+\label{eq:schur}
+\end{equation}
+とする。$\lambda\vdash n$、$f^\lambda$ は既約表現の次元、
+$\chi^\lambda$ は指標。この演算子は直交射影である。
+$X$ が異なれば同じ対称群を異なる脚に作用させる。
+重なるカット、例えば $X=AB,Y=AD$ では
+一般に $[P_\lambda^{X,n},P_\mu^{Y,n}]\ne0$。
+\begin{equation}
+ U_X(\sigma)U_Y(\tau)
+ =U_A(\sigma\tau)U_B(\sigma)U_D(\tau).
+\end{equation}
+順序を逆転すると $A$ 側が $\tau\sigma$ となる。
+これが Twisted 相互作用と呼んだ非可換性の具体的な数学的中身。
+場の量子論の頂点演算子との物理的同一性を主張するのではない。
+
+\subsection{正の幾何平均による候補と二つのパラメータ}
+分割の分布の Shannon エントロピー
+$\mathsf H(\lambda/n)=-\sum_j(\lambda_j/n)\log_2(\lambda_j/n)$
+を用い
+\begin{equation}
+ X_{X,n}=\sum_{\lambda\vdash n}2^{n\mathsf H(\lambda/n)}P_{\lambda}^{X,n}.
+\end{equation}
+非可換な正定値行列の幾何平均（Kubo--Ando）を
+\begin{equation}
+ M\# N=M^{1/2}(M^{-1/2}NM^{-1/2})^{1/2}M^{1/2}
+\end{equation}
+と定義する。
+探索した演算子と有限 $n,r$ の価格候補は
+\begin{align}
+ G_{n,r}
+ &=\left(\prod_{a\in S}X_{\{a\},n}^{r\alpha/2}\right)
+ \left(X_{AB,n}^{r}\# X_{AD,n}^{r}\right)^{\beta},\
+ h_{n,r}(T)
+ &=\frac2{rn}\log_2\bra{\psi_n}G_{n,r}\ket{\psi_n}.
+ \label{eq:twist}
+\end{align}
+単地点の中心射影は他のカットの置換と可換なため、
+積は自己共役正定値である。
+もしカット演算子が互いに可換なら幾何平均は通常の $M^{1/2}N^{1/2}$。
+$r>0$ は高いスペクトル値を強調する補助パラメータであって
+EGASの定義や主定理に現れるデータではない。
+$n$ はレプリカ数、$r$ はべきの強さという二つの独立した変数。
+極限の存在、順序交換、公理、整合性は未証明である。
+同様に $\mathsf H(\lambda/n)$ の代わりに $\log_2\ell(\lambda)$
+（非零行数）を用いる rank 版も実験した。
+個々のカットの rank 版の指数極限はカットランクを検出する。
+重なる非可換カットでの幾何平均の極限を単純な加重ランク式と
+同一視するには別証明が必要であり、本ノートでは一般の等号を主張しない。
+また仮に加重ランク式へ収束しても式\eqref{eq:directsumfailure}の障害が残る。
+
+\subsection{軌道基底とブロック対角化}
+$\Sym^n(\C^{16})$ の次元は $\binom{n+15}{15}$。
+4ビット列を $j=0,\dots,15$ として、
+ソート済みヒストグラム $h=(j_1,\dots,j_n)$ で基底を表す。
+$N(h)=n!/\prod_j m_j(h)!$、
+$\ket h=N(h)^{-1/2}\sum_{\text{異なる並び}}\ket{j_1\cdots j_n}$。
+$T_t$ のテンソル冪の支持は $0,5,10,15$。
+ヒストグラムに含まれる $5,10$ の数を $m(h)$ とすれば
+\begin{equation}
+\ip{h}{\psi_n}=
+\frac{\sqrt{N(h)}t^{m(h)}}{(2(1+t^2))^{n/2}}
+\end{equation}
+（実 $t$、支持外は0）。
+地点ごとのビット1の総数でブロック分けし、$A=C,B=D$ の重みに絞った。
+各カットの置換のクラス和（転置および必要に応じ3サイクル）を
+実対称行列として組み立て、内容数による固有値から分割を識別する。
+$n\ge6$ では $0.01$ 倍の3サイクル和を加え、
+対象の分割のクラス和固有値が衝突しないことをコードで検査した。
+この識別は任意の $n$ に対して証明したものではない。
+
+数値的には $M^{-1/2}NM^{-1/2}$ を直接形成する代わりに
+$Z=N^{1/2}M^{-1/2}=U\Sigma V^*$ とSVDし
+$M\#N=M^{1/2}V\Sigma V^*M^{1/2}=L^*L$ として正値性を保つ。
+$L=\Sigma^{1/2}V^*M^{1/2}$。
+単地点中心演算子の和の固有空間に先に分けてさらに計算を小さくした。
+この研究では実 $t$ に限ってこの実装を行った。
+\begin{table}[htbp]
+\centering
+\caption{Twist 期待値の有限コピー近似、$r=4$（保存されたデータ）。
+$H(T_0)=2$、$H(T_1)=2\sqrt2$。有限 $n$ の数値を真の価格と同一視しない。}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $t=0$ & $t=0.1$ & $t=0.3$ & $t=0.5$ & $t=1$\\
+\midrule
+2&0.910335&0.919967&0.978833&1.042293&1.099645\\
+3&1.403962&1.414187&1.473557&1.532822&1.583254\\
+4&1.535913&1.568648&1.707014&1.805656&1.876524\\
+5&1.654939&1.698860&1.850993&1.945480&2.010824\\
+6&1.705287&1.772017&1.948155&2.047651&2.117994\\
+7&1.751561&1.837076&2.016009&2.108518&2.171429\\
+8&1.778489&1.882852&2.063104&2.154955&2.218287\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+\centering
+\caption{rank 版の有限コピー近似、$r=1$。}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$&$t=0$&$t=0.1$&$t=0.3$&$t=0.5$&$t=1$\\
+\midrule
+2&0.619581&0.625690&0.666133&0.716202&0.767837\\
+3&1.210976&1.220953&1.285505&1.362128&1.437754\\
+4&1.574401&1.587667&1.669567&1.758860&1.839664\\
+5&1.774501&1.791772&1.893315&1.995372&2.081025\\
+6&1.881085&1.903857&2.029981&2.146383&2.238424\\
+\bottomrule
+\end{tabular}
+\end{table}
+最大ブロック次元は $n=2,3,4,5,6,7,8$ の順に
+$8,14,60,107,328,577,1450$。
+単純な全空間の行列化よりも大幅に小さい。
+表の数値は保存された JSON から転記し丸めた。非可換候補の成功の証明ではない。
+
+\section{価格の代数集合から期待値表現を構成する}\label{sec:general}
+\subsection{閉代数集合と duality}
+固定した複素有限フォーマット $\mathcal V$ 上のEGASスペクトル点 $F=F_S$ に対し
+\begin{equation}
+ Z_q=\{T\in\mathcal V:F(T)\le q\},\qquad q\ge1
+\label{eq:zq}
+\end{equation}
+とする。零点を含める。
+$F(\lambda T)=F(T)$ for $\lambda\ne0$ なので円錐である。
+原典\cite[補題2.1]{egas}により $Z_q$ は複素 Zariski 閉。
+消滅イデアル $I(Z_q)\subset\C[\mathcal V]$ は斉次イデアルである。
+値域は非負実数だが、これらの集合は代数的な条件で記述できる。
+定義域に依存した rank 不連続性と相性がよい。
+
+$n\ge1$ について
+\begin{align}
+ \B_{n,q}&=\Span_{\C}\{U^{\otimes n}:U\in Z_q\}
+ \subseteq\Sym^n(\mathcal V),\
+ Q_{n,q}&=P_{\B_{n,q}^{\perp}}
+\label{eq:Q-general}
+\end{align}
+を定義する。$P$ は標準エルミート内積に関する直交射影。
+$\Sym^n(\mathcal V)^*$ と $\C[\mathcal V]_n$ の同一視により
+\begin{equation}
+ I(Z_q)_n=\B_{n,q}^{\circ},\qquad
+ \dim I(Z_q)_n=\rank Q_{n,q},
+\end{equation}
+ただし $\circ$ は双対空間での零化空間。
+$Z_q$ は局所可逆群不変だから $\B_{n,q}$ は局所ユニタリ群に対して不変。
+$Q_{n,q}$ もその群と可換であり、全レプリカ空間へ
+$Q_{n,q}\oplus0$ として延長すると Schur--Weyl 双対性から
+局所置換群代数の元として表せる（係数の明示計算は別の問題）。
+
+\subsection{射影の期待値が指数的に消えないこと}
+\begin{lemma}\label{lem:separation}
+$Z\subset\mathcal V$ を閉代数円錐とし、
+$Q_{n,Z}$ を $\Span\{U^n:U\in Z\}$ の直交補への射影とする。
+$\|T\|=1$ とすると、$T\in Z$ なら
+$\ip{T^{\otimes n}}{Q_{n,Z}T^{\otimes n}}=0$。
+$T\notin Z$ なら、ある $c>0$ と $d\in\N$ が存在し、全 $n\ge d$ で
+\begin{equation}
+\bra{T^{\otimes n}}Q_{n,Z}\ket{T^{\otimes n}}\ge c.
+\end{equation}
+\end{lemma}
+\begin{proof}
+$T\in Z$ の場合は定義による。
+そうでなければ $Z$ の消滅イデアルに $p(T)\ne0$ である斉次多項式
+$p$（次数 $d$）がある。斉次性は円錐性から選べる。
+$p(U)=\ip v{U^{\otimes d}}$ と表す $v\in\Sym^d(\mathcal V)$ を取る
+（内積は第2変数が線形）。
+$n\ge d$ に対し
+$w_n=P_{\Sym^n}(v\otimes T^{\otimes(n-d)})$。
+$\|w_n\|\le\|v\|$ であり、$U\in Z$ なら
+$\ip{w_n}{U^{\otimes n}}=p(U)\ip{T}{U}^{n-d}=0$。
+従って $w_n\in\mathrm{im}\,Q_{n,Z}$。
+$\ip{w_n}{T^{\otimes n}}=p(T)$ より Cauchy--Schwarz で
+\[
+\|Q_{n,Z}T^{\otimes n}\|^2\ge |p(T)|^2/\|v\|^2>0.
+\]
+\end{proof}
+
+\subsection{一般の単一極限表示：表現の存在と循環性}
+$[1,\infty)$ の稠密な有理数列 $q_1,q_2,\dots$ を固定し
+\begin{equation}
+ \Op_{S,n}=\id+\sum_{j=1}^{n}q_j^n Q_{n,q_j}
+\end{equation}
+とする。$\psi=T/\|T\|$ に対して
+\begin{proposition}\label{prop:singlelimit}
+\begin{equation}
+\boxed{F_S(T)=\lim_{n\to\infty}
+\left[\Tr(\rho_T^{\otimes n}\Op_{S,n})\right]^{1/n}}
+\label{eq:singlelimit}
+\end{equation}
+が成立する。
+\end{proposition}
+\begin{proof}
+$r_0=F_S(T)\ge1$ とする。
+$q_j\ge r_0$ の項は $T\in Z_{q_j}$ により全て0。
+それ以外の射影期待値は $\le1$ なので
+$1\le\Tr(\rho_T^{\otimes n}\Op_{S,n})\le(n+1)r_0^n$ となる。
+一方 $1\le q_j<r_0$ を任意に固定すると、
+補題\ref{lem:separation}より十分大きい $n$ でその項は $c_jq_j^n$ 以上。
+$n$ 乗根・下極限をとり、稠密性で $q_j\uparrow r_0$。
+$r_0=1$ のときは期待値が恒等的に1。以上で結論。
+\end{proof}
+これは既存の $F_S$ で定義した $Z_q$ から演算子を得る定理であり、
+未知の $F_S$ を独立に計算するものではない。
+式\eqref{eq:singlelimit}は期待値表示として厳密でも、
+$Z_q$ をそのまま $F_S$ に依存させては存在証明にならない。
+価格集合を幾何と成分から独立に構成することが次の目標である。
+
+選択原理についても区別する必要がある。
+例えば可算な係数体 $\overline\Q$、可算個の配置を標準座標で列挙し、
+実現可能な価格族の空間の非空コンパクト性が既知だと仮定すると、
+各座標を順に最小化して得る入れ子閉集合の共通部分は非空で、
+全座標が列挙済みなら選択された値の族は一つに定まる。
+これは既存の存在とコンパクト性に依存する辞書式選択であり、
+最小値を有効に求めるアルゴリズムや全係数体への一意な延長ではない。
+全ての係数体と配置について選択公理なしの構成を示したわけではない。
+
+\section{正方形上4量子ビットの低価格領域：厳密な分類}\label{sec:classification}
+\subsection{記号と主な結果}
+$V_a=\C^2$、$S$ は式\eqref{eq:square}。
+$H$ は任意の原定理の整合的な価格を表す。$h\ge0$ について
+\begin{equation}
+\Z_h=\{0\}\cup\{T\ne0:H(T)\le h\},\qquad
+Z_q=\Z_{2\log_2q}.
+\end{equation}
+$\Y_0$ は完全積テンソルの円錐、
+$\Y_{ab}$ は $ab$ の2体間だけのエンタングルメントを許す円錐、
+すなわち
+\begin{equation}
+\Y_{ab}=\{M_{ab}\otimes v_c\otimes v_d:M_{ab}\in V_a\otimes V_b,
+ v_c\in V_c,v_d\in V_d\},
+\end{equation}
+ただし $\{c,d\}=S\setminus\{a,b\}$。
+$E=\{AB,BC,CD,DA\}$、$\Y_E=\bigcup_{ab\in E}\Y_{ab}$、
+$\Y_P=\bigcup_{a<b}\Y_{ab}$。
+順序 $a<b$ は各ペアを一度だけ数えるための任意の順序。
+\begin{equation}
+\gamma=(1+1/\sqrt2)h_2(1/3),\qquad
+h_2(p)=-p\log_2p-(1-p)\log_2(1-p),
+\qquad \gamma\simeq1.567629045450.
+\label{eq:gamma}
+\end{equation}
+\begin{theorem}\label{thm:strata}
+任意の整合的なEGAS価格について
+\begin{equation}
+\boxed{
+\Z_h=
+\begin{cases}
+\Y_0&0\le h<1,\\
+\Y_E&1\le h<\sqrt2,\\
+\Y_P&\sqrt2\le h<\gamma.
+\end{cases}}
+\label{eq:strata}
+\end{equation}
+従ってこの範囲の $Z_q$ はスペクトル点の選択と独立に指定できる。
+\end{theorem}
+次に因数分解と3量子ビットの分類から証明する。
+
+\subsection{多重アフィン多項式による因数分解}
+テンソル成分の変数を $z_{ijkl}$ とし、
+\begin{equation}
+ p_T(x_A,x_B,x_C,x_D)=
+ \sum_{i,j,k,l\in\bits}z_{ijkl}x_A^ix_B^jx_C^kx_D^l.
+\label{eq:multi-affine}
+\end{equation}
+各変数について次数は高々1。
+非零多項式を $\C[x_A,x_B,x_C,x_D]$ 上で既約因子分解すると、
+各変数は高々1個の因子に含まれる（次数の加法性による）。
+従って既約因子の変数集合は互いに素で、テンソルの積分解に対応する。
+多項式に現れない変数は、局所因子 $\ket0$ として補う。
+
+ペア $ab$ の他の2地点に任意の共変ベクトルを作用させた $2\times2$ 行列を考える。
+例えば $a=A,b=C$ の場合は
+\begin{equation}
+ M_{AC}(u,v)_{ik}=\sum_{j,l\in\bits}z_{ijkl}u_jv_l.
+\label{eq:pair_matrix}
+\end{equation}
+$\det M_{AC}(u,v)$ が恒等的に0でなければ、ある局所縮約でランク2が得られる。
+アフィン座標を使うと判定式は
+\begin{equation}
+ D_{ab}(x)=p_T\partial_a\partial_b p_T-(\partial_a p_T)(\partial_b p_T).
+\label{eq:detcriterion}
+\end{equation}
+実際、$p_T=A+B x_a+C x_b+D x_ax_b$ と書いて展開すれば
+右辺は $AD-BC$（他変数に依存）になる。
+他地点の共変ベクトルを $(1,x_c),(1,x_d)$ に限定しても、
+斉次化により恒等的零であるかは変わらない。
+
+\begin{lemma}\label{lem:pair}
+異なる地点 $a,b$ を結ぶランク2のワイヤーが $T$ の局所制限として得られることは、
+$a,b$ が式\eqref{eq:multi-affine}の同じ既約因子の変数として現れることと同値。
+\end{lemma}
+\begin{proof}
+異なる因子に現れる、あるいはどちらかの変数が現れなければ、式\eqref{eq:detcriterion}は0。
+同じ既約因子 $f$ に現れる場合、他因子の積を $g$ とすると
+$D_{ab}=g^2(f f_{ab}-f_a f_b)$。
+$f_a,f_b$ は非零で、各々それぞれの変数の次数が $f$ より小さい。
+既約 $f$ は多項式環の素元なので $f$ は $f_af_b$ を割らない。
+従って $f f_{ab}-f_a f_b$ は非零。ある他地点の局所縮約で行列ランク2を得て、
+2地点の可逆写像で $E_{ab}(2)$ にできる。
+\end{proof}
+この補題により同一既約ブロック中の全ペアについて
+\begin{equation}
+H(T)\ge d(a,b)
+\label{eq:pair_bound}
+\end{equation}
+が確定する。
+
+\subsection{0以上1未満、および1以上対角距離未満}
+$h<1$ なら全ペアへのランク2制限不可能。補題\ref{lem:pair}から全因子は1体、
+よって $T$ は積テンソル。逆に非零積テンソルの価格は0。
+$h<\sqrt2$ なら $AC,BD$ のどちらのペアも同一既約ブロックを構成できない。
+正方形の任意の3点は対角ペアを含むのでブロックサイズは高々2で、
+非自明ブロックは隣接辺のみ。
+もし非自明な2体ブロックが2個なら独立な2本のワイヤーに同値となり
+積加法性から価格は2以上。よって $1\le h<\sqrt2$ で許されるのは
+$\Y_E$ の元のみ。逆に $\Y_E$ の非零元は積または隣接ワイヤー1本に同値で、
+価格は0または1である。
+
+\subsection{真正3体以上の相関と次の下限}
+同一ブロックの中に3点 $a,b,c$ が含まれると仮定する。
+第4地点を一般の局所共変ベクトルで縮約する。
+各ペア $ab,bc,ca$ の判定多項式が非零なので、
+第4変数の縮約を選ぶ際にこれらを同時に恒等的零にしないことができる。
+有限個の非零多項式の非消滅の共通部分は非空な Zariski 開集合である。
+残りの3体テンソルは全てのペアを局所化できるので、真正な3体相関をもつ。
+
+複素数体上の真正3量子ビット純粋状態は SLOCC により
+$\mathrm{GHZ}_3=\ket{000}+\ket{111}$ または
+$W_3=\ket{100}+\ket{010}+\ket{001}$ に同値である
+\cite{dur}。$Q(U)$ をサブランク
+$\max\{q:\Delta(q)\sto U\}$ とすると
+\begin{equation}
+ \widetilde Q(U)=\lim_{n\to\infty}Q(U^{\otimes n})^{1/n}\le F_{S_3}(U).
+\end{equation}
+Strassen の結果では $\widetilde Q(W_3)=2^{h_2(1/3)}$（文献\cite{resource}も参照）。
+正方形の3点の平均幅は $W(S_3)=(1+1+\sqrt2)/2=1+1/\sqrt2$。
+従って GHZ 型の価格は $W(S_3)$、W 型の価格は少なくとも $\gamma$ である。
+縮約と整合性により元の $T$ の価格も $\ge\gamma$。
+$\sqrt2\le h<\gamma$ なら全ブロックは高々2であり、
+また2個の非自明ブロックは価格2以上なので除外。
+従って $\Y_P$ しか許されず、逆に全てのペアの価格は高々 $\sqrt2$。
+定理\ref{thm:strata}が証明された。
+
+なお $H(W_3)=\gamma$ という等号や
+$\Z_{\gamma}$ 全体の分類はここでは証明していない。
+$\gamma$ は保証された下限であり、次に実際に達する価格とは限らない。
+二つの独立な2体ブロックは価格が2または $2\sqrt2$ である。
+
+\begin{table}[htbp]
+\centering
+\caption{厳密な低価格領域。$q=2^{h/2}$。}
+\begin{tabular}{lll}
+\toprule
+$h$ の範囲&$q$ の範囲&円錐\\
+\midrule
+$[0,1)$&$[1,\sqrt2)$&$\Y_0$\\
+$[1,\sqrt2)$&$[\sqrt2,2^{1/\sqrt2})$&$\Y_E$\\
+$[\sqrt2,\gamma)$&$[2^{1/\sqrt2},2^{\gamma/2})$&$\Y_P$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{消滅イデアルの計算：二次55・二次19と三次16・二次1と三次160}\label{sec:ideals}
+\subsection{完全積状態の Segre 円錐}
+$R=\C[z_{0000},z_{0001},\dots,z_{1111}]$ とする。
+$\Y_0$ のイデアルは Segre 埋め込みのイデアルで、行列化の2次小行列式で生成される。
+次数2の全単項式数は $\binom{17}{2}=136$。
+積のパラメータ表示 $z_{ijkl}=a_i b_j c_k d_l$ により
+2次単項式の像は各地点について3通り（1の出現回数0,1,2）、
+従って $3^4=81$。核の次元は $136-81=55$。
+同じ局所重みの単項式から標準代表への差をとれば55個の独立2次式を選べる。
+これらは任意の次数の同重み単項式を脚ごとの交換で結び、イデアル全体を生成する。
+
+\subsection{隣接辺の和集合を集合として定義する19個の二次式}
+式\eqref{eq:pair_matrix}の $\det M_{AC}(u,v)$ の係数9個
+（$u,v$ それぞれについて二次斉次、従って $3\times3$）と、
+同様の $\det M_{BD}$ の係数9個を用いる。
+例えば $AC$ の係数の一つは
+$z_{0000}z_{1010}-z_{0010}z_{1000}$。
+加えて
+\begin{equation}
+\boxed{J(T)=\frac12\sum_{i,j,k,l\in\bits}
+(-1)^{i+j+k+l}z_{ijkl}z_{1-i,1-j,1-k,1-l}}
+\label{eq:J}
+\end{equation}
+をとる。展開すれば
+\begin{align*}
+J={}&z_{0000}z_{1111}-z_{0001}z_{1110}
+-z_{0010}z_{1101}+z_{0011}z_{1100}\\
+&-z_{0100}z_{1011}+z_{0101}z_{1010}
++z_{0110}z_{1001}-z_{0111}z_{1000}.
+\end{align*}
+これは4脚の交代形式 $\epsilon$ を2個のテンソル間で縮約した
+$\SL(2,\C)^4$ 不変式である。
+局所 $\GL(2,\C)$ に対しては行列式の積だけスケールする相対不変式。
+$\Y_{ab}$ では局所積の因子が2個あるので $J=0$。
+2組の2体非自明ブロック $T=M_{ab}\otimes M_{cd}$ の場合、
+$J=2\det M_{ab}\det M_{cd}$（脚順の通常の同一視）で非零。
+18個の対角局所化条件で対角相関を排除し、
+$J$ で2個の非自明辺ブロックを排除する。
+よって19個の共通零集合は $\Y_E$ である。
+
+ただし $I(\Y_E)$ はこれらだけで生成されない。
+計算された Groebner 基底による次数3の商空間の次元は528、
+真の $\Y_E$ の商空間の次元は512。
+従って集合としての定義式と、消滅イデアルの生成元を混同してはいけない。
+不足する16次元を補う3次式が必要。
+例えば
+\begin{align}
+C={}&z_{0000}^2z_{1111}
+-z_{0000}z_{0001}z_{1110}-z_{0000}z_{0010}z_{1101}\
+&-z_{0000}z_{0011}z_{1100}
++2z_{0001}z_{0010}z_{1100}.\notag
+\end{align}
+今回のコードが実際に選んだ16個の3次式は
+\texttt{egas\_low\_price\_gen4.json} で確認できる。
+独立なビット反転で得る式など、生成元の選択は一意ではない。
+
+\subsection{全6ペアの和集合}
+$\Y_P$ では唯一の二次消滅式は（定数倍を除いて）$J$。
+二次式だけでは $\Y_P$ は定義できない。
+集合としての直接の記述は、異なる二つのペア $ab,cd$ に対して
+$\det M_{ab}$ の各係数と $\det M_{cd}$ の各係数の積が0という
+四次条件を全て課すことでも得られる。
+補題\ref{lem:pair}により局所化可能なペアが高々1個なら
+ブロック構造が積または1ペアである。
+厳密な消滅イデアルの計算では $J$ と160個の独立な三次生成元で十分。
+全生成元は \texttt{egas\_low\_price\_gen6.json} に保存されている。
+
+\subsection{計算アルゴリズム}
+ペア集合を $E_m$（$m=4$ または $6$）とする。
+各 $ab\in E_m$ に対し環準同型
+\begin{equation}
+ \phi_{ab}:R\to\C[M_{00},M_{01},M_{10},M_{11},u_0,u_1,v_0,v_1],
+ \quad z_{ijkl}\mapsto M_{i_a i_b}u_{i_c}v_{i_d}
+\end{equation}
+を用いる。$I(\Y_{ab})=\ker\phi_{ab}$、
+$I(\bigcup_{ab\in E_m}\Y_{ab})=\bigcap_{ab\in E_m}\ker\phi_{ab}$。
+次数 $n$ の単項式を4地点での1の個数（局所重み）で分割する。
+各ペアパラメータ化の下で、同じ像単項式に写るものをまとめ
+0,1 の係数行列を構成。
+全ペア分を縦に連結した線形写像の核が $I_n$ である。
+既に得た低次数生成元に単項式を掛けた部分空間からの補空間を
+有理数の厳密な行基本変形で選び、次数ごとに生成元を追加した。
+実装では $n=3,4$ について実行し、その後の全次数は Groebner 基底と
+Hilbert 級数の一致で検証した。
+
+\subsection{Hilbert 関数による全次数の検証}\label{sec:hilbert}
+次節で証明するレプリカ空間の分解から、商環の次数 $n$ の次元は
+\begin{equation}
+ b_{n,m}=m\binom{n+3}{3}(n+1)^2-(m-1)(n+1)^4.
+\label{eq:hilbert}
+\end{equation}
+従って $I_n$ の次元は $\binom{n+15}{15}-b_{n,m}$。
+例えば $m=6$ なら $n=2$ で1、$n=3$ で176。
+二次生成元 $J$ の一次単項式倍は16次元なので新規三次生成元は $176-16=160$。
+$m=4$ の場合は次数2で19、次数3で304。二次生成元で生成される
+次数3部分の次元は $816-528=288$ なので新規3次生成元は16。
+\begin{table}[htbp]
+\centering
+\caption{代数計算の記録。G基底数は指定した grevlex 順序での結果。}
+\begin{tabular}{lrrrr}
+\toprule
+集合&二次独立生成元&三次新規生成元&四次以上& G基底数\\
+\midrule
+$\Y_0$&55&0&0&---\\
+$\Y_E$（19二次式のみ）&19&0&未充足&125\\
+$\Y_E$（全消滅イデアル）&19&16&0&85\\
+$\Y_P$（全消滅イデアル）&1&160&0&327\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+先頭単項式イデアル $L$ の Hilbert 級数を再帰的に計算した。
+単項式生成元を一つ外した $L_0$ と $m_0$ に対し
+\begin{equation}
+ \mathsf{Hilb}(R/(L_0+(m_0));x)=
+ \mathsf{Hilb}(R/L_0;x)-x^{\deg m_0}\mathsf{Hilb}(R/(L_0:m_0);x).
+\end{equation}
+分母を $(1-x)^{16}$ に揃えた分子を比較した。
+全消滅イデアルに対して式\eqref{eq:hilbert}から得られる分子は以下。
+\begin{align*}
+p_4(x)={}&1-19x^2+333x^4-1152x^5+1785x^6-1152x^7\\
+ &-525x^8+1664x^9-1449x^{10}+640x^{11}-129x^{12}+3x^{14},\\
+p_6(x)={}&1-x^2-160x^3+945x^4-2432x^5+3255x^6-1728x^7\\
+ &-1365x^8+3200x^9-2619x^{10}+1120x^{11}-221x^{12}+5x^{14}.
+\end{align*}
+有理数上の Groebner 基底計算結果の分子は両方ともこれと完全一致した。
+原稿作成時に $m=4,6$ を独立のディレクトリで再実行し、
+生成元を含む保存JSON全体が元の結果と完全一致することを確認した。
+計算した生成元のイデアル $I'$ はパラメータ代入で消えるため
+$I'\subseteq I$。商環の全次数次元が等しいので $I'=I$。
+従って上記の全消滅イデアルの生成元数は有限次数だけの経験的推測ではない。
+ただし代数計算の検証は Python/SymPy によるものであり Lean ではない。
+有理数での核計算は、ここでは係数写像が整数なので複素数への拡大後も成立する。
+
+\section{低価格集合に対応する明示的な射影演算子}\label{sec:projectors}
+\subsection{対称化射影}
+$n$ レプリカの全対称空間を $\mathcal K_n=\Sym^n(\mathcal V)$ とする。
+これから定義する演算子は全空間 $\mathcal V^{\otimes n}$ 上にも定義できるが、
+以下では $\mathcal K_n$ に制限する。$\id$ もその上の恒等演算子。
+単地点の対称化と2地点の同期した対称化は
+\begin{equation}
+ P_a^{(n)}=\frac1{n!}\sum_{\sigma\in\mathfrak S_n}U_a(\sigma),
+ \quad
+ P_{ab}^{(n)}=\frac1{n!}\sum_{\sigma\in\mathfrak S_n}U_a(\sigma)U_b(\sigma).
+\label{eq:sync}
+\end{equation}
+いずれも群平均なので直交射影である。
+完全積状態のべきが張る部分空間は
+\begin{equation}
+ \B_{n,0}=\bigotimes_{a\in S}\Sym^n(V_a),
+ \qquad P_0=\prod_{a\in S}P_a^{(n)}.
+\end{equation}
+ここで独立な純粋べきが対称冪空間を張ること（標数0の偏極恒等式）を使う。
+対応する $\Y_{ab}$ のべきが張る空間は
+\begin{equation}
+ \B_{n,ab}=\Sym^n(V_a\otimes V_b)\otimes
+            \Sym^n(V_c)\otimes\Sym^n(V_d),\qquad
+ P_{Y_{ab}}=P_{ab}^{(n)}P_c^{(n)}P_d^{(n)}.
+\end{equation}
+全対称空間では $P_c^{(n)}P_d^{(n)}$ の像にいることから
+$ab$ の同期置換の不変性が従う。
+実際、$U_S(\sigma)$ が全対称空間上で恒等であり
+$U_{ab}(\sigma)=U_S(\sigma)U_c(\sigma)^{-1}U_d(\sigma)^{-1}$。
+従って $P_{Y_{ab}}=P_c^{(n)}P_d^{(n)}$ on $\mathcal K_n$。
+\begin{lemma}\label{lem:proj}
+異なるペア $e,f$ に対して
+$P_{Y_e}P_{Y_f}=P_0$ on $\mathcal K_n$。
+\end{lemma}
+\begin{proof}
+$e,f$ の補集合の和集合は少なくとも3地点を含む。
+単地点の射影は互いに可換であり、それら全てに不変なら
+全対称性から残る地点にも不変。従って積は $P_0$。
+\end{proof}
+特に $\B_{n,e}\ominus\B_{n,0}$ は互いに直交する。
+$E_m$ を $m$ 個の異なるペアの集合とすると
+\begin{align}
+ \B_{n,m}&=\sum_{e\in E_m}\B_{n,e}
+ =\B_{n,0}\oplus\bigoplus_{e\in E_m}(\B_{n,e}\ominus\B_{n,0}),\
+ \boxed{P_m=\sum_{e\in E_m}P_{Y_e}-(m-1)P_0.}\label{eq:P-union}
+\end{align}
+これはベクトル空間の直和であり、テンソルの半環の直和とは別である。
+従って
+\begin{align}
+ P_{\mathrm{edge}}&=\sum_{ab\in E}P_{Y_{ab}}-3P_0,\
+ P_{\mathrm{pair}}&=\sum_{a<b}P_{Y_{ab}}-5P_0,
+\end{align}
+が和集合のべきが張る空間への正確な直交射影。
+低価格集合の構成においてはこれらが相互に可換である。
+非可換候補を経由したが、今回の低価格領域を計算すること自体には
+非可換な積を要求しない点が重要。
+
+\subsection{一般レプリカ数の次元}
+$\dim\Sym^n(\C^d)=\binom{n+d-1}{d-1}$ だから
+\begin{align}
+ \dim\mathcal K_n&=\binom{n+15}{15},\
+ \dim\B_{n,0}&=(n+1)^4,\
+ \dim\B_{n,ab}&=\binom{n+3}{3}(n+1)^2.
+\end{align}
+式\eqref{eq:P-union}の直和分解により
+$\dim\B_{n,m}=m\binom{n+3}{3}(n+1)^2-(m-1)(n+1)^4$。
+これは式\eqref{eq:hilbert}の商環の次元と等しい。
+$I_n$ を $\B_n$ の零化空間とする双対性を用いたからである。
+
+補空間射影を
+\begin{equation}
+ Q_0=\id-P_0,\quad Q_E=\id-P_{\mathrm{edge}},\quad
+ Q_P=\id-P_{\mathrm{pair}}
+\end{equation}
+とすると、射影の包含から $Q_0\ge Q_E\ge Q_P\ge0$。
+\begin{table}[htbp]
+\centering
+\caption{各レプリカ数の厳密な射影階数。}
+\begin{tabular}{rrrrr}
+\toprule
+$n$&$\dim\mathcal K_n$&$\rank Q_0$&$\rank Q_E$&$\rank Q_P$\\
+\midrule
+1&16&0&0&0\\
+2&136&55&19&1\\
+3&816&560&304&176\\
+4&3876&3251&2251&1751\\
+\bottomrule
+\end{tabular}
+\end{table}
+これで任意の $n$ について $F_S$ を知らずに射影を構成できる。
+
+\section{価格を与える正のレプリカ演算子：実現した範囲}\label{sec:low}
+\subsection{構成と極限}
+$\gamma$ は式\eqref{eq:gamma}。次の演算子を定義する。
+\begin{equation}
+\boxed{
+\Op_{S,n}^{\mathrm{low}}=\id+
+2^{n/2}Q_0+2^{n/\sqrt2}Q_E+2^{n\gamma/2}Q_P .}
+\label{eq:low-op}
+\end{equation}
+\begin{theorem}[低価格領域の期待値による具体構成]\label{thm:low}
+非零 $T$ について
+\begin{equation}
+\boxed{
+\Hlow(T)=\lim_{n\to\infty}\frac{2}{n}
+\log_2\Tr(\rho_T^{\otimes n}\Op_{S,n}^{\mathrm{low}})}
+\label{eq:lowlimit}
+\end{equation}
+の極限は存在し、
+\begin{equation}
+\Hlow(T)=
+\begin{cases}
+0 & T\in\Y_0,\\
+1 & T\in\Y_E\setminus\Y_0,\\
+\sqrt2 & T\in\Y_P\setminus\Y_E,\\
+\gamma & T\notin\Y_P.
+\end{cases}
+\label{eq:stepped}
+\end{equation}
+従って全ての整合的なEGAS価格について
+$\Hlow(T)=\min\{H(T),\gamma\}$。
+$T\in\Y_P$ なら $\Hlow(T)=H(T)$、
+それ以外は $H(T)\ge\gamma$ を保証する。
+\end{theorem}
+\begin{proof}
+$\rho_T=\ket\psi\bra\psi$ に対し各 $Q$ の期待値を考える。
+対応する円錐の内部のテンソルなら0、外部のテンソルなら
+補題\ref{lem:separation}により十分大きい $n$ である正の定数以上、
+かつ常に1以下である。
+例えば $T\in\Y_P\setminus\Y_E$ なら $Q_P$ は0、$Q_E$ は正の定数以上であり、
+最大指数は $n/\sqrt2$ なので $2/n$ 倍の対数の極限は $\sqrt2$。
+他の階段も同様に最も大きい非零の指数の係数が支配する。
+定理\ref{thm:strata}と比較して結論を得る。
+\end{proof}
+
+ここで階段関数が現れるのは、通常のフォン・ノイマンエントロピーに
+事後的に閾値を適用したためではない。
+多体テンソルの代数的価格集合に対する所属・非所属が、
+レプリカ射影の期待値の零・非零として検出されるからである。
+式\eqref{eq:low-op}は代数イデアルの生成元を行列として直接代入して得たのではなく、
+同じ円錐の対称冪のベクトル空間を同期置換によって明示的に射影したもの。
+一般の表現定理\ref{prop:singlelimit}と異なり、未知の $F_S$ の値は
+右辺の演算子の定義に用いられていない。
+また補助パラメータ $r$ は不要で、$n\to\infty$ の単一極限である。
+
+\subsection{具体例：2コピーの期待値を直接計算}
+$U_a((12))=\mathrm{Swap}_a$ とすれば
+$P_a^{(2)}=(\id+\mathrm{Swap}_a)/2$。
+任意の部分集合 $X$ に対して
+\begin{equation}
+ \bra{\psi^{\otimes2}}\prod_{a\in X}\mathrm{Swap}_a
+ \ket{\psi^{\otimes2}}=\Tr\rho_X^2.
+\end{equation}
+実 $t$ の式\eqref{eq:Tt}について
+$u=t^2/(1+t^2)^2$ とおく。
+1体の純度は全て $1/2$、隣接ペアの純度は $1/2-u$、
+対角ペアの純度は $1/2+2u$。
+0体および4体の純度は1。従って
+\begin{equation}
+\ip{\psi^{\otimes2}}{P_0\psi^{\otimes2}}=
+\frac{2+8\cdot\tfrac12+4(\tfrac12-u)+2(\tfrac12+2u)}{16}
+=\frac9{16}.
+\end{equation}
+ペアを許す射影は補集合の2地点の単地点射影の積なので
+$\langle P_{Y_{ab}}\rangle=(1+1/2+1/2+\Tr\rho_{ab}^2)/4$。
+式\eqref{eq:P-union}から
+\begin{equation}
+\boxed{
+\langle Q_0\rangle=7/16,\qquad
+\langle Q_E\rangle=3/16+u,\qquad
+\langle Q_P\rangle=1/16.}
+\end{equation}
+従って2コピーでは
+\begin{equation}
+\langle\Op_{S,2}^{\mathrm{low}}\rangle
+=1+2\frac7{16}+2^{\sqrt2}\left(\frac3{16}+u\right)
++2^{\gamma}\frac1{16}.
+\end{equation}
+この式は有限コピーの近似に過ぎず、$T_t$ はすべて $\Y_P$ の外にあるため
+漸近極限は全て $\gamma$ となる（積の2組も $\Y_P$ の外）。
+同梱の新規検算用 \texttt{verify\_low\_price.py} では全256次元の2コピー空間に
+直接 swap を作用させて次の値を照合した。
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$t$&$\langle Q_0\rangle$&$\langle Q_E\rangle$&$\langle Q_P\rangle$\\
+\midrule
+0&0.437500&0.187500&0.062500\\
+0.1&0.437500&0.197303&0.062500\\
+0.3&0.437500&0.263251&0.062500\\
+0.5&0.437500&0.347500&0.062500\\
+0.8&0.437500&0.425454&0.062500\\
+1&0.437500&0.437500&0.062500\\
+\bottomrule
+\end{tabular}
+\caption{2コピーでの射影期待値：成分計算と理論式が一致。}
+\end{table}
+
+\section{結論・未解決の事項と次の計算}
+\subsection{何が証明できて、何が未証明か}
+\begin{longtable}{p{0.36\linewidth}p{0.57\linewidth}}
+\toprule
+項目 & 状態・根拠\\
+\midrule
+\endfirsthead
+\toprule
+項目 & 状態・根拠\\
+\midrule
+\endhead
+整合的な価格族の存在 & 既存のEGAS主定理。今回の演算子で全体を証明したわけではない。\\
+2地点の価格 & 厳密。行列ランクの対数と距離の積。任意の係数体。\\
+通常エントロピーの階段関数 & 一般には反例。同じエントロピーでもランクが異なる。\\
+加重カットランク & ワイヤー価格を再現するが直和加法性に反例。\\
+局所フィルタ探索 & 有限の実・複素数値実験。有効性・スペクトル公理・大域最適性未証明。\\
+非可換幾何平均候補 & 有限コピー計算。一般の極限、公理、幾何整合性は未証明。\\
+価格集合を使う一般期待値表示 & 命題\ref{prop:singlelimit}で証明。ただし未知の $F_S$ に依存する表現。\\
+4量子ビットの低価格集合 & 定理\ref{thm:strata}、元の存在定理と既知の3体の結果を前提とし厳密。\\
+消滅イデアル & 厳密な有理数上の計算と Hilbert 級数で全次数を検証。\\
+低価格領域の正演算子 & 定理\ref{thm:low}により厳密。未知の $F_S$ の入力不要。\\
+$W_3$ の正確な価格、$\gamma$ 以上の価格集合 & 未決定。$\gamma$ は厳密な下限だが到達性は未証明。\\
+全体の価格の公理 & 未証明。低価格演算子から得る切り詰めた量は一般にスペクトル点ではない。\\
+\bottomrule
+\end{longtable}
+実際、$E_{AB}(2)$ と $E_{CD}(2)$ の価格はそれぞれ1、その積は2だが
+$\Hlow$ は積に対して $\gamma$ を返す。
+従って $\Hlow$ 自体はテンソル積の加法性を満たさない。
+これが低価格領域の厳密結果と、EGAS全体の具体構成との境界である。
+
+\subsection{今後の研究の依存関係}
+今回の論理的な順序は次の通りである。
+\begin{equation*}
+\underbrace{\text{EGASの既存の整合条件}}_{\text{公理と幾何}}
+\ \Longrightarrow\ \underbrace{\text{独立な価格集合の分類}}_{\text{テンソルの因数分解}}
+\ \Longrightarrow\ \underbrace{\text{消滅イデアルと射影}}_{\text{代数幾何・レプリカ}}
+\ \Longrightarrow\ \underbrace{\text{期待値の単一極限}}_{\text{低価格領域}}.
+\end{equation*}
+これは未知の同一の $F_S$ の評価から集合を定義してその $F_S$ を
+再計算する循環を避けた計算である。ただしEGAS自体の存在定理に
+依存していることは明記しておく。
+
+次の段階では (i) 3体 W 型の価格の上下界を詰める、
+(ii) 4体 genuinely entangled クラスの代数的な軌道閉包と制限を調べる、
+(iii) $\gamma$ 以上の閾値に対応する円錐を独立に特徴づける、
+(iv) 新しい射影と指数重みを追加する、
+(v) 全有限フォーマットに拡張して直和・テンソル積・局所制限・配置整合性を
+同時に証明することが必要。
+複素4量子ビットの結果を実係数や一般のファイバー次元・高次元底空間に
+そのまま移すことも未証明である。
+
+\appendix
+\section{再現用コード・データの対応表}
+このTeX原稿は自己完結型（外部画像・外部表ファイルを必要としない）。
+別添アーカイブには以下の実行コード・保存された元データと検算記録を入れた。
+当時のスクリプトは変更せず、追加検算用のファイルのみ新規作成。
+\begin{longtable}{p{0.45\linewidth}p{0.48\linewidth}}
+\toprule
+ファイル（code/）& 内容および対応する計算結果（results/）\\
+\midrule
+\endfirsthead
+\toprule
+ファイル（code/）& 内容および対応する計算結果（results/）\\
+\midrule
+\endhead
+\nolinkurl{egas_experiment.py}&一般局所フィルタの最適化。\nolinkurl{egas_results.json}。\\
+\nolinkurl{egas_diagonal.py}&対角フィルタの最適化。\nolinkurl{egas_diagonal_results.json}。\\
+\nolinkurl{egas_full_seeded.py}&積 seed 付き一般フィルタ。\nolinkurl{egas_seeded_results.json}。\\
+\nolinkurl{egas_noncommutative.py}&3コピー直接置換と非可換期待値の初期実験。保存JSONはなく標準出力。\\
+\nolinkurl{egas_twist_orbits.py}&軌道基底による非可換計算。\nolinkurl{egas_twist_orbits_results.json}。\\
+\nolinkurl{egas_twist_blocks.py}&ブロック化による非可換計算。\nolinkurl{egas_twist_blocks_results.json}。\\
+\nolinkurl{egas_twist_rank.py}&rank 版の非可換計算。\nolinkurl{egas_twist_rank_results.json}。\\
+\nolinkurl{egas_low_price_ideals.py}&19二次式の Hilbert 関数と不足の検出。\nolinkurl{egas_low_price_ideals_results.json}。\\
+\nolinkurl{egas_low_price_generators.py}&全イデアルの生成元・Groebner 基底・Hilbert 分子。\nolinkurl{egas_low_price_gen4.json}, \nolinkurl{egas_low_price_gen6.json}。\\
+\nolinkurl{verify_low_price.py}&本原稿と共に追加した検算。保存生成元の全パラメータへの代入、Hilbert 分子、射影階数、2コピー swap 期待値の比較。\nolinkurl{verify_low_price.txt}。\\
+\bottomrule
+\end{longtable}
+Python環境は 3.12.16、NumPy 2.3.5、SciPy 1.17.0、SymPy 1.14.0 で記録・検算。
+再現手順、実行時の上書きへの注意、検算範囲、元データのSHA-256は
+アーカイブ内のREADMEとMANIFESTを参照。
+全ての重い数値最適化をこの原稿作成時に再実行したわけではなく、
+保存結果を整理し、消滅イデアル計算の再実行および新しい検算スクリプトを実行した。
+この環境には日本語LuaLaTeXの必要なパッケージとフォーマットがなく、
+原稿のPDFコンパイルは未確認である。
+原稿の証明は通常の数学の証明であり、計算部分は厳密有理数演算または
+浮動小数点演算かを各節で区別した。
+
+\begin{thebibliography}{9}
+\bibitem{egas}
+OpenAI,
+\textit{Euclidean geometry in the asymptotic spectrum of tensors},
+2026年11月24日版。定理1.1、補題2.1、定理4.3、定理5.3等。
+\url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
+\bibitem{dur}
+W. D\"ur, G. Vidal, J. I. Cirac,
+Three qubits can be entangled in two inequivalent ways,
+\textit{Physical Review A} 62, 062314 (2000).
+\url{https://doi.org/10.1103/PhysRevA.62.062314}.
+\bibitem{resource}
+\textit{The tensor as an informational resource} (2024),
+W状態の漸近サブランクに関するStrassenの結果の記載。
+\url{https://pmc.ncbi.nlm.nih.gov/articles/PMC11464988/}.
+\bibitem{lean}
+添付ソース \texttt{SpectralFlatLaw.lean}（元のApache 2.0ライセンスを別添に同梱）。
+\end{thebibliography}
+\end{document}
