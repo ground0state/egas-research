@@ -10,7 +10,7 @@ This project studies compatible tensor prices, their algebraic sublevel sets, an
 
 **Author:** Masafumi Abeta (independent researcher, Japan).
 
-**Research status:** Version 1.0, an independent, AI-assisted research manuscript dated 20 December 2026; **not peer-reviewed**. The general selection and extension results explicitly assume the existing EGAS existence theorem and do not prove that theorem independently. The mathematical proofs have not undergone independent validation or full formal verification. A general effective price-evaluation algorithm is not claimed.
+**Research status:** Revised manuscript v1.1 (repository version), an independent, AI-assisted research manuscript dated 20 December 2026; **not peer-reviewed**. The general selection and extension results explicitly assume the existing EGAS existence theorem and do not prove that theorem independently. The mathematical proofs have not undergone independent validation or full formal verification. A general effective price-evaluation algorithm is not claimed.
 
 ## Main contributions
 
@@ -47,6 +47,8 @@ $$
 
 A separate quotient-rank formulation extends the single-limit representation to the selected family over arbitrary coefficient fields, without requiring a complex inner product. The general representation is distinct from the explicit low-price projectors constructed for the square.
 
+Given exact membership in the degree-$n$ power spans, the intrinsic price error is bounded by $\frac{W(S)}n\log_2\binom{n+D-1}{D-1}$ in format dimension $D$. A finite threshold grid adds a mesh error. Obtaining the spans at arbitrary thresholds remains open.
+
 ### 3. Explicit results for four qubits on a unit square
 
 For the selected complex price system, the family
@@ -55,7 +57,7 @@ $$
 T_t=|0000\rangle+|1111\rangle+t(|0101\rangle+|1010\rangle)
 $$
 
-has exact Euclidean price $H(T_t)=2\sqrt{2}$ whenever $t$ is transcendental. No corresponding equality for every algebraic parameter is claimed.
+has exact Euclidean price $H(T_t)=2\sqrt{2}$ whenever $t$ is transcendental. For any jointly convex isometry-invariant system, $2\le H(T_t)\le2\sqrt2$ for every parameter. The endpoints are attained at $t=0$ and $t=\pm1$, respectively. The general algebraic case remains open.
 
 The manuscript also derives universal lower bounds for the three-qubit W state on a triangle of the square and the four-qubit W state on the square:
 
@@ -106,14 +108,17 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Run the three verification scripts:
+Run the verification scripts:
 
 ```sh
 python code/verify_low_price.py
 python code/verify_symbolic.py
 python code/verify_bound_intervals.py
+python code/verify_initial_ideals.py
+python code/verify_general_blocks.py
 ```
 
+- **Initial ideals:** [85 leading monomials](results/initial_ideal_4.json) and [327 leading monomials](results/initial_ideal_6.json), certified by integer row elimination and Hilbert series comparison. Use the --write option to regenerate both lists.
 - **Low-price ideals:** exact generator substitutions, Hilbert-series consistency, and small replica ranks, with separate floating-point sanity checks.
 - **Symbolic diagnostics:** contraction polynomial Gram matrices, local changes of coordinates, flattening identities, and related projector computations.
 - **Price bounds:** rational interval arithmetic certifying the W-state bounds.

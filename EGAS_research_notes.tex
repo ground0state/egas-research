@@ -102,9 +102,9 @@ $\GL(2^n,\C)^4$ が作用する。後者は各地点のコピー間を混ぜて�
 局所線形制限を備えたテンソル半環から非負実数への準同型である。
 零テンソルを $0$、非零積テンソルのクラスを $1$ とし、
 \begin{align}
- F_S(0)&=0,& F_S(1)&=1,\
+ F_S(0)&=0,& F_S(1)&=1,\\
  F_S(T\oplus U)&=F_S(T)+F_S(U),&
- F_S(T\otimes U)&=F_S(T)F_S(U),\
+ F_S(T\otimes U)&=F_S(T)F_S(U),\\
  U\sto T&\Longrightarrow F_S(U)\le F_S(T).
  \label{eq:spectral}
 \end{align}
@@ -139,9 +139,9 @@ W(S)=\sqrt{2\pi}\,\mathbb E\max_{s\in S}\ip g s,
 EGASの主定理（文献\cite[定理1.1]{egas}）は、全有限配置について
 次の条件を同時に満たすスペクトル点の族が存在することを述べる。
 \begin{align}
- H(T;x)&=W(S)\log_2 F_S(T),\
- H(E_{ab}(q))&=\|a-b\|\log_2 q,\
- H(\Delta_A(q))&=W(A)\log_2q,\
+ H(T;x)&=W(S)\log_2 F_S(T),\\
+ H(E_{ab}(q))&=\|a-b\|\log_2 q,\\
+ H(\Delta_A(q))&=W(A)\log_2q,\\
  H(T;x)&\text{ は使用しない地点の挿入・除去に依存しない}.
  \label{eq:compat}
 \end{align}
@@ -195,11 +195,11 @@ CAT(0) の典型的な不等式は
  d(z,[a,b]_t)^2\le(1-t)d(z,a)^2+t d(z,b)^2-t(1-t)d(a,b)^2.
 \end{equation}
 これはファイバー $V_s$ の曲率ではなく底空間側の距離に関する制約である。
-提供された \texttt{SpectralFlatLaw.lean} を読むと、5本の import のもと、
+提供された \texttt{SpectralFlatLaw.lean}\cite{lean} を読むと、5本の import のもと、
 \texttt{JointlyConvexDiagonal} を仮定し、ユークリッドチャートの
 直線補間が CAT(0) 空間の測地線に対応することを示して、平坦な対角価格の法則
 \texttt{flatDiagonalLaw} を呼び出す。
-\texttt{flatDiagonalLaw\_chart} および
+\par\noindent\texttt{flatDiagonalLaw\_chart} および
 \texttt{flatDiagonalLaw\_isometry} の結論は $P.\mathrm{diagonal}=W$。
 これは既存の価格 $P$ と共同凸性等を仮定した平均幅法則であり、
 このファイル単独で価格族の存在を構成しているのではない。
@@ -249,7 +249,7 @@ S=\{A,B,C,D\},\qquad V_a=\C^2.
 隣接距離は1、対角距離は $\sqrt2$。1地点カットの重みを $\alpha$、
 $AB|CD$ と $AD|BC$ の重みを $\beta$ とする。
 \begin{align}
- 2\alpha+\beta&=1,&2\alpha+2\beta&=\sqrt2,\
+ 2\alpha+\beta&=1,&2\alpha+2\beta&=\sqrt2,\\
  \alpha&=1-1/\sqrt2,&\beta&=\sqrt2-1,
  \qquad 4\alpha+2\beta=2.
 \end{align}
@@ -257,7 +257,7 @@ $AB|CD$ と $AD|BC$ の重みを $\beta$ とする。
 幾何条件から各ワイヤーの価格を再現する候補は
 \begin{align}
 \Hrank(T)&=\alpha\sum_{a\in S}\log_2 R_a(T)
- +\beta(\log_2R_{AB}(T)+\log_2 R_{AD}(T)),\
+ +\beta(\log_2R_{AB}(T)+\log_2 R_{AD}(T)),\\
 \Hent(\psi)&=\alpha\sum_{a\in S}s(\rho_a)
  +\beta(s(\rho_{AB})+s(\rho_{AD})).
  \label{eq:weighted_entropy}
@@ -343,7 +343,7 @@ $A=(A_A,A_B,A_C,A_D)$ を作用させる。
 $N=\Tr(MM^*)$、$\rho=MM^*/N$、$s=s(\rho)$ とする。
 微分可能な領域では
 \begin{align}
- ds&=-\Tr((\log_2\rho)\,d\rho),\
+ ds&=-\Tr((\log_2\rho)\,d\rho),\\
  \nabla_M s&=-\frac2N(\log_2\rho+s\id)M
 \end{align}
 （複素ユークリッド内積の実部に関する勾配）。
@@ -439,7 +439,7 @@ $\mathsf H(\lambda/n)=-\sum_j(\lambda_j/n)\log_2(\lambda_j/n)$
 \begin{align}
  G_{n,r}
  &=\left(\prod_{a\in S}X_{\{a\},n}^{r\alpha/2}\right)
- \left(X_{AB,n}^{r}\# X_{AD,n}^{r}\right)^{\beta},\
+ \left(X_{AB,n}^{r}\# X_{AD,n}^{r}\right)^{\beta},\\
  h_{n,r}(T)
  &=\frac2{rn}\log_2\bra{\psi_n}G_{n,r}\ket{\psi_n}.
  \label{eq:twist}
@@ -539,7 +539,7 @@ $F(\lambda T)=F(T)$ for $\lambda\ne0$ なので円錐である。
 $n\ge1$ について
 \begin{align}
  \B_{n,q}&=\Span_{\C}\{U^{\otimes n}:U\in Z_q\}
- \subseteq\Sym^n(\mathcal V),\
+ \subseteq\Sym^n(\mathcal V),\\
  Q_{n,q}&=P_{\B_{n,q}^{\perp}}
 \label{eq:Q-general}
 \end{align}
@@ -827,7 +827,7 @@ $J$ で2個の非自明辺ブロックを排除する。
 例えば
 \begin{align}
 C={}&z_{0000}^2z_{1111}
--z_{0000}z_{0001}z_{1110}-z_{0000}z_{0010}z_{1101}\
+-z_{0000}z_{0001}z_{1110}-z_{0000}z_{0010}z_{1101}\\
 &-z_{0000}z_{0011}z_{1100}
 +2z_{0001}z_{0010}z_{1100}.\notag
 \end{align}
@@ -956,13 +956,13 @@ $e,f$ の補集合の和集合は少なくとも3地点を含む。
 $E_m$ を $m$ 個の異なるペアの集合とすると
 \begin{align}
  \B_{n,m}&=\sum_{e\in E_m}\B_{n,e}
- =\B_{n,0}\oplus\bigoplus_{e\in E_m}(\B_{n,e}\ominus\B_{n,0}),\
+ =\B_{n,0}\oplus\bigoplus_{e\in E_m}(\B_{n,e}\ominus\B_{n,0}),\\
  \boxed{P_m=\sum_{e\in E_m}P_{Y_e}-(m-1)P_0.}\label{eq:P-union}
 \end{align}
 これはベクトル空間の直和であり、テンソルの半環の直和とは別である。
 従って
 \begin{align}
- P_{\mathrm{edge}}&=\sum_{ab\in E}P_{Y_{ab}}-3P_0,\
+ P_{\mathrm{edge}}&=\sum_{ab\in E}P_{Y_{ab}}-3P_0,\\
  P_{\mathrm{pair}}&=\sum_{a<b}P_{Y_{ab}}-5P_0,
 \end{align}
 が和集合のべきが張る空間への正確な直交射影。
@@ -973,8 +973,8 @@ $E_m$ を $m$ 個の異なるペアの集合とすると
 \subsection{一般レプリカ数の次元}
 $\dim\Sym^n(\C^d)=\binom{n+d-1}{d-1}$ だから
 \begin{align}
- \dim\mathcal K_n&=\binom{n+15}{15},\
- \dim\B_{n,0}&=(n+1)^4,\
+ \dim\mathcal K_n&=\binom{n+15}{15},\\
+ \dim\B_{n,0}&=(n+1)^4,\\
  \dim\B_{n,ab}&=\binom{n+3}{3}(n+1)^2.
 \end{align}
 式\eqref{eq:P-union}の直和分解により
@@ -1151,7 +1151,9 @@ $\Hlow$ は積に対して $\gamma$ を返す。
 \begin{equation*}
 \underbrace{\text{EGASの既存の整合条件}}_{\text{公理と幾何}}
 \ \Longrightarrow\ \underbrace{\text{独立な価格集合の分類}}_{\text{テンソルの因数分解}}
-\ \Longrightarrow\ \underbrace{\text{消滅イデアルと射影}}_{\text{代数幾何・レプリカ}}
+\end{equation*}
+\begin{equation*}
+\Longrightarrow\ \underbrace{\text{消滅イデアルと射影}}_{\text{代数幾何・レプリカ}}
 \ \Longrightarrow\ \underbrace{\text{期待値の単一極限}}_{\text{低価格領域}}.
 \end{equation*}
 これは未知の同一の $F_S$ の評価から集合を定義してその $F_S$ を
@@ -1182,7 +1184,7 @@ $\Hlow$ は積に対して $\gamma$ を返す。
 \[
  k_0=\begin{cases}\overline{\Q}&p=0,\\
  \overline{\mathbb F_p}&p>0,\end{cases}
- \qquad K_0=\Q^{(\N)}\subset E=\ell^2(\R)
+ \qquad K_0=\Q^{(\N)}\subset E=\ell^2(\N;\R)
 \]
 とする。$\Q^{(\N)}$ は有理数の有限台列である。有限配置と有限次元の係数配列の組
 $(S_j,T_j)$ は可算である。同一点の脚を先にまとめ、各異なる地点に1個の局所テンソル因子を持つ表現を用いる。$S_j$ の直径が正のものを列挙し、
@@ -1195,11 +1197,15 @@ $u_j=F_{S_j}(T_j)$ として、加法性・乗法性、局所線形変換に関�
 \]
 を全て課す。ここで $\iota$ は自明なファイバーの挿入である。
 同一点の脚はまとめ、非零テンソルの1地点価格は0とする。
-さらに等距離配置の価格の等値、有理係数の相似拡大、凸結合に関する不等式を課す。
+さらに等距離配置の価格の等値、非負有理数倍に対する斉次性を課す。非零 $T$ と有理数 $\lambda\in[0,1]$ に対して
+\[
+ H(T;(1-\lambda)x+\lambda y)\le(1-\lambda)H(T;x)+\lambda H(T;y)
+\]
+を課す。
 非零価格は $H=W\log_2 F$ なのでこれらは有限個の座標に関する閉条件である。
 EGAS存在定理を $(k_0,E)$ に適用し制限すれば全条件を同時に満たす点が存在する。
 \begin{theorem}[辞書式選択]
-最初の $m$ 個の条件を満たす $C_m\subset B$ に対して
+$C_m=\{u\in B:u\text{ は最初の }m\text{ 個の条件を満たす}\}$ に対して
 \[
  c_j=\lim_{m\to\infty}\min_{\substack{u\in C_m\\u_i=c_i\ (i<j)}}u_j,
  \qquad F_{S_j}^{k_0}(T_j)=c_j
@@ -1356,7 +1362,7 @@ $T\in k^N$ で $f_i(T)=0$ は全ての $g_{i\ell}(T)=0$ と同値である。
 \[
  B^k_{n,q}=\Span_k\{U^{\otimes n}:U\in Z^k_{S,q}\},
  \quad \pi_{n,q}:V^{\otimes n}\longrightarrow V^{\otimes n}/B^k_{n,q},
- \quad \chi_{n,q}(T)=\dim_k\Span_k\{\pi_{n,q}(T^{\otimes n})\}.
+ \quad \chi_{n,q}(T)=\mathbf1_{\{T^{\otimes n}\notin B^k_{n,q}\}}.
 \]
 $\chi_{n,q}$ は0または1である。$q_1,q_2,\ldots$ を1以上の有理数の列挙とする。
 \begin{theorem}[一般の代数的単一極限]
@@ -1441,14 +1447,14 @@ $B_n(Z)=\Span\{U^{\otimes n}:U\in Z\}$ とおくと $B_n(Z)\subseteq B_3(Z)^{\ot
 \item EGAS原定理\cite{egas}には存在、体拡張時の値、移動評価と底空間完備化がある。
 閉性は\cite{chnvz}にも既出。貢献は辞書式で指定した一つの価格族について関係多様体の上限を与え、
 全適用範囲へ延長する証明と低価格集合の種からの処方を統合すること。
-\item 多項式の多コピー測定・不変量測定・積状態検査は\cite{brun,llw,hm}にある。
-Wuら\cite{wu}には円錐のテンソル冪の張る空間の直交補への射影による判定が既出。
+\item 多項式の多コピー測定・不変量測定・積状態検査は\cite{brun}, \cite{llw}, \cite{hm}にある。
+Wuら\cite{wu}は消滅イデアルに基づく3量子ビットの認証部分空間を扱う。
 貢献を射影それ自体でなく、EGAS価格の単一極限、任意標数での商ランク表示、
 幾何による価格円錐への適用とする。
 \item 真正多体状態のW型への退化\cite{cgez}、W型資源の抽出とJensenの3体同時抽出
 \cite{jensen}に先行結果がある。EGASの幾何価格への応用、4体の具体的評価・下界は別の結果。
 \item 4量子ビット不変量 $J$ と平坦化行列式は古典的\cite{lt}、縮約四次共変式も
-\cite{blt,hlt}に関連し、W4軌道閉包（Segre接多様体）の方程式も\cite{oeding,or}にある。
+\cite{blt}, \cite{hlt}に関連し、W4軌道閉包（Segre接多様体）の方程式も\cite{oeding}, \cite{or}にある。
 個々の不変式や多様体の新規発見を主張せず、価格集合としての特定の対円錐の和集合の
 イデアル・射影・価格読み出しを具体的貢献とする。
 \end{itemize}
@@ -1493,7 +1499,7 @@ Schur型を各横断切断に取る下界が一致する。規格化した両端
 \[
  \Op_{x,n}=\prod_{i=1}^{r-1}
  \left(\sum_{\lambda\vdash n}2^{n^2\ell_i h(\lambda/n)}
- P_{\lambda}^{(C_i,n)}\right),\qquad
+ P_{\lambda}^{(C_i,n)}\right),\quad
  H(T;x)=\lim_{n\to\infty}n^{-2}\log_2
  \ip{\psi^{\otimes n}}{\Op_{x,n}\psi^{\otimes n}},
  \quad\psi=T/\|T\|.
@@ -2042,6 +2048,82 @@ Feketeの補題と形式容量から
 個別計算と一般収束定理を並行して進めるべきである。
 
 
+\section{追補：英語論文改訂版の検証と帰結（2026年12月20日）}
+\subsection{選択の仮定と結論の範囲}
+原論文\cite[定理1.2]{egas}が任意の体に対し各有限次元の spectral flat を与え、
+その結論を用いる定理6.1から、$\overline{\mathbb F}_p$ 上でも可分無限次元の
+$\ell^2(\N;\R)$ 上で等長不変・結合凸な系を取れる。平均幅則は定理1.1、
+移動評価は同論文の式(6.1)による。ここではこれらを仮定する。
+英語版v1.0の凸補間を等式と読める箇所を訂正した。
+$E_{12}(2)$ について配置 $(0,1),(1,0)$ の価格はともに1、平均配置の価格は0である。
+制約の列挙順は共通部分に影響しない。座標順を変更すると辞書式選択の結果は変わり得る。
+関係多様体上の上限公式と低価格集合の基礎体からの拡張公式は、制約を満たす任意の種に使える。
+種の点で上限が達成されることは仮定しない。完全積円錐で価格0となるのは非零点であり、$H(0)=-\infty$。
+
+\subsection{有限個の閾値を用いた単一極限の誤差}
+前述の一様評価で $a_{n,D}=\binom{n+D-1}{D-1}^{1/n}$ とする。
+非零 $T$ について $q_1,\ldots,q_n$ のうち $[1,D]$ に入る有理閾値と両端点の最大間隔を
+$\delta_n$ とする（$D=1$ なら0）。$\chi_{n,q}=\mathbf1_{\{T^{\otimes n}\notin B_{n,q}\}}$ とし、
+\[
+ A_n=\max(\{1\}\cup\{q_j:j\le n,\ \chi_{n,q_j}=1\}),\qquad
+ R_n=\left(1+\sum_{j=1}^n q_j^n\chi_{n,q_j}\right)^{1/n}.
+\]
+検出された閾値は $F_S(T)$ 未満で、$D$ では必ず所属する。
+$A_n$ の次の格子点に有限次数の包含評価を適用すれば
+\[
+ A_n\le F_S(T)\le a_{n,D}(A_n+\delta_n),\qquad
+ \frac{R_n}{(n+1)^{1/n}}\le F_S(T)\le a_{n,D}(R_n+\delta_n).
+\]
+後者には $A_n\le R_n\le(n+1)^{1/n}A_n$ を使った。
+列挙順による誤差と有限次数による誤差が分離される。前提は線形包への厳密な所属判定である。
+
+\subsection{単位正方形のパラメータ直線}
+\begin{proposition}
+巡回順 $A,B,C,D$ で $T_t=\ket{0000}+\ket{1111}+t(\ket{0101}+\ket{1010})$ とする。
+複素係数の整合系で $H(T_t)\ge 1+1/\sqrt2$、さらに結合凸性・等長不変性の下では
+\[
+ 2\le H(T_t)\le2\sqrt2,\qquad H(T_0)=2,\qquad H(T_{\pm1})=2\sqrt2 .
+\]
+\end{proposition}
+\begin{proof}
+$D$ を $(1,1)$ で縮約すると $AC$ の $00,11$ に対応する $B$ の列は
+$(1,t),(t,1)$。$t\ne\pm1$ なら独立で、3者GHZに制限できる。
+$t=1$ は対角ワイヤー2本、$t=-1$ は $A,B$ の第2基底の符号変更で得る。
+次に恒等写像と直線 $AB$ に関する鏡映を平均して直交射影する。
+結合凸性と等長不変性から価格は増えない。射影後の $AD|BC$ 行列は行列の並べ替えで
+$\operatorname{diag}(1,t,t,1)$ なので、$t\ne0$ では距離1、階数4で価格2。
+$t=0$ は4者共有ラベルである。上界は中心からの輸送で得る。
+\end{proof}
+この直線は文献\cite{ver}の $G_{abcd}$ で $a=d=1,b=c=t$ に当たる。
+各系の例外集合が高々可算であることと、種から拡張した系では例外が代数的数に限られることを区別する。
+一般の代数的 $t$ における価格の決定は残る。
+
+\subsection{同時抽出と軌道閉包の位置づけ}
+ハッシュ法の背景は\cite{cw}, \cite{strassen}, \cite{vc}にあり、Jensen\cite[定理3.4.1]{jensen}の
+tight tensor の議論で周辺エントロピーを $h(a),h(a),h(p)$ とすれば3者の場合を得る。
+4者では固定頂点以外の3部から2部を選ぶ3通りの階数1衝突を別に数える。
+固定した複素三角形での量子汎関数\cite{cvz}の最適化では、目的関数の
+$p_B=1/3$ での導関数は $1-\sqrt2<0$ で、凹性からそれ以上の範囲を除ける。
+正方形で単一の量子汎関数を使うと、対辺2本から $\sum_i\theta_i=1$、
+対角2本から $\sum_i\theta_i=\sqrt2$ となり矛盾する。これは $\beta_*$ の最適性を決めない。
+P\'erezら\cite{perez}が扱う3量子ビットの検出に対し、ここでの射影は4量子ビットのいずれかの
+縮約でGHZを得られるかを調べる。Oeding\cite[定理1.3]{oeding}の四次式部分を保ち、
+三次式の代わりに平坦化行列式3本（独立なものは2本）を用いた集合論的記述である。
+関連する形式依存の漸近階数の評価には\cite{tomar}がある。
+
+\subsection{全次数の計算証明書}
+固定スナップショット\cite{package}で \nolinkurl{python code/verify_initial_ideals.py} を実行する。
+次数2から4まで、直前の次数の行基底の一次単項式倍と当該次数の生成元を
+次数付き逆辞書式順序で整数消去した。新しい極小先頭単項式数は
+$Y_E$ で $(19,44,22)$、$Y_P$ で $(1,160,166)$。
+全指数ベクトルを \nolinkurl{results/initial_ideal_4.json} と
+\nolinkurl{results/initial_ideal_6.json} に収録した。
+生成元のイデアルを $J_m$、検出した単項式イデアルを $L$ とすると
+$L\subseteq\operatorname{in}(J_m)$、$J_m\subseteq I(Y)$。
+$R/L$ と $R/I(Y)$ のHilbert分子が一致するため両包含とも等号となる。
+次数4での先頭単項式の追加は元のイデアルの四次生成元の追加を意味しない。
+SymPyのGr\"obner基底計算と行消去は別経路である。分子計算の再帰関数は共用した。
+
 \section{再現用コード・データの対応表}
 このTeX原稿は自己完結型（外部画像・外部表ファイルを必要としない）。
 別添アーカイブには以下の実行コード・保存された元データと検算記録を入れた。
@@ -2078,70 +2160,63 @@ Python環境は 3.12.16、NumPy 2.3.5、SciPy 1.17.0、SymPy 1.14.0 で記録・
 原稿の証明は通常の数学の証明であり、計算部分は厳密有理数演算または
 浮動小数点演算かを各節で区別した。
 
+\begingroup
+\small\sloppy
 \begin{thebibliography}{99}
 \bibitem{egas}
-OpenAI,
-\textit{Euclidean geometry in the asymptotic spectrum of tensors},
-2026年12月10日コミュニティ改訂版（初版2026年11月24日）。定理1.1、補題2.1、定理4.3、定理5.3、定理6.1等。
-\href{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{改訂版PDF}。
-\url{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}.
-\bibitem{dur}
-W. D\"ur, G. Vidal, J. I. Cirac,
-Three qubits can be entangled in two inequivalent ways,
-\textit{Physical Review A} 62, 062314 (2000).
-\url{https://doi.org/10.1103/PhysRevA.62.062314}.
-\bibitem{resource}
-\textit{The tensor as an informational resource} (2024),
-W状態の漸近サブランクに関するStrassenの結果の記載。
-\url{https://pmc.ncbi.nlm.nih.gov/articles/PMC11464988/}.
+OpenAI and community contributors, ``Euclidean geometry in the asymptotic spectrum of tensors,'' preprint, community rev. Dec. 10, 2026, original Nov. 24, 2026. Accessed: Dec. 20, 2026, 17:39 JST. [Online]. Available: \url{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}
 \bibitem{lean}
-添付ソース \texttt{SpectralFlatLaw.lean}（元のApache 2.0ライセンスを別添に同梱）。
+OpenAI, ``SpectralFlatLaw.lean,'' Lean source, local snapshot in \nolinkurl{reference/}, Apache License 2.0.
+\bibitem{dur}
+W. D\"ur, G. Vidal, and J. I. Cirac, ``Three qubits can be entangled in two inequivalent ways,'' \emph{Phys. Rev. A}, vol. 62, no. 6, Art. no. 062314, 2000, doi: \href{https://doi.org/10.1103/PhysRevA.62.062314}{\nolinkurl{10.1103/PhysRevA.62.062314}}.
+\bibitem{resource}
+M. Christandl, ``The tensor as an informational resource,'' \emph{PNAS Nexus}, vol. 3, no. 9, Art. no. pgae254, 2024, doi: \href{https://doi.org/10.1093/pnasnexus/pgae254}{\nolinkurl{10.1093/pnasnexus/pgae254}}.
 \bibitem{chnvz}
-M. Christandl, K. Hoeberechts, H. Nieuwboer, P. Vrana, and J. Zuiddam,
-Asymptotic tensor rank is characterized by polynomials, 2025.
-\url{https://arxiv.org/abs/2411.15789}.
-\bibitem{wu}
-Y.-X. Wu, Y.-H. Tao, J.-H. Mo, P.-F. Ma, and S.-H. Wu, Optimal finite-copy readout of three-qubit entanglement with state retention, preprint (2026).
-\url{https://arxiv.org/abs/2611.08233}.
+M. Christandl, K. Hoeberechts, H. Nieuwboer, P. Vrana, and J. Zuiddam, ``Asymptotic tensor rank is characterized by polynomials,'' in \emph{Proc. 57th Annu. ACM Symp. Theory Comput. (STOC)}, Prague, Czechia, 2025, pp. 750--755, doi: \href{https://doi.org/10.1145/3717823.3718122}{\nolinkurl{10.1145/3717823.3718122}}.
 \bibitem{brun}
-T. A. Brun, Measuring polynomial functions of states, \emph{Quantum Inf. Comput.} \textbf{4} (2004), 401--408.
-\url{https://arxiv.org/abs/quant-ph/0401067}.
+T. A. Brun, ``Measuring polynomial functions of states,'' \emph{Quantum Inf. Comput.}, vol. 4, no. 5, pp. 401--408, 2004.
 \bibitem{llw}
-M. S. Leifer, N. Linden, and A. Winter, Measuring polynomial invariants of multiparty quantum states, \emph{Phys. Rev. A} \textbf{69} (2004), 052304.
-\url{https://doi.org/10.1103/PhysRevA.69.052304}.
+M. S. Leifer, N. Linden, and A. Winter, ``Measuring polynomial invariants of multiparty quantum states,'' \emph{Phys. Rev. A}, vol. 69, no. 5, Art. no. 052304, 2004, doi: \href{https://doi.org/10.1103/PhysRevA.69.052304}{\nolinkurl{10.1103/PhysRevA.69.052304}}.
 \bibitem{hm}
-A. W. Harrow and A. Montanaro, Testing product states, quantum Merlin--Arthur games and tensor optimization, \emph{J. ACM} \textbf{60} (2013), Article 3.
-\url{https://arxiv.org/abs/1001.0017}.
+A. W. Harrow and A. Montanaro, ``Testing product states, quantum Merlin--Arthur games and tensor optimization,'' \emph{J. ACM}, vol. 60, no. 1, Art. no. 3, 2013.
+\bibitem{wu}
+Y.-X. Wu, Y.-H. Tao, J.-H. Mo, P.-F. Ma, S.-H. Wu, and S.-M. Fei, ``Optimal finite-copy readout of three-qubit entanglement with state retention,'' arXiv:2611.08233v2, Nov. 2026. Abstract and metadata via Pith. Accessed: Dec. 20, 2026, 17:39 JST. [Online]. Available: \url{https://pith.science/paper/2611.08233}
 \bibitem{cgez}
-M. Christandl, F. Gesmundo, and J. Zuiddam, A gap in the subrank of tensors.
-\url{https://arxiv.org/abs/2212.01668}.
+M. Christandl, F. Gesmundo, and J. Zuiddam, ``A gap in the subrank of tensors,'' \emph{SIAM J. Appl. Algebra Geom.}, vol. 7, no. 4, pp. 742--767, 2023, doi: \href{https://doi.org/10.1137/22M1543276}{\nolinkurl{10.1137/22M1543276}}.
 \bibitem{jensen}
-A. K. Jensen, \emph{Tensors and the Entanglement of Pure Quantum States}, PhD thesis, University of Copenhagen, 2019, Theorem 3.4.1.
-\url{https://noter.math.ku.dk/phd19akj.pdf}.
+A. K. Jensen, ``Tensors and the entanglement of pure quantum states,'' Ph.D. dissertation, Dept. Math. Sci., Univ. Copenhagen, Copenhagen, Denmark, Apr. 2019, Th. 3.4.1. Accessed: Dec. 20, 2026, 17:39 JST. [Online]. Available: \url{https://noter.math.ku.dk/phd19akj.pdf}
 \bibitem{lt}
-J.-G. Luque and J.-Y. Thibon, The polynomial invariants of four qubits, \emph{Phys. Rev. A} \textbf{67} (2003), 042303.
-\url{https://arxiv.org/abs/quant-ph/0212069}.
+J.-G. Luque and J.-Y. Thibon, ``The polynomial invariants of four qubits,'' \emph{Phys. Rev. A}, vol. 67, no. 4, Art. no. 042303, 2003, doi: \href{https://doi.org/10.1103/PhysRevA.67.042303}{\nolinkurl{10.1103/PhysRevA.67.042303}}.
 \bibitem{blt}
-E. Briand, J.-G. Luque, and J.-Y. Thibon, A complete set of covariants of the four-qubit system.
-\url{https://arxiv.org/abs/quant-ph/0304026}.
+E. Briand, J.-G. Luque, and J.-Y. Thibon, ``A complete set of covariants of the four-qubit system,'' \emph{J. Phys. A, Math. Gen.}, vol. 36, no. 38, pp. 9915--9927, 2003.
 \bibitem{hlt}
-F. Holweck, J.-G. Luque, and J.-Y. Thibon, Entanglement of four-qubit systems: a geometric atlas with polynomial compass I (the finite world).
-\url{https://arxiv.org/abs/1306.6816}.
+F. Holweck, J.-G. Luque, and J.-Y. Thibon, ``Entanglement of four qubit systems: A geometric atlas with polynomial compass I (the finite world),'' \emph{J. Math. Phys.}, vol. 55, no. 1, Art. no. 012202, 2014.
 \bibitem{oeding}
-L. Oeding, Set-theoretic defining equations of the tangential variety of the Segre variety.
-\url{https://arxiv.org/abs/0911.5276}.
+L. Oeding, ``Set-theoretic defining equations of the tangential variety of the Segre variety,'' \emph{J. Pure Appl. Algebra}, vol. 215, no. 6, pp. 1516--1527, 2011.
 \bibitem{or}
-L. Oeding and C. Raicu, Tangential varieties of Segre--Veronese varieties.
-\url{https://arxiv.org/abs/1111.6202}.
+L. Oeding and C. Raicu, ``Tangential varieties of Segre--Veronese varieties,'' \emph{Collect. Math.}, vol. 65, no. 3, pp. 303--330, 2014.
 \bibitem{vzl}
-P. Vrana and J. Zuiddam, The asymptotic spectrum of tensors is connected, preprint (2026),
-Theorem 6.8, Lemmas 6.9--6.10, Corollary 6.12.
-\url{https://arxiv.org/abs/2611.34664}.
+P. Vrana and J. Zuiddam, ``The asymptotic spectrum of tensors is connected,'' arXiv:2611.34664v1, Nov. 25, 2026. Accessed: Dec. 20, 2026, 17:39 JST. [Online]. Available: \url{https://arxiv.org/abs/2611.34664v1}
 \bibitem{zhougeom}
-H. Zhou, Asymptotic Spectral Geometry and the Complexity of Tensors, preprint (2026),
-Theorems 3.23 and 4.3.
-\url{https://arxiv.org/abs/2611.38525}.
+H. Zhou, ``Asymptotic spectral geometry and the complexity of tensors,'' arXiv:2611.38525v3, Dec. 7, 2026. Accessed: Dec. 20, 2026, 17:39 JST. [Online]. Available: \url{https://arxiv.org/abs/2611.38525v3}
 \bibitem{baker}
-A. Baker, \emph{Transcendental Number Theory}, Cambridge University Press, 1975, Theorem 2.1.
+A. Baker, \emph{Transcendental Number Theory}. Cambridge, U.K.: Cambridge Univ. Press, 1975, Th. 2.1.
+\bibitem{ver}
+F. Verstraete, J. Dehaene, B. De Moor, and H. Verschelde, ``Four qubits can be entangled in nine different ways,'' \emph{Phys. Rev. A}, vol. 65, no. 5, Art. no. 052112, 2002, doi: \href{https://doi.org/10.1103/PhysRevA.65.052112}{\nolinkurl{10.1103/PhysRevA.65.052112}}.
+\bibitem{cw}
+D. Coppersmith and S. Winograd, ``Matrix multiplication via arithmetic progressions,'' \emph{J. Symbolic Comput.}, vol. 9, no. 3, pp. 251--280, 1990, doi: \href{https://doi.org/10.1016/S0747-7171(08)80013-2}{\nolinkurl{10.1016/S0747-7171(08)80013-2}}.
+\bibitem{strassen}
+V. Strassen, ``Degeneration and complexity of bilinear maps: Some asymptotic spectra,'' \emph{J. Reine Angew. Math.}, vol. 413, pp. 127--180, 1991, doi: \href{https://doi.org/10.1515/crll.1991.413.127}{\nolinkurl{10.1515/crll.1991.413.127}}.
+\bibitem{vc}
+P. Vrana and M. Christandl, ``Asymptotic entanglement transformation between W and GHZ states,'' \emph{J. Math. Phys.}, vol. 56, no. 2, Art. no. 022204, 2015.
+\bibitem{cvz}
+M. Christandl, P. Vrana, and J. Zuiddam, ``Universal points in the asymptotic spectrum of tensors,'' \emph{J. Amer. Math. Soc.}, vol. 36, no. 1, pp. 31--79, 2023.
+\bibitem{perez}
+F. T. B. P\'erez, B. Casas, I.-C. Chen, S. Y. Chang, P. Schleich, and M. Cerezo, ``Optimal four-copy detection of the three-tangle and its fault-tolerant cost,'' arXiv:2610.27260v1, Oct. 19, 2026. Abstract and metadata via Pith. Accessed: Dec. 20, 2026, 17:39 JST. [Online]. Available: \url{https://pith.science/paper/2610.27260}
+\bibitem{tomar}
+T. S. Tomar, ``Euclidean prices for tensors and graphs,'' Hexagon, preprint 2612.00226v7, Dec. 2026. Accessed: Dec. 20, 2026, 17:39 JST. [Online]. Available: \url{https://hexagonmath.org/pdf/2612.00226v7}
+\bibitem{package}
+M. Abeta, ``EGAS research: Generators, initial ideals and verification scripts,'' GitHub, commit \texttt{109e017cb649}, Dec. 20, 2026. Accessed: Dec. 20, 2026, 17:40 JST. [Online]. Available: \url{https://github.com/ground0state/egas-research/tree/109e017cb64916dc7f24f17629fffc1fe94047b7}
 \end{thebibliography}
+\endgroup
 \end{document}

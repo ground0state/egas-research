@@ -2,9 +2,17 @@
 
 2026-12-19 作成、2026-12-20 追補
 
+## 査読対応と再現確認（2026-12-20、v1.1）
+
+タイトルを維持し、凸性・零テンソル・固定三角形の係数体を訂正した。第4節に有限次数の一様誤差と閾値格子の評価、第5節に個別パラメータでの下界を追加した。文献は初出順のIEEE形式とし、オンライン資料の版と参照日時をJSTで記載した。公開済みのv1.0タグとZenodo記録は変更していない。
+
+- Python 3.12.16、SymPy 1.14.0、NumPy 2.3.5、SciPy 1.17.0。READMEの5本の検算を実行。生成元スクリプトを別々の作業ディレクトリで引数4と6で実行し、既存JSONとバイト単位で一致した。
+- 先頭単項式証明書と検証器は [109e017cb649](https://github.com/ground0state/egas-research/tree/109e017cb64916dc7f24f17629fffc1fe94047b7) に固定。生成元データから整数行消去で再構成する。実行結果は [検算ログ](results/verify_initial_ideals.log) に収録した。
+- 英語はpdfLaTeXで3回処理。日本語はLuaTeX-jaが未導入のため作業用コピーをarticle、XeLaTeX、Noto CJK JPで3回処理（38ページ）。代替組版では斜体の代替と行揃えの警告がある。原稿のクラスはltjsarticleを維持した。
+
 ## 論文と最新の研究ノート（2026-12-20）
 
-- [EGAS_paper.pdf](EGAS_paper.pdf) / [EGAS_paper.tex](EGAS_paper.tex)：英語論文（20ページ、pdfLaTeX ビルド済み）。
+- [EGAS_paper.pdf](EGAS_paper.pdf) / [EGAS_paper.tex](EGAS_paper.tex)：英語論文（リポジトリ版 v1.1、22ページ、pdfLaTeX ビルド済み）。
 - [EGAS_research_notes.tex](EGAS_research_notes.tex)：日本語研究ノート。「元のEGASの全適用範囲への厳密な一般化」節に全証明・先行研究との比較を収録。
 - [W4_price_extension.tex](W4_price_extension.tex)：4体の続編。最新の一般化は本編追補および論文を参照。
 

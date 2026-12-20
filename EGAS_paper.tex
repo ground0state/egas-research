@@ -30,35 +30,37 @@
 \allowdisplaybreaks[2]
 \title{Algebraic Low-Price Strata and Replica Operators in the Euclidean Asymptotic Spectrum of Tensors}
 \author{Masafumi Abeta\\\small Independent researcher, Japan}
-\date{Version 1.0 --- 20 December 2026\\[3pt]\small AI-assisted research manuscript --- not peer-reviewed}
+\date{Revised manuscript (v1.1) --- 20 December 2026\\[3pt]\small AI-assisted research manuscript --- not peer-reviewed}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study tensor prices furnished by Euclidean geometry in the asymptotic spectrum of tensors (EGAS). Our first contribution is an existence-based selection and extension on the full domain of the original theorem: a countable system over the algebraic closure of the prime field and rational finitely supported sites, then a metric extension to arbitrary real Hilbert spaces and an algebraic extension to arbitrary coefficient fields. We identify the selected low-price sets by homogeneous equations over the seed field. Our second contribution is a characteristic-free quotient-rank single-limit representation, with a positive Hermitian replica expectation specialization over the complex numbers; neither formula assumes a computable convergence rate. Our third contribution is a concrete square four-qubit application. We obtain an exact price $2\sqrt 2$ on a transcendental parameter line for the selected system, lower bounds $1.587754887\ldots$ and $1.645815375\ldots$ for the three- and four-party $W$ tensors, universal exact low-price strata with minimal generator counts $55$, $(19,16)$ and $(1,160)$ in degrees two and three, explicit synchronized-permutation projectors and a truncated-price readout, including three-copy algebraic membership tests. Quartic contraction and flattening witnesses provide further diagnostics. We distinguish these EGAS applications from prior results on spectral-point extension, multicopy polynomial tests, and known entanglement varieties. The general construction is conditional on the EGAS existence theorem, and the square operators do not themselves define a full spectral point.
+We study the Euclidean price of multipartite tensors on a unit square. A single restriction of powers of a $W$ tensor extracts a label shared by all parties and a second label shared by a proper subset. This gives lower bounds $1.587754887\ldots$ for $W_3$ and $1.645815375\ldots$ for $W_4$. Below the first bound we classify the price strata for every compatible complex system. We determine their minimal generators, construct explicit replica projectors and recover the truncated price by a bounded observable. Three copies suffice for exact algebraic membership tests. We also give quartic tests for the $W_4$ orbit closure. For general formats, the EGAS existence theorem supplies the starting point for an algebraic extension from any compatible countable seed. The extension identifies the sublevel equations over the seed and fixes the price on a transcendental parameter line. In every characteristic we bound the uniform price error of exact power-span tests by $O(\log n/n)$ at fixed format and placement. Computing those spans at arbitrary thresholds remains open.
 \end{abstract}
 
 
 \noindent\textbf{Research status and AI disclosure.}
-This independent research manuscript has not undergone peer review. ChatGPT was used substantially in mathematical exploration, proof drafting, computational implementation, verification assistance, literature investigation, and manuscript preparation. The general selection and extension results take the established EGAS existence theorem as a hypothesis; they do not constitute a new proof of EGAS existence. Computational checks address specific identities and bounds and do not amount to independent validation or full formal verification of all proofs.
+This independent research manuscript has not undergone peer review. ChatGPT was used substantially in mathematical exploration, proof drafting, computational implementation, verification assistance, literature investigation, and manuscript preparation. The general selection and extension results take the existence theorem stated in the EGAS preprint as a hypothesis; they do not constitute a new proof of EGAS existence. Computational checks address specific identities and bounds and do not amount to independent validation or full formal verification of all proofs.
 
 \section{Introduction and scope}
-The asymptotic spectrum of tensors describes local linear transformations through multiplicative and additive monotones. The Euclidean pricing theorem of \cite{egas} additionally attaches compatible spectral evaluations to finite configurations in a Hilbert space and prescribes the cost of a shared label by the normalized mean width of its sites. It does not directly supply a numerical procedure for evaluating arbitrary tensors. The present article investigates the intermediate problem: select a compatible family without taking an unspecified point as input, then read out price information through algebraic sets and tensor powers.
+The asymptotic spectrum of tensors describes local linear transformations through multiplicative and additive monotones. The Euclidean pricing theorem of \cite{egas} additionally attaches compatible spectral evaluations to finite configurations in a Hilbert space and prescribes the cost of a shared label by the normalized mean width of its sites. It does not directly supply a numerical procedure for evaluating arbitrary tensors. We ask which prices agree across compatible systems and how many tensor copies suffice to identify their sublevel sets.
 
 \paragraph{Contributions.}
 \begin{enumerate}
-\item \textbf{Full-domain selection and algebraic price sets.} Section~\ref{sec:selection} proves that the countable closed-constraint rule extends to every coefficient field (including finite fields and positive characteristic) and every real Hilbert space, with arbitrary finite-dimensional fibers. It specifies the low-price loci as base extensions of seed ideals. It uses rather than replaces the original EGAS existence theorem.
-\item \textbf{General single-limit representation.} Section~\ref{sec:generic} gives a quotient-rank formula valid in every characteristic and a Hermitian expectation formula for any compatible complex spectral point. A field-independent algebraic representation is distinguished from a quantum-mechanical expectation.
-\item \textbf{Concrete four-qubit results.} The square sections prove the transcendental-line evaluation for the chosen family, universal $W$ price bounds and exact low-price loci, explicit ideals and synchronized-permutation projectors, and polynomial diagnostics. The truncated-price readout works for every compatible complex square price system without access to an unknown spectral point. These computations are supported by exact rational certificates, with details in Appendix~\ref{app:repro}.
+\item \textbf{Simultaneous extraction.} Section~\ref{sec:extract} translates a two-label restriction into improved geometric lower bounds. The three-site bound is sharp for the fixed complex triangle spectrum. Its attainment by a system on the plane remains open.
+\item \textbf{Universal square strata.} Sections~\ref{sec:strata}--\ref{sec:quartic} identify the three low-price cones and their minimal generator counts $55$, $(19,16)$ and $(1,160)$ in degrees two and three. Their explicit projectors recover the price up to a fixed cutoff without selecting a spectral point.
+\item \textbf{General construction.} Sections~\ref{sec:selection} and~\ref{sec:generic} describe extension from a seed and quantify recovery given the power spans. On the square we can supply these spans explicitly below the cutoff. At higher thresholds the general formula still requires them as input. Section~5 distinguishes a generic statement for each system from the stronger algebraic control of exceptions for a seed extension.
+
 \end{enumerate}
 
 \paragraph{Relation to prior work and scope of novelty.}
-The original EGAS paper \cite[Sections 2 and 6]{egas} already proves existence, discusses extension of spectral values across fields and uses metric completion and the transport estimate. Zariski closedness is also established in \cite{chnvz}. Our extension theorem concerns the explicit selection rule, the relation-variety supremum and their compatibility with the full EGAS domain, not a new existence theorem or the first observation that field extensions are possible.
-Multicopy polynomial observables and invariant measurements are well established \cite{brun,llw,hm}; quantum functionals use representation-theoretic projections \cite{cvz}. In particular the homogeneous-cone membership projector used here is already available in \cite{wu}. The contribution is the single-limit price readout, its characteristic-free counterpart and its application to geometrically specified price strata, not the projector construction alone.
-Degeneration to $W$ and asymptotic resource extraction have antecedents in \cite{cgez,vc,jensen}; the three-party simultaneous extraction has the tight-tensor predecessor in \cite[Theorem 3.4.1]{jensen}. We use these ideas for Euclidean prices and give a common proof including the four-party case.
-The invariant $J$ and flattening determinants below are classical four-qubit invariants \cite{lt}, the quartic contraction covariants belong to the known covariant theory \cite{blt,hlt}, and the $W_4$ orbit closure is the tangential Segre variety with previously studied equations \cite{oeding,or}. We make no novelty claim for these varieties or polynomials themselves. The square price classification, ideals for the particular unions of permitted pairs, their replica projectors and exact readout constitute the specific computed EGAS results. These comparisons identify related results rather than assert an exhaustive priority determination.
+Our focus is the pair of formulas \eqref{eq:field} and \eqref{eq:fieldsublevel}. Coordinate minimization simply fixes one seed. Related work studies spectral geometry at a fixed point \cite{zhougeom} and Euclidean bounds for asymmetric three-tensor formats \cite{tomar}.
+The original EGAS preprint \cite[Sections 2 and 6]{egas} already proves existence, discusses extension of spectral values across fields and uses metric completion and the transport estimate. Zariski closedness is also established in \cite{chnvz}.
+For $W$ extraction, the arithmetic-progression method and the asymptotic spectrum enter through Coppersmith and Winograd \cite{cw}, Strassen \cite{strassen} and Vrana and Christandl \cite{vc}. Jensen's tight-tensor argument \cite[Th. 3.4.1]{jensen} already yields the three-party rates. We treat four parties by separating two collision ranks and price both labels simultaneously. For degeneration see \cite{cgez}.
+Multicopy tests and invariant measurements have a substantial literature \cite{brun}, \cite{llw}, \cite{hm}. Quantum functionals use representation theory \cite{cvz}. Work on three-qubit readout \cite{wu}, \cite{perez} motivates distinguishing the detector for one hyperdeterminant from the four-site projection in Section~\ref{sec:quartic}. Our price formula uses the geometry of the sublevel sets.
+The invariant $J$ and flattening determinants below are classical four-qubit invariants \cite{lt}, the quartic contraction covariants belong to the known covariant theory \cite{blt}, \cite{hlt}, and the $W_4$ orbit closure is the tangential Segre variety with previously studied equations \cite{oeding}, \cite{or}. We make no novelty claim for these varieties or polynomials themselves. The square price classification, ideals for the particular unions of permitted pairs, their replica projectors and exact readout constitute the specific computed EGAS results. These comparisons identify related results rather than assert an exhaustive priority determination.
 
 \section{Notation and the Euclidean price axioms}\label{sec:notation}
-Throughout, complex inner products are conjugate-linear in the first argument and linear in the second.
+Throughout, complex inner products are conjugate-linear in the first argument and linear in the second. Kets on the square use cyclic order $A,B,C,D$.
 Write $T\succeq U$ if $U$ is obtained from $T$ by local linear maps. Direct sum $\oplus$ means block direct sum at every site, and the tensor product $\otimes$ groups factors at the same site. For a nonempty set $J$ of sites let
 \[
  \Delta_J(r)=\sum_{j=1}^r\bigotimes_{a\in J}e_j^a,
@@ -81,6 +83,9 @@ where $F_S$ is a spectral point. Thus $F_S(0)=0$, $F_S(1)=1$, and
 \end{equation}
 The price is unchanged when a trivial site is inserted or legs are grouped at a common site. It is invariant under simultaneous isometries of the sites, homogeneous of degree one under their nonnegative scaling, and may be selected jointly convex in their positions. The shared-label law is $H(\Delta_J(r);J)=W(J)\log_2 r$. We assign zero price to a nonzero tensor on a singleton and use $H(0)=-\infty$. In particular, $1\le F_S(T)\le\rank_{\otimes}(T)\le\prod_{a\in S}\dim V_a$ for nonzero $T$. The bounds follow from restrictions to and from diagonal tensors.
 
+\paragraph{EGAS assumption.}
+We use the community revision of Dec.~10, 2026 \cite{egas}. Its Theorem~1.2 supplies spectral flats in every finite dimension over every field, including $\overline{\mathbb F}_p$. Theorem~6.1 then supplies a single compatible system on any real Hilbert space, with joint convexity, homogeneity and isometry invariance. The spectral axioms and grouping above are part of compatibility, the diagonal law is Theorem~1.1, and transport is Eq.~(6.1) there. We assume this existence result when choosing a seed. The square arguments in Sections~\ref{sec:extract}--\ref{sec:quartic} use the stated price laws directly and are independent of that choice.
+
 We record a closure argument used below; it also appears in \cite[Lemma 2.1]{egas} and \cite[Corollary 2.4]{chnvz}.
 \begin{lemma}[Closed sublevel sets]\label{lem:closed}
 Over an algebraically closed field, for a fixed finite-dimensional tensor format, the sublevel set $Z_q=\{T:F_S(T)\le q\}$ is Zariski closed for every real $q$. It is a cone for $q\ge0$; more precisely, $Z_q=\{0\}$ for $0\le q<1$ and $Z_q=\varnothing$ for $q<0$. Consequently, prices are nonincreasing under local degeneration.
@@ -100,7 +105,7 @@ The existence theorem in \cite[Theorems 1.1 and 6.1]{egas} is used here, not rep
 \[
  k_0=\begin{cases}\overline{\Q},&p=0,\\
  \overline{\mathbb F_p},&p>0,\end{cases}\qquad
- K_0=\Q^{(\N)}\subset E:=\ell^2(\R),
+ K_0=\Q^{(\N)}\subset E:=\ell^2(\N;\R),
 \]
 where $\Q^{(\N)}$ consists of finitely supported rational sequences. It is countable and dense in $E$. The selection below is made once for each characteristic. The resulting family need not be canonical or computable.
 
@@ -109,10 +114,14 @@ Enumerate the pairs $(S_j,T_j)$, where $S_j$ is a finite positive-diameter subse
 \begin{equation}\label{eq:compat}
  u(S,T)^{W(S)}=u(S',\iota T)^{W(S')}\quad(S\subset S')
 \end{equation}
-for insertion $\iota$ of trivial factors. Interpret coincident legs by grouping them at their common site; assign a nonzero tensor at a single site price zero. For nonzero tensors require equality for congruent labelled configurations, nonnegative rational scaling and rational convex interpolation. These are countably many closed finite-coordinate conditions (the logarithms in the price equations occur only for nonzero tensors). Nonemptiness is supplied by restricting the original EGAS system on $(k_0,E)$.
+for insertion $\iota$ of trivial factors. Interpret coincident legs by grouping them at their common site; assign a nonzero tensor at a single site price zero. For nonzero tensors impose invariance under congruent labelled configurations and $H(T;rx)=rH(T;x)$ for $r\in\Q_{\ge0}$. For $\lambda\in[0,1]\cap\Q$ impose
+\[
+ H(T;(1-\lambda)x+\lambda y)\le (1-\lambda)H(T;x)+\lambda H(T;y).
+\]
+This can be strict: for a binary wire at $(0,1)$ and $(1,0)$ the midpoint costs zero and both endpoints cost one. These are countably many closed finite-coordinate conditions (the logarithms in the price equations occur only for nonzero tensors). Nonemptiness is supplied by restricting the original EGAS system on $(k_0,E)$.
 
 \begin{theorem}[Simultaneous coordinate selection]\label{thm:selection}
-For a fixed listing of the constraints, let $C_m\subset B$ meet its first $m$ conditions. The rule
+For a fixed listing put $C_m=\{u\in B:u\text{ satisfies the first }m\text{ constraints}\}$. The rule
 \begin{equation}\label{eq:lex}
  c_j=\lim_{m\to\infty}\min_{\substack{u\in C_m\\u_i=c_i\;(i<j)}}u_j,
  \qquad F_{S_j}^{k_0}(T_j)=c_j
@@ -122,18 +131,22 @@ selects one compatible system on $(k_0,K_0)$.
 \begin{proof}
 The compact set $C=\bigcap_m C_m$ is nonempty. Put $D_0=C$ and successively let $a_j=\min_{D_{j-1}}u_j$, $D_j=D_{j-1}\cap\{u_j=a_j\}$. Each $D_j$ is nonempty compact. The compact sets $C_m\cap\{u_i=a_i:i<j\}$ decrease to $D_{j-1}$; their minima of the $j$th coordinate increase to $a_j$, since a convergent subsequence of minimizers has limit in their intersection. Inductively $c_j=a_j$. The common intersection of all $D_j$ is the singleton $(c_j)_j$, and belongs to $C$.
 \end{proof}
-Only finitely many coordinates enter each finite stage plus the preceding fixed coordinates. The fixed minima themselves are real numbers defined by limits. There is no claim that they can be approximated from both sides with an effective error bound, even when all seed coefficients have effective encodings.
+Reordering constraints leaves $C$ unchanged. Reordering coordinates can change the selected point. Only finitely many coordinates enter each finite stage plus the preceding fixed coordinates. The fixed minima themselves are real numbers defined by limits. There is no claim that they can be approximated from both sides with an effective error bound, even when all seed coefficients have effective encodings.
 
 \subsection{Extension of the sites}
 \begin{lemma}[Metric and Hilbert-space extension]\label{lem:metricext}
-A compatible price system selected above on $(k_0,K_0)$ extends to $E$ and then to every real Hilbert space $K$, preserving all conditions in Section~\ref{sec:notation}.
+Any system satisfying the seed constraints on $(k_0,K_0)$ extends to $E$ and then to every real Hilbert space $K$, preserving all conditions in Section~\ref{sec:notation}.
 \end{lemma}
 \begin{proof}
 For a nonzero tensor of leg dimensions $d_i$, moving the $i$th leg from $x_i$ to $y_i$ by contraction with a $d_i$-dimensional shared wire costs $\|x_i-y_i\|\log_2 d_i$. Inserting the union of the sites, and applying the bound in both directions, gives the transport estimate of \cite[Eq.~(6.1)]{egas}:
 \begin{equation}\label{eq:transport}
  |H(T;x)-H(T;y)|\le\sum_i\log_2(d_i)\|x_i-y_i\|.
 \end{equation}
-Consequently $H(T;x):=\lim_m H(T;x^{(m)})$ for $x^{(m)}\in K_0^r$ converging to $x\in E^r$ exists and is independent of the approximants. Coincident sites use coincident approximants; distinct limit sites are distinct for sufficiently large $m$. The normalized mean width is continuous: with a standard Gaussian $g$ in the common finite-dimensional span of $x,y$, the formula $W(x)=\sqrt{2\pi}\,\mathbb E\max_i\langle g,x_i\rangle$ gives $|W(x)-W(y)|\le2\sum_i\|x_i-y_i\|$. For positive diameter, $F_S(T)=2^{H(T;S)/W(S)}$ is thus the limit of the seed evaluations and preserves all spectral identities and inequalities; the zero tensor is assigned value zero separately. For each comparison, approximate the common union of the sites so that insertion, grouping and the shared-label law pass to the limit. A singleton retains price zero on nonzero tensors.
+Consequently $H(T;x):=\lim_m H(T;x^{(m)})$ for $x^{(m)}\in K_0^r$ converging to $x\in E^r$ exists and is independent of the approximants. At a collision, transport to coincident approximants costs $o(1)$, so grouping gives the same limit even for initially distinct approximants. Distinct limit sites are distinct for sufficiently large $m$. The normalized mean width is continuous: with a standard Gaussian $g$ in the common finite-dimensional span of $x,y$, the formula $W(x)=\sqrt{2\pi}\,\mathbb E\max_i\langle g,x_i\rangle$ gives
+\[
+ |W(x)-W(y)|\le\sqrt{2\pi}\sum_i\mathbb E|\langle g,x_i-y_i\rangle|
+ =2\sum_i\|x_i-y_i\|.
+\] For positive diameter, $F_S(T)=2^{H(T;S)/W(S)}$ is thus the limit of the seed evaluations and preserves all spectral identities and inequalities; the zero tensor is assigned value zero separately. For each comparison, approximate the common union of the sites so that insertion, grouping and the shared-label law pass to the limit. A singleton retains price zero on nonzero tensors.
 
 Equal labelled distances imply $y_i=Qx_i+v$, with an orthogonal map $Q$ of their common finite-dimensional linear span, extended by identity on its orthogonal complement. Such a map is a finite product of reflections: successively send an orthonormal basis vector to its image with a reflection in their difference, and continue on the orthogonal complement. Reflection in a nonzero normal $a$ is $z\mapsto z-2\langle a,z\rangle a/\langle a,a\rangle$. Approximating each normal by nonzero vectors in $K_0$ gives rational reflections preserving $K_0$, convergent in operator norm. Their product $Q_m$ preserves $K_0$ and tends to $Q$. If $v_m\in K_0$ tends to $v$, choose $y_i^{(m)}=Q_m x_i^{(m)}+v_m$. They are congruent to $x^{(m)}$ on the seed. Passing to the limit proves distance invariance. Nonnegative real homogeneity and convexity follow by approximating their coefficients by rational numbers. In particular a linear contraction acting on the positions cannot increase price: on their common finite-dimensional input/output span, represent the contraction (extended by zero from the input span if necessary) as a convex combination of orthogonal maps via singular value decomposition and a convex combination of diagonal sign matrices.
 
@@ -163,10 +176,11 @@ as varieties over $k_0$.
 A polynomial $P$ vanishes on the image if and only if $P\circ f$ vanishes on $X_a(k_0)$. The Nullstellensatz and radicality of $I_a$ make this equivalent to $P\circ f\in I_a$, or $P(f(a))=0$. This identifies their vanishing ideals.
 \end{proof}
 
-\begin{theorem}[Full-domain compatible selection]\label{thm:extension}
-Formula \eqref{eq:field} extends the chosen system to $(L,K)$ for any $L/k_0$. In particular, for an arbitrary field $k$ of characteristic $p$, choose an algebraic closure $\bar k$ and identify the algebraic closure of its prime field with $k_0$. Restrict the resulting system on $\bar k$ to $k$-tensors. This specifies a compatible EGAS system on every pair $(k,K)$ in the original existence theorem.
+\begin{theorem}[Algebraic extension of any compatible seed]\label{thm:extension}
+Formula \eqref{eq:field} extends the metric extension of any system satisfying the seed constraints to $(L,K)$ for any $L/k_0$. In particular, for an arbitrary field $k$ of characteristic $p$, choose an algebraic closure $\bar k$ and identify the algebraic closure of its prime field with $k_0$. Restrict the resulting system on $\bar k$ to $k$-tensors. This specifies a compatible EGAS system on every pair $(k,K)$ in the original existence theorem.
 \end{theorem}
 \begin{proof}
+No maximizer on the countable set $X_T(k_0)$ is assumed. We use only the supremum.
 For direct sum and tensor product use the joint relation variety $X_{T,U}$, not the product of the two individual varieties. Its coordinate projections are dominant by Lemma~\ref{lem:relimage}. Write $s_T=F_S^L(T)$ and $s_U=F_S^L(U)$. By Lemma~\ref{lem:closed}, for each $\epsilon>0$ the sets where the seed evaluations are strictly greater than $s_T-\epsilon$ and $s_U-\epsilon$ are nonempty Zariski-open subsets of $X_T,X_U$, respectively. The lemma applies even when either threshold is below one. Their inverse images intersect in a nonempty open of the irreducible joint variety, and contain a $k_0$-point. At this point the seed sum or product approaches the required sum or product of the suprema. Conversely, every point of the joint variety maps to an output evaluation bounded by that sum or product. Lemma~\ref{lem:relimage} and Zariski closedness of the bounded sublevel preserve the upper bound on all of $X_{T\oplus U}$ or $X_{T\otimes U}$. This proves both identities; the case of a zero input follows directly from $F(0)=0$.
 
 For restriction $U=(\bigotimes_i A_i)T$, use the joint tuple of $T$ and the matrices $A_i$ and the polynomial map giving the restricted array. At every $k_0$-point its output value is at most the input supremum, hence the entire relation variety of $U$ has this bound by Lemma~\ref{lem:relimage} and closedness. The unit and shared labels have seed coefficients, preserving normalizations. Insertion of trivial factors and grouping of coincident legs act by linear embeddings or isomorphisms, respectively, and identify the relation varieties with their images. For nonzero $T$, equivalently
@@ -183,14 +197,14 @@ At any nondegenerate finite placement and in any finite format, the selected low
 \begin{equation}\label{eq:fieldsublevel}
  Z^L_{S,q}=\{T:F_S^L(T)\le q\}=V_L\bigl(I(Z^{k_0}_{S,q})\bigr),\qquad q\ge1.
 \end{equation}
-For every field $k$, $Z^k_{S,q}$ in its $k$-rational points admits finitely many homogeneous defining equations over $k$.
+For every field $k$, finitely many homogeneous equations over $k$ cut out $Z^k_{S,q}$ on $k$-points. This assertion concerns the zero set only.
 \end{theorem}
 \begin{proof}
 By \eqref{eq:field}, membership on the left means $X_T(k_0)\subseteq Z_{S,q}^{k_0}$. Since the latter is closed, the Nullstellensatz makes this equivalent to $I(Z_{S,q}^{k_0})\subseteq I_T$, precisely the right-hand condition. The ideal is homogeneous: the sublevel set is a cone and $k_0$ is infinite, so each homogeneous part of a vanishing polynomial also vanishes. Hilbert's basis theorem supplies finitely many homogeneous generators. For a general field $k$, apply \eqref{eq:fieldsublevel} in $L=\bar k$ and restrict to $k$-points. Choose a $k$-basis $\alpha_1,\ldots,\alpha_s$ of the finite-dimensional $k$-span of all coefficients in the finite list of generators $f_i$. Write $f_i=\sum_{\ell}\alpha_\ell g_{i,\ell}$ with $g_{i,\ell}$ homogeneous over $k$. For $T\in k^N$, linear independence gives $f_i(T)=0$ if and only if every $g_{i,\ell}(T)=0$. This argument applies even for finite $k$ without asserting that the full ideal of its $k$-rational points is homogeneous.
 \end{proof}
-For fixed rational sites and seed coefficients, $Z^{k_0}_{S,q}$ is specified by the coordinates $c_j\le q$ with the given placement and format. Metric extension specifies it for all other placements. Equation \eqref{eq:fieldsublevel} is the resulting general algebraic prescription; it is not an algorithm to extract generators at an arbitrary threshold. The value of a selected spectral point need not be the supremal value given by spectral duality for an enriched preorder.
+For fixed rational sites and seed coefficients, $Z^{k_0}_{S,q}$ is specified by the coordinates $c_j\le q$ with the given placement and format. Metric extension specifies it for all other placements. Equation \eqref{eq:fieldsublevel} is the resulting general algebraic prescription; it is not an algorithm to extract generators at an arbitrary threshold.
 
-\section{Single-limit representations}\label{sec:generic}
+\section{Quantitative recovery and single limits}\label{sec:generic}
 \begin{theorem}[Characteristic-free replica representation]\label{thm:algrepr}
 Fix the selected system of Theorem~\ref{thm:extension}, a nondegenerate placement $S$, and a finite format $V$ over $k$. For $q\ge1$ put
 \[
@@ -198,7 +212,7 @@ Fix the selected system of Theorem~\ref{thm:extension}, a nondegenerate placemen
  \subseteq V^{\otimes n},\qquad
  \pi_{n,q}:V^{\otimes n}\to V^{\otimes n}/B_{n,q}^k.
 \]
-Define $\chi_{n,q}(T)=\dim_k\operatorname{span}_k\{\pi_{n,q}(T^{\otimes n})\}\in\{0,1\}$. Fix an enumeration $q_1,q_2,\ldots$ of the rationals at least one. For every nonzero $T$,
+Define $\chi_{n,q}(T)=\dim_k\operatorname{span}_k\{\pi_{n,q}(T^{\otimes n})\}=\mathbf 1_{\{T^{\otimes n}\notin B_{n,q}^k\}}$. Fix an enumeration $q_1,q_2,\ldots$ of the rationals at least one. For every nonzero $T$,
 \begin{equation}\label{eq:alglimit}
  \boxed{F_S^k(T)=\lim_{n\to\infty}\left(1+\sum_{j=1}^n q_j^n\chi_{n,q_j}(T)\right)^{1/n}.}
 \end{equation}
@@ -210,6 +224,27 @@ If $T\in Z^k_{S,q}$, then $\chi_{n,q}(T)=0$ for every $n$. Otherwise Theorem~\re
 For $s=F_S^k(T)\ge1$, terms with $q_j\ge s$ are zero. The sum including the identity term is bounded by $(n+1)s^n$. For each fixed $q_j<s$, it is at least $q_j^n$ for all sufficiently large $n$. Take $n$th roots and use rational density. The case $s=1$ is immediate. This proves \eqref{eq:alglimit}.
 \end{proof}
 This argument works for any spectral point whose sublevel sets admit homogeneous defining equations over $k$. There is no faithful scalar embedding of a positive-characteristic field into $\C$; the quotient construction is the characteristic-free statement, not a Hilbert-space observable on such a field.
+
+\begin{theorem}[Uniform finite-degree bounds]\label{thm:finite}
+Fix any spectral point at $S$ with $W=W(S)>0$, a format of dimension $D$, and $T\ne0$. Put
+\[
+ M_n=\binom{n+D-1}{D-1},\quad a_n=M_n^{1/n},\quad
+ \phi_n=\inf\{q\ge1:T^{\otimes n}\in B_{n,q}^k\}.
+\]
+Then
+\[
+ \phi_n\le\phi_{n+1}\le F_S(T)\le a_n\phi_n,\qquad
+ 0\le H(T;S)-W\log_2\phi_n\le\frac{W}{n}\log_2 M_n.
+\]
+Keep the thresholds in $[1,D]$ from the prefix $q_1,\ldots,q_n$, adjoin $1,D$ and let $\delta_n$ be the largest gap, zero if $D=1$. With $A_n=\max(\{1\}\cup\{q_j:j\le n,\ \chi_{n,q_j}(T)=1\})$,
+\[
+ A_n\le F_S(T)\le a_n(A_n+\delta_n).
+\]
+\end{theorem}
+\begin{proof}
+Grouping tensor coordinates by multiplicities gives at most $M_n$ distinct monomials in any characteristic. Membership therefore expresses $T^{\otimes n}$ as a sum of at most $M_n$ scalar multiples of admissible powers. Ordinary sums are restrictions of direct sums and nonzero scalars preserve value. Thus $F_S(T)^n\le M_nq^n$. Conversely $q=F_S(T)$ always suffices. Contracting the last copy with a form taking value one on $T$ proves monotonicity. Taking infima and logarithms gives the first estimates. A detected threshold lies strictly below $F_S(T)$. The next grid point above $A_n$ is undetected, including the endpoint $D$ since $F_S(T)\le D$. Apply the membership bound there. The case $D=1$ is immediate.
+\end{proof}
+For the actual root expression $R_n$ in \eqref{eq:alglimit}, $A_n\le R_n\le(n+1)^{1/n}A_n$. Thus $R_n/(n+1)^{1/n}\le F_S(T)\le a_n(R_n+\delta_n)$. The intrinsic log-price error is $O_{D,W}(\log n/n)$, while the mesh depends on the enumeration. Exact span tests are required. This gives no uniform lower bound on a nonzero detection probability.
 
 \subsection{Hermitian specialization over the complex numbers}
 \begin{theorem}[Single-limit representation]\label{thm:representation}
@@ -232,34 +267,42 @@ Write $s=F_S(T)\ge1$. For $q\ge s$ the expectation of $Q_{n,q}$ is zero. The exp
 \end{equation}
 Every fixed rational $q<s$ eventually occurs in the sum, so the lower limit of the roots is at least $q$. Let $q\uparrow s$; the case $s=1$ follows from the identity term. This proves the limit.
 \end{proof}
-Equation \eqref{eq:limit} alone is not an algorithm for computing sublevel sets. If one instead uses the $\preceq'$-asymptotic rank of an enriched preorder, spectral duality, when applicable, gives a supremum over points, not necessarily the single point of Theorem~\ref{thm:selection}. We do not assume that these sets coincide. The explicit operators below avoid this difficulty on price intervals where the sets are common to all compatible systems.
+Equation \eqref{eq:limit} requires the sublevel spans as input. The finite-degree estimate above controls exact membership tests. Small positive projection probabilities can still make statistical detection difficult.
 
 \section{Exact square-price evaluation on a transcendental line}
 Consider the four-qubit line
 \[
  T_t=\ket{0000}+\ket{1111}+t(\ket{0101}+\ket{1010}),\qquad t\in\C.
 \]
-A tensor at the square can be prepared at its center and transported using four qubit wires of length $1/\sqrt2$. Insertion of the center is allowed by compatibility. Thus every nonzero tensor on the square costs at most $2\sqrt2$. Moreover $T_0=G_4$ and $T_1=E_{AC}(2)\otimes E_{BD}(2)$, so their prices are $2$ and $2\sqrt2$ for every compatible system.
+This is the $G_{abcd}$ family of \cite{ver} at $a=d=1$, $b=c=t$.
+\paragraph{Square transport bound.} A tensor at the square can be prepared at its center and transported using four qubit wires of length $1/\sqrt2$. Insertion of the center is allowed by compatibility. Thus every nonzero tensor on the square costs at most $2\sqrt2$. Moreover $T_0=G_4$ and $T_1=E_{AC}(2)\otimes E_{BD}(2)$, so their prices are $2$ and $2\sqrt2$ for every compatible system. Applying a sign change to the second basis vector at both $A$ and $B$ sends $T_1$ to $T_{-1}$.
 \begin{theorem}[Transcendental parameters]\label{thm:transcendental}
-For the price system of Theorem~\ref{thm:extension} with $k=\C$, $K=\R^2$ and the usual inclusion $k_0=\ka\subset\C$, $H(T_t)=2\sqrt2$ for every $t\in\C\setminus\ka$. For any fixed compatible complex price system, and any real $b<2\sqrt2$, the set $\{t:H(T_t)\le b\}$ is finite. For the selected system all its elements are algebraic.
+For any fixed compatible complex price system and any real $b<2\sqrt2$, the set $\{t:H(T_t)\le b\}$ is finite. Thus outside a countable set $H(T_t)=2\sqrt2$. For any system extended by Theorem~\ref{thm:extension} with the usual inclusion $\ka\subset\C$, every exceptional parameter is algebraic.
 \end{theorem}
 \begin{proof}
-If $t$ is transcendental over $k_0$, any polynomial relation over $k_0$ that vanishes at $T_t$ vanishes identically on the entire affine line of these tensors. Thus $X_{T_t}$ is precisely this line and \eqref{eq:field} implies $H(T_t)=\sup_{u\in k_0}H^{k_0}(T_u)$. The upper bound is attained at $u=1$. For the remaining assertion pull back the closed sublevel set of Lemma~\ref{lem:closed} along $t\mapsto T_t$. It is a proper closed subset of the complex affine line since it omits $t=1$, hence finite. For the selected system it omits all transcendental $t$ by the first part.
+If $t$ is transcendental over $k_0$, any polynomial relation over $k_0$ that vanishes at $T_t$ vanishes identically on the entire affine line of these tensors. Thus $X_{T_t}$ is precisely this line and \eqref{eq:field} implies $H(T_t)=\sup_{u\in k_0}H^{k_0}(T_u)$. The upper bound is attained at $u=1$. For the assertion about an arbitrary fixed system, pull back the closed sublevel set of Lemma~\ref{lem:closed} along $t\mapsto T_t$. It is a proper closed subset of the complex affine line since it omits $t=1$, hence finite. For the seed extension it omits all transcendental $t$ by the preceding argument.
 \end{proof}
-In particular for each fixed system at most countably many parameters have a price strictly below $2\sqrt2$. The theorem says nothing about the price of an individual algebraic parameter such as $t=1/10$, apart from bounds available elsewhere.
+For the countability claim take the union over rational $b<2\sqrt2$. The exceptional set can depend on the system.
+
+\begin{proposition}[Bounds at individual parameters]
+For every compatible complex system, $H(T_t)\ge w=1+1/\sqrt2$. If prices are jointly convex and invariant under isometries, then $2\le H(T_t)\le2\sqrt2$ for all $t$.
+\end{proposition}
+\begin{proof}
+Contract $D$ with $(1,1)$. The two $AC$ labels $00,11$ carry $B$-vectors $(1,t),(t,1)$, independent for $t\ne\pm1$. An invertible map at $B$ gives $G_3$. At $t=\pm1$ use the two diagonal wires. For the stronger inequality, project onto the line $AB$ by averaging the identity with reflection in that line. Convexity and isometry invariance imply that the price cannot increase. Grouping the coincident legs gives the $AD|BC$ matrix, diagonal up to permutations with entries $1,t,t,1$. For $t\ne0$ the projected price is $\log_2 4=2$ at distance one. At $t=0$ the original shared label costs $2$.
+\end{proof}
 
 \section{Simultaneous extraction from three- and four-qubit W tensors}\label{sec:extract}
 We prove lower bounds with a common hashing argument. The output of the restriction is a product of two shared labels, one on all sites and another on a proper subset. This differs from extracting just one diagonal tensor.
 
 \subsection{An induced-star extraction lemma}
-The case of three parties is related to the tight-tensor resource extraction of \cite[Theorem 3.4.1]{jensen}. We give a common argument for three and four parties.
+In the three-party case Jensen \cite[Th. 3.4.1]{jensen} uses a tight tensor with two larger marginal entropies and extracts a common label together with a pair label. Here $h(a),h(a),h(p)$ specialize that argument. Following the hashing method of \cite{cw}, \cite{strassen}, \cite{vc}, we retain multiple edges per center while isolating each leaf. With three leaves, collisions confined to two moving parts require separate control.
 Let $m\in\{2,3\}$, $0<p<1/(m+1)$ and $a=(1-p)/m$. Place one distinguished central party $c$ and $m$ leaf parties $L$ in a set $J=L\cup\{c\}$. Here the term central describes the incidences of an extraction pattern, not a geometric placement. Put $\mathsf H_m=h(p)+(1-p)\log_2 m$.
 \begin{lemma}[Two shared labels in a single restriction]\label{lem:star}
 For rational $p$ as above, if $m=3$ assume additionally
 \begin{equation}\label{eq:condition}
  (\mathsf H_3-h(a))/2\ge2a.
 \end{equation}
-For $n$ tending to infinity with $np,na$ integral, there exist $r_n,s_n$ with
+Equivalently the extra condition restricts $p$ to $[p_0,1/4)$ for $m=3$, with $p_0$ defined and justified in Theorem~\ref{thm:bounds}. For $n$ tending to infinity with $np,na$ integral, there exist $r_n,s_n$ with
 \[
  W_{m+1}^{\otimes n}\succeq \Delta_J(r_n)\otimes\Delta_L(s_n),\qquad
  \liminf n^{-1}\log_2r_n\ge h(p),\quad
@@ -269,17 +312,17 @@ For $n$ tending to infinity with $np,na$ integral, there exist $r_n,s_n$ with
 \begin{proof}
 Project onto the Hamming weights $k=np$ at $c$ and $\ell=na$ at each leaf. The remaining support consists of the partitions of $[n]$ into these $m+1$ labelled sets. In its multipartite hypergraph, let $N=n!/(\ell!^m k!)$ be the number of edges, $L_a=\binom n\ell$ and $L_p=\binom nk$ the vertex counts, $D_a=N/L_a$, $D_p=N/L_p$ the degrees. Let $L_0$ be the maximum of $\binom{k_i+k_j}{k_i}$ over two part sizes; $L_0\le 2^{2an}$.
 
-Choose a prime $M\ge100D_a$ with $M=O(D_a)$ if $m=2$, and $M\ge 100\max(L_0,\sqrt{D_a},1)$ with $M=O(\max(L_0,\sqrt{D_a},1))$ if $m=3$. Bertrand's postulate suffices, and $M>m$. There is a set $\Gamma\subset\mathbb F_M$ of size $M^{1-o(1)}$ whose solutions of $x_1+\cdots+x_m=my$ in $\Gamma$ are all constant. For completeness, use integers with $D\asymp\sqrt{\log M}$ base-$b$ digits, $b=\lfloor(M/m)^{1/D}\rfloor$, and digits bounded by $\lfloor(b-1)/m\rfloor$. They belong to $[0,M/m)$, and sums of $m$ such integers have no carries. One sphere of squared Euclidean digit norm contains at least the number of vectors divided by $O(Db^2)$; its size is $M^{1-o(1)}$. On the sphere an equality of a vector with the mean of $m$ vectors forces all vectors to be equal by strict convexity. The no-carry and size conditions transfer the conclusion modulo $M$. This is a Behrend-type construction \cite{behrend}.
+Choose a prime $M\ge100D_a$ with $M=O(D_a)$ if $m=2$, and $M\ge 100\max(L_0,\sqrt{D_a},1)$ with $M=O(\max(L_0,\sqrt{D_a},1))$ if $m=3$. Bertrand's postulate suffices, and $M>m$. There is a set $\Gamma\subset\mathbb F_M$ of size $M^{1-o(1)}$ whose solutions of $x_1+\cdots+x_m=my$ in $\Gamma$ are all constant. For completeness, use integers with $D\asymp\sqrt{\log M}$ base-$b$ digits, $b=\lfloor(M/m)^{1/D}\rfloor$, and digits bounded by $\lfloor(b-1)/m\rfloor$. For all sufficiently large $M$, $\log(M/m)\ge D\log(m+1)$, hence $b\ge m+1$. They belong to $[0,M/m)$, and sums of $m$ such integers have no carries. One sphere of squared Euclidean digit norm contains at least the number of vectors divided by $O(Db^2)$; its size is $M^{1-o(1)}$. On the sphere an equality of a vector with the mean of $m$ vectors forces all vectors to be equal by strict convexity. The no-carry and size conditions transfer the conclusion modulo $M$. This is a Behrend-type construction \cite{behrend}.
 
 Choose independent uniform $q_1,\dots,q_n$ and leaf offsets $u_i$ in $\mathbb F_M$. Hash a leaf set $I_i$ by $u_i+\sum_{j\in I_i}q_j$ and the central set $I_c$ by $(\sum_{i\in L}u_i+\sum_{j\notin I_c}q_j)/m$. On every support edge the central hash is the mean of the leaf hashes. Keep vertices hashed into $\Gamma$; a surviving edge has all hashes equal. Its survival probability is $\eta=|\Gamma|/M^m$. Conditional on its survival, the $q_j$ remain independently uniform: for every fixed sequence $q_j$ and common value in $\Gamma$, the leaf offsets are uniquely determined.
 
-An alternative edge sharing a vertex must have the same common hash. Construct a graph on the changed parts by directing an arc from the former part of each moved element to its new part. Equality of hashes gives the oriented incidence matrix applied to the uniform $q_j$; the row corresponding to the central hash, if changed, is just a nonzero scalar multiple of the corresponding incidence row. The rank is the number of nonisolated vertices minus the number of their connected components (take spanning forests). For $m=2$, the changed parts are just the two remaining parts, so the rank is one and the conditional probability is $1/M$. For $m=3$, the rank is one or two, with rank one only for changes between two parts. At most $3L_0$ alternative edges sharing a fixed vertex have rank one. Thus the expected additional surviving edges at a vertex of original degree $D$ in a fixed surviving edge is at most
+An alternative edge sharing a vertex must have the same common hash. Construct a graph on the changed parts by directing an arc from the former part of each moved element to its new part. Equality of hashes gives the oriented incidence matrix applied to the uniform $q_j$; the row corresponding to the central hash, if changed, is just a nonzero scalar multiple of the corresponding incidence row. The rank is the number of nonisolated vertices minus the number of their connected components (take spanning forests). For $m=2$, the changed parts are just the two remaining parts, so the rank is one and the conditional probability is $1/M$. For $m=3$, the rank is one or two, with rank one only for changes between two parts. There are $\binom32=3$ choices of a moving pair among the three remaining parts and at most $L_0$ redistributions per pair. At most $3L_0$ alternative edges sharing a fixed vertex have rank one. Thus the expected additional surviving edges at a vertex of original degree $D$ in a fixed surviving edge is at most
 \[
  b(D)=\begin{cases}D/M & m=2,\\ 3L_0/M+D/M^2 & m=3.\end{cases}
 \]
-Remove every leaf vertex of surviving degree at least two. A union bound gives an expected remaining edge count at least $N\eta(1-mb(D_a))\ge 3N\eta/4$. If $X_j$ is the degree of a center vertex before removal, then $\mathbb E\sum_jX_j^2\le N\eta(1+b(D_p))$. Remove vertices of original surviving center degree exceeding $U=8(1+b(D_p))$; expected loss is at most $N\eta/8$. Remove center vertices whose current degrees are less than $K=D_p\eta/8$; this loses at most $L_p K=N\eta/8$ edges. A realization therefore retains at least $N\eta/2$ edges at center degrees between $K$ and $U$. There are at least $N\eta/(2U)$ remaining centers. For each, retain exactly $s_n=\max(1,\lfloor K\rfloor)$ edges. The retained leaves had degree one even before center deletion, so retaining only the selected vertices gives exactly the chosen edges, with no unwanted support terms. The resulting tensor is $\sum_{j,b}\bigotimes_{i\in L}e^i_{j,b}\otimes e^c_j$, which is the asserted product.
+The surviving degree counts incident edges after hashing and before any deletions. Remove every leaf vertex of surviving degree at least two. A union bound gives an expected remaining edge count at least $N\eta(1-mb(D_a))\ge 3N\eta/4$. If $X_j$ is the degree of a center vertex before removal, then $\mathbb E\sum_jX_j^2\le N\eta(1+b(D_p))$. Remove vertices of original surviving center degree exceeding $U=8(1+b(D_p))$; since $\sum_j X_j\mathbf1_{\{X_j>U\}}\le U^{-1}\sum_jX_j^2$, expected loss is at most $N\eta/8$. Remove center vertices whose current degrees are less than $K=D_p\eta/8$; this loses at most $L_p K=N\eta/8$ edges. A realization therefore retains at least $N\eta/2$ edges at center degrees between $K$ and $U$. There are at least $N\eta/(2U)$ remaining centers. For each, retain exactly $s_n=\max(1,\lfloor K\rfloor)$ edges. The retained leaves had degree one even before center deletion, so retaining only the selected vertices gives exactly the chosen edges, with no unwanted support terms. The resulting tensor is $\sum_{j,b}\bigotimes_{i\in L}e^i_{j,b}\otimes e^c_j$, which is the asserted product.
 
-Stirling's formula gives $\log_2 D_a/n\to \mathsf H_m-h(a)$, $\log_2 L_a/n\to h(a)$, and $\log_2 L_p/n\to h(p)$. For $m=3$ condition \eqref{eq:condition} gives $M^2=D_a2^{o(n)}$; for $m=2$ directly $M=\Theta(D_a)$. Hence $N\eta=L_a2^{-o(n)}$, $D_p\eta=(L_a/L_p)2^{-o(n)}$, and $U=(L_a/L_p)2^{o(n)}$ since $h(a)>h(p)$. The bounds on the numbers of centers and retained edges give the asserted rates.
+Stirling's formula gives $\log_2 D_a/n\to \mathsf H_m-h(a)$, $\log_2 L_a/n\to h(a)$, and $\log_2 L_p/n\to h(p)$. For $m=3$ condition \eqref{eq:condition} gives $M^2=D_a2^{o(n)}$; for $m=2$ directly $M=\Theta(D_a)$. Since $M\le 2^{O(n)}$, the factor $M^{o(1)}$ is $2^{o(n)}$. Hence $N\eta=L_a2^{-o(n)}$, $D_p\eta=(L_a/L_p)2^{-o(n)}$, and $U=(L_a/L_p)2^{o(n)}$ since $0<p<a<1/2$ implies $h(a)>h(p)$. The bounds on the numbers of centers and retained edges give the asserted rates.
 \end{proof}
 \subsection{Price bounds and their certified numerical values}
 Let $A,C$ be the diagonal endpoints of triangle $ABC$, with right-angle site $B$.
@@ -335,12 +378,14 @@ It has opposite endpoint signs. The exact rational interval computation in Appen
 The same rational interval computation verifies $-0.091628093<g_4'(p_0)<-0.091628091$. The previous single-shared-label bound from the asymptotic subrank of $W_k$ \cite{vc} is $w h(1/3)=1.567629045\ldots$ for three sites and $2h(1/4)=1.622556248\ldots$ for four. Both improvements also have simple rational witnesses: $p=1/4$ in \eqref{eq:gamma} yields $1.587391372\ldots$, and $p=1/6$ in \eqref{eq:beta}'s underlying expression yields $1.645533820\ldots$, with admissibility equivalent to $13^{13}>2^{20}5^{10}3^3$.
 
 \begin{proposition}[Minimum on a fixed triangle]\label{prop:triangle}
-Among spectral points on the three sites alone with the prescribed binary wire prices of the triangle, the minimum price of $W_3$ is $\gamma_*$. This does not assert that the minimizing point extends to a compatible plane price system.
+Among complex spectral points on the three sites alone with the prescribed binary wire prices of the triangle, the minimum price of $W_3$ is $\gamma_*$. This does not assert that the minimizing point extends to a compatible plane price system.
 \end{proposition}
 \begin{proof}
-The lower bound in Lemma~\ref{lem:star} uses only the three-site spectrum and its wire and total shared-label values. For the upper attainment use the quantum functionals of \cite{cvz}, $F_\theta(T)=2^{\sup\sum_i\theta_i S(\rho_i)}$ with the supremum over normalized tensors in the local orbit closure, and weights $w\theta_A=w\theta_C=d/2$, $w\theta_B=w-d$. They are spectral points. On a wire $(i,j)$ the supremum of the sum is $(\theta_i+\theta_j)\log_2r$, so these weights give the three prescribed binary wire prices. Any invertible local image of $W_3$ is, in suitable orthonormal local bases, of the form $c_0\ket{000}+\sum_i c_i\ket{1_i}$; to see this use the normalized image of each local $e_0$ as the first basis vector. If $p_i=|c_i|^2$ in the normalized tensor, then $\sum_i p_i\le1$ and $S(\rho_i)\le h(p_i)$ by dephasing in these bases. The maximum of the resulting concave objective may be taken at $\sum_i p_i=1$, $p_i\le1/2$: reduce a component above $1/2$ if necessary, and increase a component below $1/2$ if the sum is less than one. By symmetry and concavity take $p_A=p_C$. Reducing by symmetry yields the same one-variable maximization \eqref{eq:gamma}; its maximum is interior with $p_B<1/3$ as above. The tensor with coefficients $\sqrt{p_i}$ and $c_0=0$ reaches all entropy upper bounds, belongs to the local orbit of $W_3$, and attains $\gamma_*$. Thus the asserted fixed-site minimum holds.
+The lower bound in Lemma~\ref{lem:star} uses only the three-site spectrum and its wire and total shared-label values. For the upper attainment use the quantum functionals of \cite{cvz}, $F_\theta(T)=2^{\sup\sum_i\theta_i S(\rho_i)}$ with the supremum over normalized tensors in the local orbit closure, and weights $w\theta_A=w\theta_C=d/2$, $w\theta_B=w-d$. They are spectral points. On a wire $(i,j)$ the supremum of the sum is $(\theta_i+\theta_j)\log_2r$, so these weights give the three prescribed binary wire prices. Any invertible local image of $W_3$ is, in suitable orthonormal local bases, of the form $c_0\ket{000}+\sum_i c_i\ket{1_i}$; to see this use the normalized image of each local $e_0$ as the first basis vector. If $p_i=|c_i|^2$ in the normalized tensor, then $\sum_i p_i\le1$ and $S(\rho_i)\le h(p_i)$ by dephasing in these bases. The maximum of the resulting concave objective may be taken at $\sum_i p_i=1$, $p_i\le1/2$: reduce a component above $1/2$ if necessary, and increase a component below $1/2$ if the sum is less than one. By symmetry and concavity take $p_A=p_C$. Writing $p=p_B$, the derivative of the objective in \eqref{eq:gamma} at $1/3$ is $(w-3d/2)h'(1/3)=1-\sqrt2<0$. Strict concavity makes it negative throughout $[1/3,1/2]$, justifying the restricted maximum. The tensor with coefficients $\sqrt{p_i}$ and $c_0=0$ reaches all entropy upper bounds, belongs to the local orbit of $W_3$, and attains $\gamma_*$. Thus the asserted fixed-site minimum holds.
 \end{proof}
-
+\begin{remark}
+No single quantum functional with site weights realizes all six wire prices on the square. Since $W(S)=2$, summing the weight equations for two opposite sides gives $\sum_i\theta_i=1$, while the two diagonals give $\sum_i\theta_i=\sqrt2$. This obstruction leaves the sharpness of $\beta_*$ open.
+\end{remark}
 \section{Exact algebraic strata on the square}\label{sec:strata}
 Write $V=(\C^2)^{\otimes4}$. Let $Y_0$ be the cone of completely decomposable tensors. For a pair $e=ab$, let $Y_e$ consist of a two-party array on $ab$ tensored with single-party vectors on the remaining two sites. Put $E=\{AB,BC,CD,DA\}$, $Y_E=\bigcup_{e\in E}Y_e$, and $Y_P=\bigcup_{e\in\binom{\{A,B,C,D\}}2}Y_e$. All these cones contain zero.
 
@@ -361,10 +406,10 @@ For every compatible plane system and each $b\ge0$, the set $Z_b^H=\{T:H(T)\le b
  Y_P,&\sqrt2\le b<\gamma_*.
  \end{cases}
 \end{equation}
-On $Y_0$, $Y_E\setminus Y_0$, and $Y_P\setminus Y_E$ the exact price is $0,1,\sqrt2$, respectively. Also every tensor with all four local ranks two has price at least $\beta_*$.
+On $Y_0\setminus\{0\}$, $Y_E\setminus Y_0$, and $Y_P\setminus Y_E$ the exact price is $0,1,\sqrt2$, respectively. Also every tensor with all four local ranks two has price at least $\beta_*$.
 \end{theorem}
 \begin{proof}
-The finest blocks enumerate the possibilities. A nontrivial block of size two costs its edge or diagonal length. A block of size at least three costs at least $\gamma_*>\sqrt2$ by the preceding argument, and two nontrivial pairs cost at least two. This proves both containments for each sublevel. If all local ranks are two, the partition has a genuine four-party block or two nontrivial pairs, both of price at least $\beta_*$. 
+The finest blocks enumerate the possibilities. A nontrivial block of size two costs its edge or diagonal length. A block of size at least three costs at least $\gamma_*>\sqrt2$ by the preceding argument, and two nontrivial pairs cost at least two. This proves both containments for each sublevel. If all local ranks are two, the partition has a genuine four-party block or two nontrivial pairs, both of price at least $\beta_*$.
 \end{proof}
 Let $h_W=H(W_3;ABC)$ (every triangle of the square is congruent), and $Y_W$ be the union of cones of $W_3$ orbit-closure tensors tensored with a vector at the remaining site. The following more precise structural reduction will be useful; it does not specify the unknown number $h_W$.
 \begin{corollary}\label{cor:conditional}
@@ -372,6 +417,7 @@ For $\sqrt2\le b<\beta_*$,
 \[
  Z_b^H=\begin{cases}Y_P&b<h_W,\\Y_P\cup Y_W&b\ge h_W.\end{cases}
 \]
+If $h_W\ge\beta_*$ the second case is empty.
 \end{corollary}
 \begin{proof}
 Theorem~\ref{thm:strata} excludes all four-full-rank tensors. A genuine three-qubit block is locally equivalent to $G_3$ or $W_3$ by the three-qubit classification \cite{dur}; the former has price $w>\beta_*$. Closure of the latter includes only the $W$ type and its separated degenerations, which do not exceed its price. The remaining blocks are included in $Y_P$.
@@ -484,7 +530,7 @@ For each of the three cones $Z=Y_0,Y_E,Y_P$ and every nonzero $T$ with $\psi=T/\
 \[
  \langle\psi^{\otimes3},Q_{3,Z}\psi^{\otimes3}\rangle=0 .
 \]
-For every $n$, define the positive bounded Hermitian observable
+For every $n$, define on $\mathcal K_n$ the positive bounded Hermitian observable
 \[
  \widehat H_n=Q_0+(\sqrt2-1)Q_E+(\gamma_*-\sqrt2)Q_P.
 \]
@@ -500,6 +546,7 @@ The squared projection of $\psi^{\otimes n}$ onto this larger space is $(1-p_Z)^
 
 \section{Four-body polynomial and replica diagnostics}\label{sec:quartic}
 \subsection{Detecting a GHZ contraction}
+P\'erez \emph{et al.} \cite{perez} study optimal four-copy detection of the three-tangle for one three-qubit input. We test whether \emph{some} contraction of a four-qubit input has nonzero hyperdeterminant. The resulting probability is for a different event and carries no optimality claim.
 For a three-qubit array $X$ write its two matrix slices as $M_0,M_1$ and let
 \[ \Delta(X)=\operatorname{disc}_{s,t}\det(sM_0+tM_1). \] This Cayley hyperdeterminant is nonzero exactly on the genuine GHZ orbit. For a four-qubit tensor contract at site $e$ by $(s,t)$ and expand
 \[
@@ -524,7 +571,19 @@ The synchronized invariant multiplicity of $[4]\otimes[22]^{\otimes3}$ is $(2^3+
 For $n\ge4$ let $R_{G,n}$ be the compression of $R_G\otimes I_{V^{\otimes(n-4)}}$ to $\mathcal K_n$, extending $R_G$ by zero on $\mathcal K_4^\perp$. Its expectation on $\psi^{\otimes n}$ equals \eqref{eq:g}; the compression is a positive contraction, not necessarily a projection.
 
 \subsection{The four-qubit W orbit closure}
-Let $L,M,N$ be the determinants of the $4\times4$ flattenings across $AB|CD$, $AC|BD$, $AD|BC$ respectively, in lexicographic index order.
+Let $L,M,N$ be the determinants of the $4\times4$ flattenings across $AB|CD$, $AC|BD$, $AD|BC$ respectively, in lexicographic index order. The first pair indexes rows and the second columns, both ordered $00,01,10,11$. This fixes the signs in $L-M+N=0$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Set-theoretic description & Shared quartics & Additional equations\\
+\midrule
+Oeding \cite[Th. 1.3]{oeding} & $C_{e,j}$ & $S_{(2,1)}^{\otimes4}$ cubic module\\
+Theorem~\ref{thm:wclosure} & $C_{e,j}$ & $L,M,N$ (two independent)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For four binary factors the quartic module has three determinant-square factors and one symmetric fourth power, with four choices of the latter. Polarizing the contraction gives its $4\cdot5$ coefficients. The replacement concerns the common zero set only. For ideal generators see \cite{or}.
 \begin{theorem}[Set-theoretic quartic equations]\label{thm:wclosure}
 The common zero locus of the twenty $C_{e,j}$ and $L,M,N$ is precisely the affine local orbit closure of $W_4$.
 \end{theorem}
@@ -550,7 +609,7 @@ The last equality follows from the three necessary equations. Here $x,y$ cannot 
  B(m,n,k)=\ket{1000}+\ket{0100}+\ket{0010}
      +m\ket{0111}+n\ket{1011}+k\ket{1101},\quad q=0.
 \]
-Direct expansion gives each of its four contraction discriminants as $t^2q$ at $(1,t)$, and flattening determinants $k(m-n),-n(k-m),-m(k-n)$. If all three vanish and all $m,n,k$ are nonzero they must be equal, contradicting $q=0$. If two are nonzero one determinant is nonzero; if just one is nonzero then $q\ne0$. Hence only $(0,0,0)$ meets all equations, contradicting the case. Every genuine four-party common zero is thus in the $W_4$ orbit.
+Direct expansion (see Appendix~\ref{app:repro} for checks of the shear and determinants) gives each of its four contraction discriminants as $t^2q$ at $(1,t)$, and flattening determinants $k(m-n),-n(k-m),-m(k-n)$. If all three vanish and all $m,n,k$ are nonzero they must be equal, contradicting $q=0$. If two are nonzero one determinant is nonzero; if just one is nonzero then $q\ne0$. Hence only $(0,0,0)$ meets all equations, contradicting the case. Every genuine four-party common zero is thus in the $W_4$ orbit.
 
 For a factored tensor use the finest partition of Lemma~\ref{lem:block}. A GHZ triple with a singleton is excluded by a nonzero contraction discriminant. Two rank-two pairs are excluded by the rank-four flattening across a cut separating both pairs. The remaining nonzero possibilities are $W_3$ with a singleton, a single entangled pair, and fully decomposable tensors. Each is in the $W_4$ orbit closure by deleting excitation terms by local diagonal limits; so is zero. Finally $W_4$ has all contraction discriminants zero and all pair flattenings of rank at most two. These conditions are stable under local invertible maps and polynomially closed, so its entire orbit closure is in the common zero set.
 \end{proof}
@@ -584,64 +643,71 @@ Each active expectation is bounded below by a positive constant for sufficiently
 A product of two disjoint edge pairs has true price $2$ but enhanced lower bound only $\beta_*$: no single-site contraction gives a genuine GHZ triple. In particular the truncated and enhanced prices fail tensor-product additivity (one edge pair costs one). Neither explicit lower-bound operator alone defines a spectral point.
 
 \section{Conclusion}
-The countable selection and extension cover arbitrary coefficient fields and arbitrary real Hilbert spaces, assuming EGAS existence. The selected price strata have finite homogeneous defining equations, and the quotient-rank single limit covers this full domain. Over $\C$ the Hermitian formula holds also for any compatible spectral point. Separately, the square calculations give the exact transcendental-line value for the selected point, universal low-price classifications, $W$ lower bounds, explicit ideals and replica projectors, the truncated price and an enhanced lower bound. The ideal calculations have an all-degree Hilbert-series certificate.
+Simultaneous extraction bounds both $W$ prices and identifies the price range in which the square projectors are universal. The three-copy tests in this range use explicit ideals. In general, Theorem~\ref{thm:finite} separates the error of a finite-degree membership test from the problem of obtaining its input spaces. The relation-variety formula specifies those spaces algebraically for seed extensions.
 
 What remains open here is effective extraction of general low-price ideals, effective full spectral-point evaluation, the exact compatible-plane $W$ prices, the general algebraic parameters of the four-qubit line and higher price strata. Extension of the \emph{general} construction does not extend the special square classifications to arbitrary formats or fields. Neither truncated nor enhanced square-price operator defines a full spectral point. No new proof of EGAS existence or priority claim for known multicopy tests or entanglement varieties is made.
 
 \appendix
 \section{Reproducibility and verification}\label{app:repro}
+The versioned code snapshot \cite{package} includes \nolinkurl{code/}, \nolinkurl{results/} and \nolinkurl{requirements.txt}. We used Python 3.12.16, SymPy 1.14.0, NumPy 2.3.5 and SciPy 1.17.0. From the repository root run \nolinkurl{python code/verify_initial_ideals.py} and the three checks below with the same prefix. The files \nolinkurl{results/initial_ideal_4.json} and \nolinkurl{results/initial_ideal_6.json} list all 85 and 327 minimal leading monomials as exponent vectors in the stated variable order.
+
+The verifier independently constructs the degree-$d$ rows from all variables times the preceding echelon basis and the supplied generators of degree $d$, for $d=2,3,4$. Integer cross-multiplication preserves rational row spans. Ordering columns by decreasing grevlex, every pivot is therefore the leading monomial of an element of $J_m$. Discard multiples of earlier pivots. The counts by degree are $(19,44,22)$ and $(1,160,166)$. For the resulting monomial ideal $L$, $L\subseteq\operatorname{in}(J_m)$ and $J_m\subseteq I(Y)$ for the corresponding union $Y$. The Hilbert series of $R/L$ equals that of $R/I(Y)$ by the recurrence in Theorem~\ref{thm:ideals}. Equality at both ends forces equality degree by degree throughout. This check shares the numerator routine but does not call a Gr\"obner basis routine. The all-degree conclusion uses this series comparison.
+
 The supplementary package contains Python/SymPy scripts and full rational generator data. Run \texttt{egas\_low\_price\_generators.py} with arguments 4 and 6 in separate directories. It uses rational nullspaces, row reduction, and Gr\"obner bases. The Hilbert numerator is computed from leading monomials by the recurrence in Theorem~\ref{thm:ideals}. The complete regenerated JSON files agreed exactly with the previously saved lists and Hilbert numerators. Separately, \texttt{verify\_low\_price.py} checks generator substitutions, Hilbert formulas and small replica ranks; its floating-point checks of sample two-replica expectations are sanity checks only.
 
 The scripts \texttt{egas\_w\_ghz\_extension.py} and \texttt{egas\_four\_body\_extension.py} contain exact checks of the hyperdeterminant Riesz Gram matrix, slice and shear equations, flattening determinants and examples. These symbolic tests were rerun against saved data. Finite hashing examples are not used in the asymptotic proof. Finally \texttt{verify\_bound\_intervals.py} uses rational interval arithmetic to certify the roots, price intervals, and four-party endpoint derivative in Theorem~\ref{thm:bounds}, bounding logarithms by series with explicit remainders and the square root by rational endpoints. These decimals are not hypotheses of any theorem. The supplementary logs document these reproducible computer-algebra checks; the manuscript has not been formally verified in a proof assistant.
 
+\begingroup
+\small\sloppy
 \begin{thebibliography}{99}
 \bibitem{egas}
-OpenAI (with community contributions), \emph{Euclidean geometry in the asymptotic spectrum of tensors}, 10 December 2026.
-\href{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{Current manuscript (PDF)}.
-\bibitem{dur}
-W. D\"ur, G. Vidal, and J. I. Cirac, Three qubits can be entangled in two inequivalent ways, \emph{Phys. Rev. A} \textbf{62} (2000), 062314. \url{https://doi.org/10.1103/PhysRevA.62.062314}.
-\bibitem{vc}
-P. Vrana and M. Christandl, Asymptotic entanglement transformation between W and GHZ states, \emph{J. Math. Phys.} \textbf{56} (2015), 022204. \url{https://arxiv.org/abs/1310.3244}.
-\bibitem{cvz}
-M. Christandl, P. Vrana, and J. Zuiddam, Universal points in the asymptotic spectrum of tensors, \emph{J. Amer. Math. Soc.} \textbf{36} (2023), 31--79. \url{https://arxiv.org/abs/1709.07851}.
-\bibitem{behrend}
-F. A. Behrend, On sets of integers which contain no three terms in arithmetical progression, \emph{Proc. Natl. Acad. Sci. USA} \textbf{32} (1946), 331--332. \url{https://doi.org/10.1073/pnas.32.12.331}.
+OpenAI and community contributors, ``Euclidean geometry in the asymptotic spectrum of tensors,'' preprint, community rev. Dec. 10, 2026, original Nov. 24, 2026. Accessed: Dec. 20, 2026, 17:39 JST. [Online]. Available: \url{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}
+\bibitem{zhougeom}
+H. Zhou, ``Asymptotic spectral geometry and the complexity of tensors,'' arXiv:2611.38525v3, Dec. 7, 2026. Accessed: Dec. 20, 2026, 17:39 JST. [Online]. Available: \url{https://arxiv.org/abs/2611.38525v3}
+\bibitem{tomar}
+T. S. Tomar, ``Euclidean prices for tensors and graphs,'' Hexagon, preprint 2612.00226v7, Dec. 2026. Accessed: Dec. 20, 2026, 17:39 JST. [Online]. Available: \url{https://hexagonmath.org/pdf/2612.00226v7}
 \bibitem{chnvz}
-M. Christandl, K. Hoeberechts, H. Nieuwboer, P. Vrana, and J. Zuiddam,
-Asymptotic tensor rank is characterized by polynomials, 2025.
-\url{https://arxiv.org/abs/2411.15789}.
-\bibitem{wu}
-Y.-X. Wu, Y.-H. Tao, J.-H. Mo, P.-F. Ma, and S.-H. Wu, Optimal finite-copy readout of three-qubit entanglement with state retention, preprint (2026).
-\url{https://arxiv.org/abs/2611.08233}.
-\bibitem{brun}
-T. A. Brun, Measuring polynomial functions of states, \emph{Quantum Inf. Comput.} \textbf{4} (2004), 401--408.
-\url{https://arxiv.org/abs/quant-ph/0401067}.
-\bibitem{llw}
-M. S. Leifer, N. Linden, and A. Winter, Measuring polynomial invariants of multiparty quantum states, \emph{Phys. Rev. A} \textbf{69} (2004), 052304.
-\url{https://doi.org/10.1103/PhysRevA.69.052304}.
-\bibitem{hm}
-A. W. Harrow and A. Montanaro, Testing product states, quantum Merlin--Arthur games and tensor optimization, \emph{J. ACM} \textbf{60} (2013), Article 3.
-\url{https://arxiv.org/abs/1001.0017}.
-\bibitem{cgez}
-M. Christandl, F. Gesmundo, and J. Zuiddam, A gap in the subrank of tensors.
-\url{https://arxiv.org/abs/2212.01668}.
+M. Christandl, K. Hoeberechts, H. Nieuwboer, P. Vrana, and J. Zuiddam, ``Asymptotic tensor rank is characterized by polynomials,'' in \emph{Proc. 57th Annu. ACM Symp. Theory Comput. (STOC)}, Prague, Czechia, 2025, pp. 750--755, doi: \href{https://doi.org/10.1145/3717823.3718122}{\nolinkurl{10.1145/3717823.3718122}}.
+\bibitem{cw}
+D. Coppersmith and S. Winograd, ``Matrix multiplication via arithmetic progressions,'' \emph{J. Symbolic Comput.}, vol. 9, no. 3, pp. 251--280, 1990, doi: \href{https://doi.org/10.1016/S0747-7171(08)80013-2}{\nolinkurl{10.1016/S0747-7171(08)80013-2}}.
+\bibitem{strassen}
+V. Strassen, ``Degeneration and complexity of bilinear maps: Some asymptotic spectra,'' \emph{J. Reine Angew. Math.}, vol. 413, pp. 127--180, 1991, doi: \href{https://doi.org/10.1515/crll.1991.413.127}{\nolinkurl{10.1515/crll.1991.413.127}}.
+\bibitem{vc}
+P. Vrana and M. Christandl, ``Asymptotic entanglement transformation between W and GHZ states,'' \emph{J. Math. Phys.}, vol. 56, no. 2, Art. no. 022204, 2015.
 \bibitem{jensen}
-A. K. Jensen, \emph{Tensors and the Entanglement of Pure Quantum States}, PhD thesis, University of Copenhagen, 2019, Theorem 3.4.1.
-\url{https://noter.math.ku.dk/phd19akj.pdf}.
+A. K. Jensen, ``Tensors and the entanglement of pure quantum states,'' Ph.D. dissertation, Dept. Math. Sci., Univ. Copenhagen, Copenhagen, Denmark, Apr. 2019, Th. 3.4.1. Accessed: Dec. 20, 2026, 17:39 JST. [Online]. Available: \url{https://noter.math.ku.dk/phd19akj.pdf}
+\bibitem{cgez}
+M. Christandl, F. Gesmundo, and J. Zuiddam, ``A gap in the subrank of tensors,'' \emph{SIAM J. Appl. Algebra Geom.}, vol. 7, no. 4, pp. 742--767, 2023, doi: \href{https://doi.org/10.1137/22M1543276}{\nolinkurl{10.1137/22M1543276}}.
+\bibitem{brun}
+T. A. Brun, ``Measuring polynomial functions of states,'' \emph{Quantum Inf. Comput.}, vol. 4, no. 5, pp. 401--408, 2004.
+\bibitem{llw}
+M. S. Leifer, N. Linden, and A. Winter, ``Measuring polynomial invariants of multiparty quantum states,'' \emph{Phys. Rev. A}, vol. 69, no. 5, Art. no. 052304, 2004, doi: \href{https://doi.org/10.1103/PhysRevA.69.052304}{\nolinkurl{10.1103/PhysRevA.69.052304}}.
+\bibitem{hm}
+A. W. Harrow and A. Montanaro, ``Testing product states, quantum Merlin--Arthur games and tensor optimization,'' \emph{J. ACM}, vol. 60, no. 1, Art. no. 3, 2013.
+\bibitem{cvz}
+M. Christandl, P. Vrana, and J. Zuiddam, ``Universal points in the asymptotic spectrum of tensors,'' \emph{J. Amer. Math. Soc.}, vol. 36, no. 1, pp. 31--79, 2023.
+\bibitem{wu}
+Y.-X. Wu, Y.-H. Tao, J.-H. Mo, P.-F. Ma, S.-H. Wu, and S.-M. Fei, ``Optimal finite-copy readout of three-qubit entanglement with state retention,'' arXiv:2611.08233v2, Nov. 2026. Abstract and metadata via Pith. Accessed: Dec. 20, 2026, 17:39 JST. [Online]. Available: \url{https://pith.science/paper/2611.08233}
+\bibitem{perez}
+F. T. B. P\'erez, B. Casas, I.-C. Chen, S. Y. Chang, P. Schleich, and M. Cerezo, ``Optimal four-copy detection of the three-tangle and its fault-tolerant cost,'' arXiv:2610.27260v1, Oct. 19, 2026. Abstract and metadata via Pith. Accessed: Dec. 20, 2026, 17:39 JST. [Online]. Available: \url{https://pith.science/paper/2610.27260}
 \bibitem{lt}
-J.-G. Luque and J.-Y. Thibon, The polynomial invariants of four qubits, \emph{Phys. Rev. A} \textbf{67} (2003), 042303.
-\url{https://arxiv.org/abs/quant-ph/0212069}.
+J.-G. Luque and J.-Y. Thibon, ``The polynomial invariants of four qubits,'' \emph{Phys. Rev. A}, vol. 67, no. 4, Art. no. 042303, 2003, doi: \href{https://doi.org/10.1103/PhysRevA.67.042303}{\nolinkurl{10.1103/PhysRevA.67.042303}}.
 \bibitem{blt}
-E. Briand, J.-G. Luque, and J.-Y. Thibon, A complete set of covariants of the four-qubit system.
-\url{https://arxiv.org/abs/quant-ph/0304026}.
+E. Briand, J.-G. Luque, and J.-Y. Thibon, ``A complete set of covariants of the four-qubit system,'' \emph{J. Phys. A, Math. Gen.}, vol. 36, no. 38, pp. 9915--9927, 2003.
 \bibitem{hlt}
-F. Holweck, J.-G. Luque, and J.-Y. Thibon, Entanglement of four-qubit systems: a geometric atlas with polynomial compass I (the finite world).
-\url{https://arxiv.org/abs/1306.6816}.
+F. Holweck, J.-G. Luque, and J.-Y. Thibon, ``Entanglement of four qubit systems: A geometric atlas with polynomial compass I (the finite world),'' \emph{J. Math. Phys.}, vol. 55, no. 1, Art. no. 012202, 2014.
 \bibitem{oeding}
-L. Oeding, Set-theoretic defining equations of the tangential variety of the Segre variety.
-\url{https://arxiv.org/abs/0911.5276}.
+L. Oeding, ``Set-theoretic defining equations of the tangential variety of the Segre variety,'' \emph{J. Pure Appl. Algebra}, vol. 215, no. 6, pp. 1516--1527, 2011.
 \bibitem{or}
-L. Oeding and C. Raicu, Tangential varieties of Segre--Veronese varieties.
-\url{https://arxiv.org/abs/1111.6202}.
+L. Oeding and C. Raicu, ``Tangential varieties of Segre--Veronese varieties,'' \emph{Collect. Math.}, vol. 65, no. 3, pp. 303--330, 2014.
+\bibitem{ver}
+F. Verstraete, J. Dehaene, B. De Moor, and H. Verschelde, ``Four qubits can be entangled in nine different ways,'' \emph{Phys. Rev. A}, vol. 65, no. 5, Art. no. 052112, 2002, doi: \href{https://doi.org/10.1103/PhysRevA.65.052112}{\nolinkurl{10.1103/PhysRevA.65.052112}}.
+\bibitem{behrend}
+F. A. Behrend, ``On sets of integers which contain no three terms in arithmetical progression,'' \emph{Proc. Natl. Acad. Sci. USA}, vol. 32, no. 12, pp. 331--332, 1946, doi: \href{https://doi.org/10.1073/pnas.32.12.331}{\nolinkurl{10.1073/pnas.32.12.331}}.
+\bibitem{dur}
+W. D\"ur, G. Vidal, and J. I. Cirac, ``Three qubits can be entangled in two inequivalent ways,'' \emph{Phys. Rev. A}, vol. 62, no. 6, Art. no. 062314, 2000, doi: \href{https://doi.org/10.1103/PhysRevA.62.062314}{\nolinkurl{10.1103/PhysRevA.62.062314}}.
+\bibitem{package}
+M. Abeta, ``EGAS research: Generators, initial ideals and verification scripts,'' GitHub, commit \texttt{109e017cb649}, Dec. 20, 2026. Accessed: Dec. 20, 2026, 17:40 JST. [Online]. Available: \url{https://github.com/ground0state/egas-research/tree/109e017cb64916dc7f24f17629fffc1fe94047b7}
 \end{thebibliography}
+\endgroup
 \end{document}
