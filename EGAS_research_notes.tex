@@ -1456,6 +1456,171 @@ Wuら\cite{wu}には円錐のテンソル冪の張る空間の直交補への射
 \texttt{EGAS\_paper.tex} の独立した貢献とし、存在定理への依存、非有効性、
 一般構成と正方形の限定された明示計算との区別を明記した。
 
+
+\section{追補：直線配置の完全な価格表示と低価格集合の実効計算（2026年12月20日）}
+\subsection{位置づけ}
+第\ref{sec:fulldomain}節（英語論文v1.0の第3--4章）の一般構成は既に全公理を満たす選択族と低価格集合、全価格帯の単一極限表示を与えている。
+未知のスペクトル点を外部入力として要求しない数学的構成と、有限時間・精度保証付きの計算は別である。
+新しい前順序の漸近ランクは一般にスペクトル点全体の上限であり、選択点そのものとは同一視しない。
+以下は既存のEGAS存在定理を前提とし、複素係数に対して低価格集合を介さない直接的な演算子構成、誤差評価及び一般配置への計算戦略を述べる。v1.0の論文本文・公開タグには変更を加えない。
+
+\subsection{直線配置のSchur--Weyl公式}
+$x_1<\cdots<x_r$ を直線上の異なる地点、$\ell_i=x_{i+1}-x_i$、$L=\sum_i\ell_i=W(S)>0$、
+$C_i=\{1,\ldots,i\}$ とする。$h(p)=-\sum_jp_j\log_2p_j$ はShannonエントロピー。
+$P_{\lambda}^{(C_i,n)}$ を $C_i$ の脚の同期置換に対する $\lambda\vdash n$ の等型射影とする：
+\[
+ P_\lambda^{(C_i,n)}=\frac{f^\lambda}{n!}\sum_{\sigma\in\mathfrak S_n}
+ \chi_\lambda(\sigma^{-1})U_{C_i}(\sigma).
+\]
+切断が入れ子なのでこれらは可換であり、全体対称空間上では補集合側の射影に置き換えてもよい。
+Vrana--Zuiddamの非交差上側量子汎関数のスペクトル点性・支配関係
+\cite[Theorem 6.8]{vzl}と、Zhouの飽和辺における境界スペクトル点の一意性
+\cite[Theorem 4.3]{zhougeom}を組み合わせる。
+重み $\theta_i=\ell_i/L$ の非交差量子汎関数は共有ワイヤーの価格
+$(x_b-x_a)\log_2 d$ ($a<b$) を持つ：各切断の階数上界と、ワイヤーの同じ
+Schur型を各横断切断に取る下界が一致する。規格化した両端の辺価格が1なので
+上記の一意性から直線のEGAS価格に一致する。
+\[
+ M_n(T;x)=\max_{\boldsymbol\lambda:\,P_{\boldsymbol\lambda}T^{\otimes n}\ne0}
+ \sum_i\ell_i h(\lambda_i/n),\qquad
+ P_{\boldsymbol\lambda}=\prod_iP_{\lambda_i}^{(C_i,n)},\qquad
+ H(T;x)=\sup_{n\ge1}M_n(T;x).
+\]
+任意の有限次元複素非零テンソルについて成立する。零は別扱いとする。
+直線の一意性と非交差汎関数の点性そのものは先行研究の定理であり、独自の発見とはしない。
+
+\subsection{明示的な正作用素の単一極限}
+\[
+ \Op_{x,n}=\prod_{i=1}^{r-1}
+ \left(\sum_{\lambda\vdash n}2^{n^2\ell_i h(\lambda/n)}
+ P_{\lambda}^{(C_i,n)}\right),\qquad
+ H(T;x)=\lim_{n\to\infty}n^{-2}\log_2
+ \ip{\psi^{\otimes n}}{\Op_{x,n}\psi^{\otimes n}},
+ \quad\psi=T/\|T\|.
+\]
+未知の価格や低価格集合を演算子の入力としない。
+可換な射影への分解により期待値は非負確率の和であり、各非零項の指数価格は $H$ 以下。
+逆向きには、$n_0$ で非零の同時成分 $\boldsymbol\lambda$ の確率 $p>0$ を固定する。
+$n=mn_0+s$, $0\le s<n_0$ のとき、$m$ ブロックで同じ射影を行った像の確率は $p^m$。
+Littlewood--Richardson則（\cite[Lemma 6.9]{vzl}の支配順序の議論）により、
+この像は各切断で $\mu_i\unlhd m\lambda_i+(s)$ を満たす大域等型成分の和に含まれる。
+これらの許容射影は切断間で可換であるから、その同時許容空間の確率は $p^m$ 以上。
+Schur凹性によって各指数価格は
+$\sum_i\ell_i h((m\lambda_i+(s))/n)$ 以上である。
+$n^{-2}\log_2p^m\to0$ なので下極限は固定した $n_0,\boldsymbol\lambda$ の価格以上。
+その上限を取れば等式。$n^2$ は指数的に小さい射影確率を無視できるよう選んだスケール。
+既知の非交差汎関数からの具体化であり、新規性の網羅的確認は未実施。
+
+\subsection{4量子ビット族の全複素パラメータ評価}
+$T_t=\ket{0000}+\ket{1111}+t(\ket{0101}+\ket{1010})$、
+4地点を任意の順で直線上に並べ、$\ell_1,\ell_2,\ell_3$ を隣接間隔、$L$ を総長とする。
+AC,BD の両ペアが中央切断を横断する場合（例ABCD）、中央行列化は
+対角成分 $1,t,t,1$ の4次行列（基底置換を除く）。
+$t\ne0$ では4コピーの中央反対称射影が非零であり、両端の1脚の型は $(2,2)$：
+$\det(A\otimes B)=\det(A)^2\det(B)^2$ による。
+対応するエントロピーは $(1,2,1)$ で階数上界に一致する。
+\[
+ H(T_t;x)=\begin{cases}L&t=0,\\L+\ell_2&t\ne0.\end{cases}
+\]
+中央切断がACとBDを分ける場合（例ACBD）、その非零部分行列は
+$\left(\begin{smallmatrix}1&t\\t&1\end{smallmatrix}\right)$。
+2コピーで両端1脚と中央切断に反対称射影を取ると、未正規化の像のノルム平方は
+$|1-t^2|^2/4$（反対称な両端と対称な対応相手の1次元成分）。
+$t\ne\pm1$ でエントロピー $(1,1,1)$ に達して階数上界と一致。
+$t=\pm1$ は独立した2ペアの積である。
+\[
+ H(T_t;x)=\begin{cases}\ell_1+\ell_3&t=\pm1,\\L&t\ne\pm1.\end{cases}
+\]
+実変数 $t$ に対する全24順序の記号計算でもこれらの射影のノルム平方
+（横断型は $t^4$、分離型は $(1-t^2)^2/4$）を検証した。
+複素変数の結論は上記の行列式・射影の代数的議論による。
+正方形における一般の代数的 $t$ の未解決性とは区別する。
+
+\subsection{有限レプリカの一様誤差評価}
+$D_i=\min(\prod_{j\in C_i}d_j,\prod_{j\notin C_i}d_j)$ とする。
+同時成分 $Y_{\boldsymbol\lambda}=P_{\boldsymbol\lambda}T^{\otimes n}$ の各切断の支持次元は
+Schur--Weyl分解により $f^{\lambda_i}\dim S_{\lambda_i}(\mathbb C^{D_i})$ 以下。
+$f^{\lambda_i}\le2^{n h(\lambda_i/n)}$（標準盤の行番号列を数える）で、
+Weyl次元公式の各因子は $n+1$ 以下である。
+また型の組の総数は $(n+1)^{\sum_i(D_i-1)}$ 以下。
+$\theta_i=\ell_i/L$ の非交差汎関数は $\prod_i R_{C_i}^{\theta_i}$ 以下なので、
+$T^{\otimes n}=\sum_{\boldsymbol\lambda}Y_{\boldsymbol\lambda}$ に対し
+乗法性・直和加法性・局所制限単調性を用いると
+\[
+ 0\le H(T;x)-M_n(T;x)\le e_n,\qquad
+ e_n=\frac{\log_2(n+1)}{n}
+ \left[L\sum_i(D_i-1)+\sum_i\ell_i D_i(D_i-1)/2\right].
+\]
+$e_n\to0$ はテンソルに一様であり、要求精度から $n$ を選べる。
+これは \cite[Lemma 6.10, Corollary 6.12]{vzl} の多項式因子評価と関連する明示定数である。
+代数的係数など射影の零判定が可能な入力なら精度保証付き価格評価を与える。
+計算量は巨大で、効率の良い算法とは限らない。
+
+\subsection{低価格イデアルの両側近似と停止証明}
+固定した形式、$b=W(S)\log_2q$ とし、零も含めた
+$A_n(b)=\{T:M_n(T;x)\le b\}$ を
+\[
+ A_n(b)=\bigcap_{\boldsymbol\lambda:\,
+ \sum_i\ell_i h(\lambda_i/n)>b} V(P_{\boldsymbol\lambda}T^{\otimes n})
+\]
+（$V$ はベクトルの全成分の零点）で表す。
+\[
+ A_n(b-e_n)\subseteq Z_{S,q}\subseteq A_n(b).
+\]
+両側の根基イデアルが一致すれば厳密な終了証明となる。
+一般にも根基包含はRabinowitschの方法とGroebner基底で判定可能。
+直線の規格化重みが有理数で $q$ が有理数なら、係数の比較は
+正の有理数の冪の比較（分母を払う）に帰着できる。
+一般の計算可能な座標では保守的な有理誤差区間を使う。
+
+固定した複素有限形式で、$Z_b^H$ を価格 $b$ 以下の閉集合（零を含む）とする。
+$Z_{b+1/m}^H$ は下降するZariski閉集合列なので有限段階で安定し、その共通部分は $Z_b^H$。
+従って右側に価格の空白区間が常に存在する。
+また任意の非空な閉集合上の非零価格の上限は、非零点があれば達成される：
+有限個の既約成分に分け、上限を達成する成分で上限より小さい可算な閾値の
+真の閉集合の可算和は既約複素多様体を覆えない（定義係数を含む可算体上の一般点を取る）。
+従って $b$ が非零テンソルの価格値でない場合は左側にも空白区間がある。
+直線の一様誤差が十分小さくなると両側が一致し、厳密比較可能な非境界閾値では有限停止する。
+境界閾値の一般停止は未証明。Noether性それ自体は安定する時刻を教えない。
+
+\subsection{一般の多次元配置への上下界と適用限界}
+凸性・等長変換不変性による直線射影から
+$H(T;x)\ge H(T;\langle v,x\rangle)$（$\|v\|=1$）。
+木型テンソルネットワークの各切断 $C_e$ の最小ボンド次元は当該行列化階数である
+（根付き木の支持部分空間の包含関係から構成）。
+補助頂点の配置 $z$ を含め、
+\[
+ H(T;x)\le\inf_{\mathcal T,z}\sum_e d_e(z)\log_2R_{C_e}(T)
+ \le \min_z\sum_i\|x_i-z\|\log_2r_i(T),
+\]
+ただし $r_i$ は一脚行列化階数。有限個の方向・レプリカ数・木と配置で
+下界 $L_m^H$/上界 $U_m^H$ を取り、外側 $\{L_m^H\le b\}$、
+内側 $\{U_m^H\le b\}$ の多項式表示を比較する。
+有限個の木の上界の劣位集合は行列式で定義される階数条件の有限和集合。
+有限方向の下界は上の等型射影の消滅条件。必要なら比較に有理誤差を加える。
+一致時の停止証明は一般配置にも有効だが、この探索の完全性は未証明。
+
+対応する次元が等しい互いに異なるペアの全線分が一点で交わる場合、
+ペアの共有ワイヤー積がスター上界に達するので、選択族の一般位置テンソルの価格は
+$\sum_{(i,j)}\|x_i-x_j\|\log_2 d_i$。
+代数的関係多様体全体に最大価格テンソルが存在する場合の一般位置値であり、全テンソルの値ではない。
+また局所次元 $d_i^n$ の全形式内の最大値を $M_n^{\rm fmt}$ とすれば
+\cite[Theorem 3.23]{zhougeom} の形式容量定理により
+$\lim_n M_n^{\rm fmt}/n=\min_z\sum_i\|x_i-z\|\log_2d_i$。
+これは既知の漸近最大容量であり、固定テンソルの価格計算とは異なる。
+
+論文の $C_m$ に対する座標の最小値・最大値は全整合系に共通の上下界を与える。
+連続な有限制約は一様な有理多項式外部近似で緩和できるが、異なる整合系の
+値が残る場合は上下界が一点に縮まるとは限らない。
+辞書式最小化の先行座標値の有効精度保証も別途必要。
+任意の計算可能実数を近似値で入力して境界を厳密決定することは一般に不可能：
+二者の $2\times2$ 形式で $F=\rank$ とし、機械が $s$ ステップで停止すれば
+$q=2-2^{-s}$、停止しなければ $q=2$ とする（$s\ge1$）。
+これは一様に計算可能な実数の名前だが、低価格集合が行列式零点か全形式かを
+厳密な有限生成元から決定できるなら停止問題が解けてしまう。
+従って厳密代数的入力と計算可能実数の精度保証付き評価を区別する。
+一般の配置での両側近似の完全性、任意境界での停止保証は今後の課題である。
+
 \appendix
 \section{再現用コード・データの対応表}
 このTeX原稿は自己完結型（外部画像・外部表ファイルを必要としない）。
@@ -1547,5 +1712,13 @@ L. Oeding, Set-theoretic defining equations of the tangential variety of the Seg
 \bibitem{or}
 L. Oeding and C. Raicu, Tangential varieties of Segre--Veronese varieties.
 \url{https://arxiv.org/abs/1111.6202}.
+\bibitem{vzl}
+P. Vrana and J. Zuiddam, The asymptotic spectrum of tensors is connected, preprint (2026),
+Theorem 6.8, Lemmas 6.9--6.10, Corollary 6.12.
+\url{https://arxiv.org/abs/2611.34664}.
+\bibitem{zhougeom}
+H. Zhou, Asymptotic Spectral Geometry and the Complexity of Tensors, preprint (2026),
+Theorems 3.23 and 4.3.
+\url{https://arxiv.org/abs/2611.38525}.
 \end{thebibliography}
 \end{document}
