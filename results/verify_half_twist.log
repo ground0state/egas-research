@@ -1,0 +1,15 @@
+2 copies: exact polynomial identity, normalized weights at t=1/2: [1, 4/5, -1/5]
+3 copies: exact polynomial identity, normalized weights at t=1/2: [8/5, -4/5, 4/5]
+5 copies: exact polynomial identity, normalized weights at t=1/2: [-8/5, 8/5, 16/5, -8/5, 8/5]
+3 to 4 lift verified [1, 10, 12, 8]
+5 to 6 lift verified [7, 55, 59, 61, 62, 32]
+2 copies: dictionary size 48
+No decomposition with <= 2 signed affine terms.
+3 copies: dictionary size 1792
+No decomposition with <= 2 signed affine terms.
+4 copies: dictionary size 215040
+No decomposition with <= 3 signed affine terms.
+upper bounds n=0..20 [1, 2, 3, 3, 4, 5, 8, 10, 13, 18, 23, 33, 44, 59, 79, 105, 145, 197, 263, 355, 473]
+upper bound n=100 12674473041817
+recurrence exponent base in (1.3532099,1.3532100)
+copywise four-letter exponent strictly exceeds the price threshold
