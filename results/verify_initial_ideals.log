@@ -1,0 +1,8 @@
+m=4 degree=2 rank=19 new=19
+m=4 degree=3 rank=304 new=44
+m=4 degree=4 rank=2251 new=22
+initial_ideal_4.json: 85 minimal monomials, Hilbert series verified
+m=6 degree=2 rank=1 new=1
+m=6 degree=3 rank=176 new=160
+m=6 degree=4 rank=1751 new=166
+initial_ideal_6.json: 327 minimal monomials, Hilbert series verified
