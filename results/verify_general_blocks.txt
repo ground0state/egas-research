@@ -1,0 +1,17 @@
+minimal homogeneous generators: 1296 quadrics, 129 cubics
+1 81 0
+2 2025 1296
+3 27096 64785
+4 240246 1689255
+5 1582254 31219263
+6 8312964 461842113
+center full rank / W3 factorization checks passed
+equilateral: gamma=1.377443751082, p=0.333333333333, upper=1.500000000000, gap=0.122556248918
+right: gamma=1.587754887075, p=0.237252052557, upper=1.707106781187, gap=0.119351894112
+scalene: gamma=4.246128320138, p=0.184034856039, upper=4.500000000000, gap=0.253871679862
+rectangle triple: gamma=4.325116936523, p=0.168290971854, upper=4.561552812809, gap=0.236435876285
+collinear: gamma=3.000000000000, p=0.000000000000, upper=3.000000000000, gap=0.000000000000
+equilateral star (4,2,2) price = 2
+equilateral pencil (m,n)=(2,3) price = 2.8121865241942205
+equilateral unit-dimension-budget median capacity = 1.7320508075688772
+singleton-cut bound = 1.5
